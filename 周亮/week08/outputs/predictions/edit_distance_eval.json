@@ -1,0 +1,65 @@
+{
+  "method": "edit_distance",
+  "params": {
+    "max_chars": 200
+  },
+  "data": {
+    "train": {
+      "n": 10000,
+      "truncated_pairs": 0,
+      "truncated_sentences": 0
+    },
+    "validation": {
+      "n": 8620,
+      "truncated_pairs": 1,
+      "truncated_sentences": 1
+    },
+    "test": {
+      "n": 8620,
+      "truncated_pairs": 2,
+      "truncated_sentences": 2
+    }
+  },
+  "primary_variant": "char_jaccard",
+  "variants": {
+    "levenshtein": {
+      "threshold_source": "validation: argmax F1(pos)",
+      "val_search_f1_pos": 0.7005520654863887,
+      "validation": {
+        "n": 8620,
+        "accuracy": 0.6350348027842228,
+        "f1_pos": 0.7005520654863887,
+        "auc": 0.7244799789661127,
+        "threshold": 0.07
+      },
+      "test": {
+        "n": 8620,
+        "accuracy": 0.6394431554524362,
+        "f1_pos": 0.7070688030160226,
+        "auc": 0.7301378941135699,
+        "threshold": 0.07
+      },
+      "score_time_s": 0.7
+    },
+    "char_jaccard": {
+      "threshold_source": "validation: argmax F1(pos)",
+      "val_search_f1_pos": 0.7162267080745341,
+      "validation": {
+        "n": 8620,
+        "accuracy": 0.6607888631090487,
+        "f1_pos": 0.7162267080745341,
+        "auc": 0.7527331214117511,
+        "threshold": 0.125
+      },
+      "test": {
+        "n": 8620,
+        "accuracy": 0.6625290023201856,
+        "f1_pos": 0.7199922995475985,
+        "auc": 0.7584607027461651,
+        "threshold": 0.125
+      },
+      "score_time_s": 0.09
+    }
+  },
+  "runtime_s": 0.91
+}
