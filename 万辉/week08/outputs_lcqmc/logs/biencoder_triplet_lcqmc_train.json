@@ -1,0 +1,84 @@
+{
+  "method": "biencoder_triplet_lcqmc",
+  "argv": [
+    "mycode/train_biencoder.py",
+    "--loss",
+    "triplet"
+  ],
+  "args": {
+    "bert_path": "F:\\ai\\LLM\\8\\week08\\pretrain_models\\roberta-base-chinese",
+    "data_dir": "data/lcqmc",
+    "train_file": "train_sample_30k.jsonl",
+    "val_file": "validation.jsonl",
+    "test_file": "test.jsonl",
+    "loss": "triplet",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "",
+    "seed": 42,
+    "log_every": 50,
+    "eval_only": false,
+    "ckpt": null
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-11-30 23:50:35",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "transformers": "4.51.3",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "params": 45564672,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.011862,
+      "epoch_time_s": 135.0,
+      "val_acc": 0.697682,
+      "val_f1_weighted": 0.697595,
+      "val_f1_pos": 0.692477,
+      "threshold": 0.9,
+      "lr": 1.4810810810810811e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.00535,
+      "epoch_time_s": 136.2,
+      "val_acc": 0.710066,
+      "val_f1_weighted": 0.710052,
+      "val_f1_pos": 0.708076,
+      "threshold": 0.89,
+      "lr": 7.4054054054054055e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.004322,
+      "epoch_time_s": 131.6,
+      "val_acc": 0.712565,
+      "val_f1_weighted": 0.712496,
+      "val_f1_pos": 0.708054,
+      "threshold": 0.89,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 404.0,
+  "finished": true,
+  "train_elapsed_s": 402.8,
+  "best_epoch": 3,
+  "best_val_f1": 0.7125,
+  "threshold": 0.89,
+  "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\biencoder_triplet_lcqmc_best.pt",
+  "peak_gpu_mb": 1811.9
+}

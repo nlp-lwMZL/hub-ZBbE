@@ -1,0 +1,61 @@
+{
+  "method": "biencoder_inbatch_bq_corpus",
+  "argv": [
+    "mycode/train_biencoder_inbatch.py"
+  ],
+  "args": {
+    "bert_path": "F:\\ai\\LLM\\8\\week08\\pretrain_models\\roberta-base-chinese",
+    "data_dir": "data/bq_corpus",
+    "train_file": "train_sample_10k.jsonl",
+    "val_file": "validation.jsonl",
+    "test_file": "test.jsonl",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "tag": "",
+    "seed": 42,
+    "log_every": 50,
+    "eval_only": false,
+    "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\biencoder_inbatch_bq_corpus_best.pt"
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-12-02 23:16:12",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "transformers": "4.51.3",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "runtime_s": 57.27,
+  "metrics": {
+    "validation": {
+      "accuracy": 0.737587,
+      "f1_weighted": 0.737585,
+      "f1_pos": 0.737221,
+      "auc": 0.819511,
+      "threshold": 0.6,
+      "n_samples": 8620
+    },
+    "test": {
+      "accuracy": 0.744316,
+      "f1_weighted": 0.744333,
+      "f1_pos": 0.746024,
+      "auc": 0.824039,
+      "threshold": 0.6,
+      "n_samples": 8620
+    }
+  },
+  "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\biencoder_inbatch_bq_corpus_best.pt",
+  "loss": "inbatch_triplet",
+  "threshold": 0.6,
+  "threshold_source": "checkpoint"
+}

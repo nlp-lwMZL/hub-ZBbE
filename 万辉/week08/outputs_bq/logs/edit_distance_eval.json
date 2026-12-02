@@ -1,0 +1,46 @@
+{
+  "method": "edit_distance",
+  "argv": [
+    "baseline/edit_distance.py",
+    "--data_dir",
+    "data/bq_corpus"
+  ],
+  "args": {
+    "data_dir": "data/bq_corpus",
+    "split": "validation",
+    "limit": 0
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-12-01 22:52:03",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "transformers": "4.51.3"
+  },
+  "runtime_s": 3.4,
+  "metrics": {
+    "accuracy": 0.6885150812064965,
+    "f1": 0.6880594914069431,
+    "f1_pos": 0.6768564207485859,
+    "threshold": 0.21
+  },
+  "primary_variant": "char_jaccard",
+  "variants": {
+    "levenshtein": {
+      "accuracy": 0.6718097447795823,
+      "f1": 0.671556701131568,
+      "f1_pos": 0.6813830386304764,
+      "threshold": 0.14
+    },
+    "char_jaccard": {
+      "accuracy": 0.6885150812064965,
+      "f1": 0.6880594914069431,
+      "f1_pos": 0.6768564207485859,
+      "threshold": 0.21
+    }
+  },
+  "n_samples": 8620,
+  "split": "validation"
+}
