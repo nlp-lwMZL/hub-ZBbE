@@ -1,0 +1,46 @@
+{
+  "method": "edit_distance",
+  "argv": [
+    "baseline/edit_distance.py",
+    "--data_dir",
+    "data/lcqmc"
+  ],
+  "args": {
+    "data_dir": "data/lcqmc",
+    "split": "validation",
+    "limit": 0
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-11-30 22:18:13",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "transformers": "4.51.3"
+  },
+  "runtime_s": 3.66,
+  "metrics": {
+    "accuracy": 0.6558736650761191,
+    "f1": 0.6476841302489232,
+    "f1_pos": 0.5940222490282804,
+    "threshold": 0.73
+  },
+  "primary_variant": "char_jaccard",
+  "variants": {
+    "levenshtein": {
+      "accuracy": 0.6031583730970234,
+      "f1": 0.6014516288926849,
+      "f1_pos": 0.627572235846039,
+      "threshold": 0.51
+    },
+    "char_jaccard": {
+      "accuracy": 0.6558736650761191,
+      "f1": 0.6476841302489232,
+      "f1_pos": 0.5940222490282804,
+      "threshold": 0.73
+    }
+  },
+  "n_samples": 8802,
+  "split": "validation"
+}
