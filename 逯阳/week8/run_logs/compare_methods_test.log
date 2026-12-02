@@ -1,0 +1,39 @@
+设备: cuda  评估集: test
+
+=======================================================
+加载 biencoder_cosine ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  19%|█▊        | 37/199 [00:00<00:00, 294.76it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 947.30it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+=======================================================
+加载 biencoder_triplet ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 43/199 [00:00<00:00, 427.95it/s]Loading weights:  43%|████▎     | 86/199 [00:00<00:00, 381.31it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 872.73it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+=======================================================
+加载 crossencoder ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   5%|▍         | 9/199 [00:00<00:02, 89.96it/s]Loading weights:  18%|█▊        | 36/199 [00:00<00:00, 181.84it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 863.11it/s]
+模型: CrossEncoder (layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+========================================================================
+方法                          epoch  Accuracy  F1(weighted)           额外信息
+------------------------------------------------------------------------
+  biencoder_cosine              1    0.8176        0.8142 threshold=0.71
+  biencoder_triplet             1    0.8712        0.8712 threshold=0.80
+  crossencoder                  1    0.8558        0.8543         argmax
+
+─────────────────────────────────────────────────────────────────
+结论速览：
+  最高 Accuracy : biencoder_triplet (0.8712)
+  最高 F1       : biencoder_triplet  (0.8712)
+
+  Cosine vs Triplet (Δ):
+    Accuracy: +0.0536  F1: +0.0570
+    → TripletLoss 更优，三元组对语义距离的约束更精确
+
+对比日志 → D:\project\文本匹配项目\week08\outputs\logs\method_comparison.json
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\method_comparison_bar.png
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\biencoder_sim_distributions.png
