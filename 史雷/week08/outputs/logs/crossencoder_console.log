@@ -1,0 +1,23 @@
+设备: cuda
+加载 checkpoint: outputs/checkpoints/crossencoder_best.pt
+训练信息: {'bert_path': 'D:\\badou\\项目材料准备\\pretrain_models\\bert-base-chinese', 'data_dir': 'D:\\badou\\项目材料准备\\bert_text_matching\\data\\afqmc', 'num_hidden_layers': 4, 'epochs': 3, 'batch_size': 32, 'max_length': 128, 'lr': 2e-05, 'head_lr_mult': 5.0, 'warmup_ratio': 0.1, 'grad_accum': 1, 'balance_train': 0, 'tag': '', 'select_metric': 'weighted_f1', 'seed': 42, 'log_every': 50}
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|##########| 71/71 [00:00<00:00, 4049.27it/s]
+模型: CrossEncoder (layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+
+==========================================================
+CrossEncoder 评估结果（validation，4,316 条）
+  决策方式      : argmax（无需阈值）
+  Accuracy      : 0.6863
+  F1 (weighted) : 0.6620
+  F1 (正例)     : 0.3760
+
+              precision    recall  f1-score   support
+
+         不相似       0.73      0.86      0.79      2978
+          相似       0.49      0.30      0.38      1338
+
+    accuracy                           0.69      4316
+   macro avg       0.61      0.58      0.58      4316
+weighted avg       0.66      0.69      0.66      4316
+
