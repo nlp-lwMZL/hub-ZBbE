@@ -1,0 +1,99 @@
+设备: cuda
+加载 checkpoint: outputs/checkpoints/biencoder_triplet_best.pt
+训练信息: {'bert_path': 'D:\\badou\\项目材料准备\\pretrain_models\\bert-base-chinese', 'data_dir': 'D:\\badou\\项目材料准备\\bert_text_matching\\data\\afqmc', 'loss': 'triplet', 'pool': 'mean', 'num_hidden_layers': 4, 'epochs': 3, 'batch_size': 32, 'max_length': 64, 'lr': 2e-05, 'head_lr_mult': 5.0, 'warmup_ratio': 0.1, 'grad_accum': 1, 'margin': 0.3, 'balance_train': 0, 'tag': '', 'seed': 42, 'log_every': 50}
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|##########| 71/71 [00:00<00:00, 4519.31it/s]
+模型: BiEncoder (pool=mean, layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+
+==========================================================
+BiEncoder（triplet）评估结果（validation，4,316 条）
+  阈值          : 0.8000（读自 checkpoint）
+  Accuracy      : 0.6571
+  F1 (weighted) : 0.6581
+  F1 (正例)     : 0.4527
+  AUC           : 0.6771
+
+  [口径对照] 若在本集重搜阈值 0.80：Acc 0.6571 / F1(w) 0.6581（偏乐观，仅作参考，不要拿去做方案对比）
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 20313 (\N{CJK UNIFIED IDEOGRAPH-4F59}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 24358 (\N{CJK UNIFIED IDEOGRAPH-5F26}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 30456 (\N{CJK UNIFIED IDEOGRAPH-76F8}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 20284 (\N{CJK UNIFIED IDEOGRAPH-4F3C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 23494 (\N{CJK UNIFIED IDEOGRAPH-5BC6}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 20998 (\N{CJK UNIFIED IDEOGRAPH-5206}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 24067 (\N{CJK UNIFIED IDEOGRAPH-5E03}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 27491 (\N{CJK UNIFIED IDEOGRAPH-6B63}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 26679 (\N{CJK UNIFIED IDEOGRAPH-6837}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 26412 (\N{CJK UNIFIED IDEOGRAPH-672C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 36127 (\N{CJK UNIFIED IDEOGRAPH-8D1F}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 26368 (\N{CJK UNIFIED IDEOGRAPH-6700}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 20248 (\N{CJK UNIFIED IDEOGRAPH-4F18}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 38408 (\N{CJK UNIFIED IDEOGRAPH-9608}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:184: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 23494 (\N{CJK UNIFIED IDEOGRAPH-5BC6}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 30456 (\N{CJK UNIFIED IDEOGRAPH-76F8}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 20284 (\N{CJK UNIFIED IDEOGRAPH-4F3C}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 20998 (\N{CJK UNIFIED IDEOGRAPH-5206}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 24067 (\N{CJK UNIFIED IDEOGRAPH-5E03}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 20313 (\N{CJK UNIFIED IDEOGRAPH-4F59}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 24358 (\N{CJK UNIFIED IDEOGRAPH-5F26}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 27491 (\N{CJK UNIFIED IDEOGRAPH-6B63}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 26679 (\N{CJK UNIFIED IDEOGRAPH-6837}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 26412 (\N{CJK UNIFIED IDEOGRAPH-672C}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 36127 (\N{CJK UNIFIED IDEOGRAPH-8D1F}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 26368 (\N{CJK UNIFIED IDEOGRAPH-6700}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 20248 (\N{CJK UNIFIED IDEOGRAPH-4F18}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 38408 (\N{CJK UNIFIED IDEOGRAPH-9608}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+D:\badou\项目材料准备\bert_text_matching\common\metrics.py:188: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+  图表已保存 → D:\badou\项目材料准备\bert_text_matching\outputs\figures\biencoder_validation_sim_dist.png
+
+              precision    recall  f1-score   support
+
+         不相似       0.75      0.75      0.75      2978
+          相似       0.45      0.46      0.45      1338
+
+    accuracy                           0.66      4316
+   macro avg       0.60      0.60      0.60      4316
+weighted avg       0.66      0.66      0.66      4316
+

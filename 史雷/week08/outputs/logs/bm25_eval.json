@@ -1,0 +1,36 @@
+{
+  "method": "bm25",
+  "argv": [
+    "baseline/bm25.py"
+  ],
+  "args": {
+    "data_dir": "D:\\badou\\八斗课程\\week8-去重与相似\\code\\data\\afqmc",
+    "split": "validation",
+    "k1": 1.5,
+    "b": 0.75,
+    "limit": 0
+  },
+  "env": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-11-25 21:14:45",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "transformers": "5.5.3"
+  },
+  "runtime_s": 69.37,
+  "metrics": {
+    "accuracy": 0.6306765523632993,
+    "f1": 0.6251921014683626,
+    "f1_pos": 0.3739198743126473,
+    "threshold": 30.535530841875108,
+    "score_min": 0.9354,
+    "score_max": 198.2693
+  },
+  "n_samples": 4316,
+  "split": "validation",
+  "k1": 1.5,
+  "b": 0.75,
+  "score_ms_per_pair": 0.063
+}

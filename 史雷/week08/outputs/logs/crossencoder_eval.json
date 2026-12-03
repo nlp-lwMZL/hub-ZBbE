@@ -1,0 +1,36 @@
+{
+  "method": "crossencoder",
+  "argv": [
+    "crossencoder/evaluate.py",
+    "--ckpt",
+    "outputs/checkpoints/crossencoder_best.pt"
+  ],
+  "args": {
+    "ckpt": "outputs/checkpoints/crossencoder_best.pt",
+    "data_dir": "D:\\badou\\项目材料准备\\bert_text_matching\\data\\afqmc",
+    "bert_path": "D:\\badou\\项目材料准备\\pretrain_models\\bert-base-chinese",
+    "batch_size": 64,
+    "max_length": 128,
+    "split": "validation",
+    "tag": ""
+  },
+  "env": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-11-23 18:58:40",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "transformers": "5.5.3"
+  },
+  "runtime_s": 11.7,
+  "metrics": {
+    "accuracy": 0.686284,
+    "f1_weighted": 0.66199,
+    "f1_pos": 0.376037,
+    "n_samples": 4316
+  },
+  "split": "validation",
+  "ckpt": "D:\\badou\\项目材料准备\\bert_text_matching\\outputs\\checkpoints\\crossencoder_best.pt",
+  "decision": "argmax"
+}
