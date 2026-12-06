@@ -1,0 +1,44 @@
+{
+  "method": "edit_distance",
+  "argv": [
+    "baseline/edit_distance.py"
+  ],
+  "args": {
+    "data_dir": "D:\\badou\\项目材料准备\\bert_text_matching\\data\\afqmc",
+    "split": "validation",
+    "limit": 0
+  },
+  "env": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-11-23 17:47:26",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "transformers": "5.5.3"
+  },
+  "runtime_s": 22.32,
+  "metrics": {
+    "accuracy": 0.6373957367933272,
+    "f1": 0.625743052455248,
+    "f1_pos": 0.35357290375877737,
+    "threshold": 0.46
+  },
+  "primary_variant": "char_jaccard",
+  "variants": {
+    "levenshtein": {
+      "accuracy": 0.656858202038925,
+      "f1": 0.6210405273779497,
+      "f1_pos": 0.2786166585484657,
+      "threshold": 0.45
+    },
+    "char_jaccard": {
+      "accuracy": 0.6373957367933272,
+      "f1": 0.625743052455248,
+      "f1_pos": 0.35357290375877737,
+      "threshold": 0.46
+    }
+  },
+  "n_samples": 4316,
+  "split": "validation"
+}
