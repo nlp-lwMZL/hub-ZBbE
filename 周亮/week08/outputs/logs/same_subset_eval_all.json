@@ -1,0 +1,191 @@
+{
+  "dataset": "bq_corpus / validation.jsonl",
+  "sampling": {
+    "seed": 42,
+    "n": 200,
+    "stratified": true,
+    "indices_file": "/content/drive/MyDrive/week8/outputs/logs/same_subset_indices_all.json"
+  },
+  "protocol": "阈值来自全量 validation 冻结，不在子集上重搜",
+  "skipped_methods": [],
+  "arms": [
+    {
+      "key": "bm25",
+      "label": "BM25",
+      "kind": "baseline",
+      "metrics": {
+        "n": 200,
+        "accuracy": 0.655,
+        "f1_pos": 0.7206477732793523,
+        "f1_weighted": 0.6348336905612448,
+        "auc": 0.7836,
+        "threshold": 5.332473347334173
+      },
+      "decision": "frozen thr=5.332",
+      "threshold": 5.332473347334173,
+      "scores_file": "/content/drive/MyDrive/week8/outputs/predictions/same_subset_validation_bm25_scores.json",
+      "meta": {
+        "tokenizer": "char_uni+bigram",
+        "k1": 1.5,
+        "b": 0.75,
+        "idf_sentences": 12359,
+        "trained": false,
+        "threshold_source": "full validation",
+        "val_search_f1_pos": 0.7125138837467605
+      }
+    },
+    {
+      "key": "levenshtein",
+      "label": "Levenshtein",
+      "kind": "baseline",
+      "metrics": {
+        "n": 200,
+        "accuracy": 0.635,
+        "f1_pos": 0.6866952789699571,
+        "f1_weighted": 0.6247847652334815,
+        "auc": 0.72765,
+        "threshold": 0.07
+      },
+      "decision": "frozen thr=0.070",
+      "threshold": 0.07,
+      "scores_file": "/content/drive/MyDrive/week8/outputs/predictions/same_subset_validation_levenshtein_scores.json",
+      "meta": {
+        "similarity": "1 - edit_distance/max_len",
+        "trained": false,
+        "threshold_source": "full validation",
+        "val_search_f1_pos": 0.7005520654863887
+      }
+    },
+    {
+      "key": "char_jaccard",
+      "label": "Char Jaccard",
+      "kind": "baseline",
+      "metrics": {
+        "n": 200,
+        "accuracy": 0.7,
+        "f1_pos": 0.7368421052631579,
+        "f1_weighted": 0.6940024479804161,
+        "auc": 0.7852,
+        "threshold": 0.12272727272727273
+      },
+      "decision": "frozen thr=0.123",
+      "threshold": 0.12272727272727273,
+      "scores_file": "/content/drive/MyDrive/week8/outputs/predictions/same_subset_validation_char_jaccard_scores.json",
+      "meta": {
+        "similarity": "char-set Jaccard",
+        "trained": false,
+        "threshold_source": "full validation",
+        "val_search_f1_pos": 0.7161572052401747
+      }
+    },
+    {
+      "key": "tfidf_svm",
+      "label": "TF-IDF + LinearSVC",
+      "kind": "baseline",
+      "metrics": {
+        "n": 200,
+        "accuracy": 0.67,
+        "f1_pos": 0.7130434782608696,
+        "f1_weighted": 0.6624040920716112,
+        "auc": 0.7599,
+        "threshold": -0.31017307997890464
+      },
+      "decision": "frozen thr=-0.310",
+      "threshold": -0.31017307997890464,
+      "scores_file": "/content/drive/MyDrive/week8/outputs/predictions/same_subset_validation_tfidf_svm_scores.json",
+      "meta": {
+        "n_features": 14238,
+        "C": 1.0,
+        "trained": true,
+        "threshold_source": "full validation",
+        "val_search_f1_pos": 0.7173420092674752
+      }
+    },
+    {
+      "key": "biencoder_cosine",
+      "label": "BiEncoder-Cosine",
+      "kind": "biencoder",
+      "metrics": {
+        "n": 200,
+        "accuracy": 0.86,
+        "f1_pos": 0.8627450980392157,
+        "f1_weighted": 0.8599439775910364,
+        "auc": 0.93,
+        "threshold": 0.5527556875348092
+      },
+      "decision": "frozen thr=0.553",
+      "threshold": 0.5527556875348092,
+      "scores_file": "/content/drive/MyDrive/week8/outputs/predictions/same_subset_validation_biencoder_cosine_scores.json",
+      "meta": {
+        "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/biencoder_cosine_best.pt",
+        "loss": "cosine",
+        "threshold_source": "checkpoint (validation during training)"
+      }
+    },
+    {
+      "key": "biencoder_triplet",
+      "label": "BiEncoder-Triplet",
+      "kind": "biencoder",
+      "metrics": {
+        "n": 200,
+        "accuracy": 0.815,
+        "f1_pos": 0.8262910798122066,
+        "f1_weighted": 0.8142150586226807,
+        "auc": 0.8855,
+        "threshold": 0.5873332522809505
+      },
+      "decision": "frozen thr=0.587",
+      "threshold": 0.5873332522809505,
+      "scores_file": "/content/drive/MyDrive/week8/outputs/predictions/same_subset_validation_biencoder_triplet_scores.json",
+      "meta": {
+        "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/biencoder_triplet_best.pt",
+        "loss": "triplet",
+        "threshold_source": "checkpoint (validation during training)"
+      }
+    },
+    {
+      "key": "crossencoder",
+      "label": "CrossEncoder",
+      "kind": "crossencoder",
+      "metrics": {
+        "n": 200,
+        "accuracy": 0.82,
+        "f1_pos": 0.8125,
+        "f1_weighted": 0.8197115384615384,
+        "auc": 0.9152,
+        "threshold": 0.5
+      },
+      "decision": "argmax",
+      "threshold": null,
+      "scores_file": "/content/drive/MyDrive/week8/outputs/predictions/same_subset_validation_crossencoder_scores.json",
+      "meta": {
+        "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/crossencoder_best.pt",
+        "decision": "argmax",
+        "threshold_source": "n/a"
+      }
+    },
+    {
+      "key": "bge",
+      "label": "BGE-base-zh-v1.5",
+      "kind": "bge",
+      "metrics": {
+        "n": 200,
+        "accuracy": 0.82,
+        "f1_pos": 0.8235294117647058,
+        "f1_weighted": 0.8199279711884754,
+        "auc": 0.9042,
+        "threshold": 0.6874433359503747
+      },
+      "decision": "frozen thr=0.687",
+      "threshold": 0.6874433359503747,
+      "scores_file": "/content/drive/MyDrive/week8/outputs/predictions/same_subset_validation_bge_scores.json",
+      "meta": {
+        "model": "/content/models/bge-base-zh-v1.5",
+        "pooling": "cls",
+        "trained": false,
+        "threshold_source": "full validation",
+        "val_search_f1_pos": 0.8162443007104231
+      }
+    }
+  ]
+}

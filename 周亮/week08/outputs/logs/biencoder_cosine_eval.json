@@ -1,0 +1,24 @@
+{
+  "method": "biencoder_cosine",
+  "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/biencoder_cosine_best.pt",
+  "threshold_source": "checkpoint (searched on validation during training)",
+  "threshold": 0.5527556875348092,
+  "splits": {
+    "validation": {
+      "n": 8620,
+      "accuracy": 0.8191415313225058,
+      "f1_pos": 0.8328508630856652,
+      "auc": 0.8967114578860093,
+      "threshold": 0.5527556875348092
+    },
+    "test": {
+      "n": 8620,
+      "accuracy": 0.8122969837587007,
+      "f1_pos": 0.8281648258283772,
+      "auc": 0.8905271016249279,
+      "threshold": 0.5527556875348092
+    }
+  },
+  "device": "cuda",
+  "runtime_s": 13.5
+}
