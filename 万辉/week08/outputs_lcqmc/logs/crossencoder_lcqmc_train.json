@@ -1,0 +1,82 @@
+{
+  "method": "crossencoder_lcqmc",
+  "argv": [
+    "mycode/train_crossencoder.py",
+    "--data_dir",
+    "data/lcqmc"
+  ],
+  "args": {
+    "bert_path": "F:\\ai\\LLM\\8\\week08\\pretrain_models\\roberta-base-chinese",
+    "data_dir": "data/lcqmc",
+    "train_file": "train_sample_30k.jsonl",
+    "val_file": "validation.jsonl",
+    "test_file": "test.jsonl",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "max_length": 128,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "balance_train": 0,
+    "tag": "",
+    "select_metric": "weighted_f1",
+    "seed": 42,
+    "log_every": 50,
+    "eval_only": false,
+    "ckpt": null
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-12-01 21:18:48",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "transformers": "4.51.3",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "params": 45566210,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.378849,
+      "epoch_time_s": 153.4,
+      "val_acc": 0.789366,
+      "val_f1_weighted": 0.789099,
+      "val_f1_pos": 0.796621,
+      "train_acc": 0.804533,
+      "lr": 1.481247532570075e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.230349,
+      "epoch_time_s": 153.8,
+      "val_acc": 0.802318,
+      "val_f1_weighted": 0.801404,
+      "val_f1_pos": 0.814894,
+      "train_acc": 0.906567,
+      "lr": 7.406237662850375e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.195559,
+      "epoch_time_s": 148.1,
+      "val_acc": 0.808793,
+      "val_f1_weighted": 0.808398,
+      "val_f1_pos": 0.817125,
+      "train_acc": 0.9219,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 456.7,
+  "finished": true,
+  "train_elapsed_s": 455.3,
+  "best_epoch": 3,
+  "best_select_metric": "weighted_f1",
+  "best_value": 0.8084,
+  "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\crossencoder_lcqmc_best.pt",
+  "peak_gpu_mb": 1446.1
+}

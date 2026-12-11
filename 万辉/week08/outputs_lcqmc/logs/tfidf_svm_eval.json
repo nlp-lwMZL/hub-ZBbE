@@ -1,0 +1,46 @@
+{
+  "method": "tfidf_svm",
+  "argv": [
+    "baseline/tfidf_svm.py",
+    "--data_dir",
+    "data/lcqmc",
+    "--train_file",
+    "train_sample_30k.jsonl"
+  ],
+  "args": {
+    "data_dir": "data/lcqmc",
+    "train_file": "train_sample_30k.jsonl",
+    "split": "validation",
+    "C": 1.0,
+    "ngram_min": 1,
+    "ngram_max": 3,
+    "max_features": 300000
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-11-30 22:19:48",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "transformers": "4.51.3"
+  },
+  "runtime_s": 4.34,
+  "metrics": {
+    "accuracy": 0.6443990002272211,
+    "f1": 0.6443988900703539,
+    "f1_pos": 0.6442373266651512,
+    "threshold": -0.032466222038586956
+  },
+  "n_samples": 8802,
+  "split": "validation",
+  "C": 1.0,
+  "ngram": "1-3",
+  "n_features": 114225,
+  "fit_s": 0.2,
+  "metrics_at_default_threshold": {
+    "accuracy": 0.6424676209952284,
+    "f1": 0.6423494482325498,
+    "f1_pos": 0.6358903158625477
+  }
+}

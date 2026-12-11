@@ -1,0 +1,69 @@
+{
+  "method": "biencoder_triplet_bq_corpus",
+  "argv": [
+    "mycode/train_biencoder.py",
+    "--data_dir",
+    "data/bq_corpus",
+    "--train_file",
+    "train_sample_10k.jsonl",
+    "--loss",
+    "triplet"
+  ],
+  "args": {
+    "bert_path": "F:\\ai\\LLM\\8\\week08\\pretrain_models\\roberta-base-chinese",
+    "data_dir": "data/bq_corpus",
+    "train_file": "train_sample_10k.jsonl",
+    "val_file": "validation.jsonl",
+    "test_file": "test.jsonl",
+    "loss": "triplet",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "",
+    "seed": 42,
+    "log_every": 50,
+    "eval_only": false,
+    "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\biencoder_triplet_bq_corpus_best.pt"
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-12-01 21:48:36",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "transformers": "4.51.3",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "runtime_s": 68.73,
+  "metrics": {
+    "validation": {
+      "accuracy": 0.734223,
+      "f1_weighted": 0.733728,
+      "f1_pos": 0.745755,
+      "auc": 0.809917,
+      "threshold": 0.61,
+      "n_samples": 8620
+    },
+    "test": {
+      "accuracy": 0.740023,
+      "f1_weighted": 0.739521,
+      "f1_pos": 0.753112,
+      "auc": 0.811643,
+      "threshold": 0.61,
+      "n_samples": 8620
+    }
+  },
+  "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\biencoder_triplet_bq_corpus_best.pt",
+  "loss": "triplet",
+  "threshold": 0.61,
+  "threshold_source": "checkpoint"
+}

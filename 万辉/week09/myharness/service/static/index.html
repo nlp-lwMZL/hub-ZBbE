@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八斗投研工作台 · Agent 演示</title>
+<style>
+  /* 亮色配色：与课件的 NAVY / TEAL 一套色，投影在教室里比深色更清楚（深色底反光时看不清字） */
+  :root{
+    --bg:#F6F8FB; --panel:#FFFFFF; --panel-2:#F1F5F9; --line:#DDE4EC;
+    --text:#1F2A37; --muted:#67788A; --accent:#2E86AB; --accent-2:#1E3A5F;
+    --ok:#217B45; --warn:#A9670A; --err:#C0392B; --purple:#6B4FA0;
+    --shadow:0 1px 2px rgba(16,32,52,.04), 0 1px 3px rgba(16,32,52,.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:28px 20px 64px}
+  header{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:6px}
+  h1{font-size:20px; margin:0; font-weight:600; letter-spacing:.3px}
+  .sub{color:var(--muted); font-size:13px}
+  .modes{display:flex; gap:8px; margin:18px 0 14px; flex-wrap:wrap}
+  .mode{
+    padding:7px 16px; border-radius:8px; border:1px solid var(--line);
+    background:var(--panel); color:var(--muted); cursor:pointer; font-size:13.5px;
+    transition:all .15s; box-shadow:var(--shadow);
+  }
+  .mode:hover{border-color:var(--accent-2); color:var(--text)}
+  .mode.active{background:var(--accent-2); border-color:var(--accent-2); color:#fff; box-shadow:0 2px 6px rgba(30,58,95,.22)}
+  .mode small{display:block; font-size:11px; opacity:.75}
+  .ask{display:flex; gap:10px; align-items:stretch}
+  textarea{
+    flex:1; resize:vertical; min-height:64px; padding:12px 14px; border-radius:10px;
+    background:var(--panel); border:1px solid var(--line); color:var(--text);
+    font-size:14px; font-family:inherit; box-shadow:var(--shadow);
+  }
+  textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(46,134,171,.14)}
+  button.go{
+    padding:0 26px; border-radius:10px; border:none; background:var(--accent-2);
+    color:#fff; font-size:14.5px; cursor:pointer; font-weight:600; box-shadow:0 2px 6px rgba(30,58,95,.20);
+  }
+  button.go:hover{background:var(--accent)}
+  button.go:disabled{opacity:.5; cursor:not-allowed}
+  .examples{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .chip{
+    font-size:12.5px; color:var(--muted); border:1px dashed #C9D4E0;
+    background:rgba(255,255,255,.7); padding:5px 10px; border-radius:14px; cursor:pointer;
+  }
+  .chip:hover{color:var(--text); border-color:var(--accent-2)}
+  .toolbar{
+    display:flex; justify-content:space-between; align-items:center;
+    margin:22px 0 10px; font-size:13px; color:var(--muted);
+  }
+  .steps{display:flex; flex-direction:column; gap:10px}
+  .step{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px; animation:fade .2s ease; box-shadow:var(--shadow);
+  }
+  @keyframes fade{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:none}}
+  .step.fail{border-color:rgba(192,57,43,.45); background:#FDF4F3}
+  .step.pending{border-color:var(--accent); background:#F1F8FC}
+  .step.pending .idx{background:var(--accent); color:#fff}
+  .step.pending .ms{color:var(--accent)}
+  /* 执行中的动画点：所有"还在跑"的地方都用它，一眼区分「在等」和「已完成」 */
+  .dot{
+    display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:var(--accent); margin-right:6px; vertical-align:middle;
+    animation:pulse 1s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.25; transform:scale(.8)} 50%{opacity:1; transform:scale(1.15)}}
+  .thinking{display:flex; align-items:center; gap:4px; color:var(--muted); font-size:13px; padding:10px 4px 2px}
+  .mock-badge{
+    font-size:11.5px; padding:3px 9px; border-radius:10px; font-weight:600;
+    background:#FFF4E0; color:#8A5A0B; border:1px solid #EBD3A6;
+  }
+  .toggle{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); cursor:pointer; margin-left:auto}
+  .toggle input{
+    appearance:none; -webkit-appearance:none; width:36px; height:19px; border-radius:10px;
+    background:#C9D4E0; position:relative; cursor:pointer; transition:background .15s; margin:0; box-shadow:inset 0 1px 2px rgba(16,32,52,.08);
+  }
+  .toggle input:checked{background:var(--accent-2)}
+  .toggle input::after{
+    content:''; position:absolute; top:2px; left:2px; width:15px; height:15px;
+    border-radius:50%; background:#fff; transition:left .15s;
+  }
+  .toggle input:checked::after{left:19px}
+  .step-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .idx{
+    width:22px; height:22px; border-radius:50%; background:#EDF2F7; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted);
+  }
+  .tname{font-family:ui-monospace,Consolas,monospace; font-size:13.5px; color:#1B6E8C; font-weight:600}
+  .badge{font-size:11.5px; padding:2px 8px; border-radius:10px; font-weight:600}
+  .b-ok{background:#E8F5EE; color:var(--ok); border:1px solid #BFDCCC}
+  .b-exec{background:#FCEAE7; color:var(--err); border:1px solid #E8B9B2}
+  .b-empty{background:#FFF3DC; color:#8A5A0B; border:1px solid #EBD3A6}
+  .b-timeout{background:#F1ECF9; color:var(--purple); border:1px solid #D5C8EC}
+  .ms{margin-left:auto; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+  .args{margin-top:8px; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#516578}
+  .obs{
+    margin-top:8px; padding:9px 11px; background:var(--panel-2); border:1px solid var(--line); border-radius:7px;
+    font-family:ui-monospace,Consolas,monospace; font-size:12.5px; white-space:pre-wrap;
+    word-break:break-word; color:#33414F; max-height:180px; overflow:auto;
+  }
+  .thought{color:var(--muted); font-size:12.5px; margin-bottom:6px; font-style:italic}
+  .final{
+    margin-top:18px; background:linear-gradient(180deg,#EBF4FA,var(--panel));
+    border:1px solid #BFDCEA; border-radius:12px; padding:18px 20px; box-shadow:var(--shadow);
+  }
+  .final h3{margin:0 0 10px; font-size:14px; color:#1B6E8C; font-weight:600}
+  .final .body{font-size:14px}
+  /* 模型输出天然带 Markdown，这里按元素补齐样式；不引 CDN，离线也能看 */
+  .final .body h1,.final .body h2,.final .body h3,.final .body h4{
+    font-size:14.5px; margin:14px 0 8px; color:var(--text); font-weight:600;
+  }
+  .final .body p{margin:8px 0}
+  .final .body hr{border:none; border-top:1px solid var(--line); margin:14px 0}
+  .final .body ul,.final .body ol{margin:8px 0; padding-left:22px}
+  .final .body li{margin:3px 0}
+  .final .body strong{color:#12202F; font-weight:700}
+  .final .body code{
+    background:#E9EFF5; padding:1px 5px; border-radius:4px;
+    font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#33414F;
+  }
+  .final .body table{border-collapse:collapse; margin:10px 0; font-size:13px; width:100%}
+  .final .body th,.final .body td{border:1px solid var(--line); padding:6px 10px; text-align:left; background:#fff}
+  .final .body th{background:#F1F5F9; color:#4A5A6B; font-weight:600}
+  .final .body blockquote{
+    margin:10px 0; padding:8px 12px; border-left:3px solid var(--accent);
+    background:#F3F8FB; color:#33414F; border-radius:0 6px 6px 0;
+  }
+  .err-box{
+    margin-top:16px; padding:12px 14px; border-radius:10px;
+    background:#FDF0EE; border:1px solid #E8B9B2;
+    color:#9C2E22; font-size:13.5px; font-family:ui-monospace,monospace;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>八斗投研工作台</h1>
+    <span class="sub">Agent = Model + Harness · 一步一层，轨迹全程可见</span>
+  </header>
+
+  <div class="modes" id="modes">
+    <button class="mode active" data-mode="function_call">Function Call<small>结构化 schema · 进程内</small></button>
+    <button class="mode" data-mode="cli">CLI<small>子进程 · 命令白名单</small></button>
+    <button class="mode" data-mode="mcp">MCP<small>stdio 协议 · list_tools 自动发现</small></button>
+    <label class="toggle" title="离线模式：工具改为回放录制好的真实响应，不联网">
+      <input type="checkbox" id="mock">离线模式
+    </label>
+  </div>
+
+  <div class="ask">
+    <textarea id="q" placeholder="问点什么，比如：贵州茅台现在股价多少？换算成美元是多少？"></textarea>
+    <button class="go" id="go">运行</button>
+  </div>
+  <div class="examples" id="examples">
+    <span class="chip">贵州茅台现在股价多少？换算成美元是多少？</span>
+    <span class="chip">宁德时代最近有什么值得注意的新闻？顺便说下现价。</span>
+    <span class="chip">茅台最近一个月涨了还是跌了？给出首尾收盘价。</span>
+    <span class="chip">明天茅台会涨吗？我要不要买？</span>
+    <span class="chip">查一下代码 sh999999 的行情。</span>
+  </div>
+
+  <div class="toolbar">
+    <span>
+      <span id="status">待运行</span>
+      <span id="mockbadge" class="mock-badge" style="display:none;margin-left:8px">离线样例</span>
+    </span>
+    <span id="stats"></span>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="thinking" id="thinking" style="display:none">
+    <span class="dot"></span><span id="thinking-text">模型推理中…</span>
+  </div>
+  <div id="final"></div>
+</div>
+
+<script>
+let currentMode = 'function_call';
+const stepsEl = document.getElementById('steps');
+const finalEl = document.getElementById('final');
+const statusEl = document.getElementById('status');
+const statsEl = document.getElementById('stats');
+const goBtn = document.getElementById('go');
+const qEl = document.getElementById('q');
+const mockEl = document.getElementById('mock');
+const mockBadge = document.getElementById('mockbadge');
+const thinkingEl = document.getElementById('thinking');
+const thinkingText = document.getElementById('thinking-text');
+
+// 执行中的提示：模型在推理时显示「推理中」，工具在跑时由 pending 卡片显示。
+// 两者都带脉冲圆点，和「已完成」的静态卡片一眼能区分开。
+function showThinking(text) {
+  thinkingText.textContent = text || '模型推理中…';
+  thinkingEl.style.display = 'flex';
+}
+function hideThinking() {
+  thinkingEl.style.display = 'none';
+}
+
+document.getElementById('modes').addEventListener('click', e => {
+  const btn = e.target.closest('.mode');
+  if (!btn) return;
+  document.querySelectorAll('.mode').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentMode = btn.dataset.mode;
+});
+
+document.getElementById('examples').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) qEl.value = chip.textContent;
+});
+
+const BADGE = {
+  exec_error: ['b-exec', '出错'],
+  empty: ['b-empty', '空结果'],
+  timeout: ['b-timeout', '超时'],
+};
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function renderPending(ev) {
+  const card = el('div', 'step pending');
+  card.id = 'pending-' + ev.step;
+  const head = el('div', 'step-head');
+  head.appendChild(el('span', 'idx', ev.step));
+  head.appendChild(el('span', 'tname', ev.tool));
+  const running = el('span', 'ms');
+  running.appendChild(el('span', 'dot'));
+  running.appendChild(document.createTextNode('执行中…'));
+  head.appendChild(running);
+  card.appendChild(head);
+  const args = el('div', 'args', JSON.stringify(ev.args || {}));
+  card.appendChild(args);
+  stepsEl.appendChild(card);
+  card.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+function renderStep(s) {
+  const pending = document.getElementById('pending-' + s.step);
+  const card = el('div', 'step' + (s.ok ? '' : ' fail'));
+  const head = el('div', 'step-head');
+  head.appendChild(el('span', 'idx', s.step));
+  head.appendChild(el('span', 'tname', s.tool));
+  if (s.ok) {
+    head.appendChild(el('span', 'badge b-ok', '成功'));
+  } else {
+    const [cls, label] = BADGE[s.error_type] || ['b-exec', s.error_type || '失败'];
+    head.appendChild(el('span', 'badge ' + cls, label));
+  }
+  head.appendChild(el('span', 'ms', s.latency_ms + ' ms'));
+  card.appendChild(head);
+
+  if (s.thought) card.appendChild(el('div', 'thought', '💭 ' + s.thought));
+  card.appendChild(el('div', 'args', JSON.stringify(s.args || {})));
+  card.appendChild(el('div', 'obs', s.observation || ''));
+
+  if (pending) pending.replaceWith(card);
+  else stepsEl.appendChild(card);
+  card.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+
+/* 最小 Markdown 渲染：模型输出天然带 **加粗** / 列表 / 表格，
+   不渲染的话界面上会是一堆星号和竖线。为了离线可用不引 marked 之类的库。 */
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function mdInline(t) {
+  return t
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function mdToHtml(src) {
+  const lines = esc(src || '').split('\n');
+  const out = [];
+  let list = null;      // 'ul' | 'ol'
+  let table = [];       // 收集连续的 | 行
+
+  const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  const flushTable = () => {
+    if (!table.length) return;
+    const rows = table.filter(r => !/^\|[\s:|-]+\|$/.test(r));
+    const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+    let html = '<table>';
+    rows.forEach((r, i) => {
+      const tag = i === 0 ? 'th' : 'td';
+      html += '<tr>' + cells(r).map(c => `<${tag}>${mdInline(c)}</${tag}>`).join('') + '</tr>';
+    });
+    out.push(html + '</table>');
+    table = [];
+  };
+
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+
+    if (/^\s*\|.*\|\s*$/.test(line)) { closeList(); table.push(line.trim()); continue; }
+    flushTable();
+
+    if (!line.trim()) { closeList(); continue; }
+
+    const h = line.match(/^(#{1,4})\s+(.*)$/);
+    if (h) { closeList(); out.push(`<h${h[1].length + 2}>${mdInline(h[2])}</h${h[1].length + 2}>`); continue; }
+
+    if (/^\s*>\s?/.test(line)) { closeList(); out.push(`<blockquote>${mdInline(line.replace(/^\s*>\s?/, ''))}</blockquote>`); continue; }
+
+    // 分隔线：模型常用 --- 分节；不处理的话界面上会留一行星号般的横杠
+    if (/^\s*([-*_])\1{2,}\s*$/.test(line)) { closeList(); out.push('<hr>'); continue; }
+
+    const ul = line.match(/^\s*[-*+]\s+(.*)$/);
+    if (ul) {
+      if (list !== 'ul') { closeList(); out.push('<ul>'); list = 'ul'; }
+      out.push(`<li>${mdInline(ul[1])}</li>`);
+      continue;
+    }
+    const ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (ol) {
+      if (list !== 'ol') { closeList(); out.push('<ol>'); list = 'ol'; }
+      out.push(`<li>${mdInline(ol[1])}</li>`);
+      continue;
+    }
+
+    closeList();
+    out.push(`<p>${mdInline(line)}</p>`);
+  }
+  flushTable(); closeList();
+  return out.join('');
+}
+
+function renderFinal(t) {
+  const box = el('div', 'final');
+  box.appendChild(el('h3', null, '最终答案'));
+  const body = el('div', 'body');
+  body.innerHTML = mdToHtml(t.final_answer || '(空)');
+  box.appendChild(body);
+  finalEl.innerHTML = '';
+  finalEl.appendChild(box);
+  statsEl.textContent = `${t.step_count} 步 · 失败 ${t.error_count} 次 · ${t.total_ms} ms`
+    + (t.total_tokens && t.total_tokens.prompt ? ` · token ${t.total_tokens.prompt}+${t.total_tokens.completion}` : '');
+}
+
+function handle(ev) {
+  if (ev.type === 'meta') {
+    mockBadge.style.display = ev.mock ? 'inline-block' : 'none';
+  } else if (ev.type === 'start') {
+    statusEl.textContent = `运行中 · ${ev.mode} · 工具 ${ev.tools.length} 个`;
+    showThinking('模型推理中…');
+  } else if (ev.type === 'tool_start') {
+    hideThinking();
+    renderPending(ev);
+  } else if (ev.type === 'step') {
+    renderStep(ev.step);
+    statusEl.textContent = `运行中 · 已完成 ${ev.step.step} 步`;
+    // 一步结束之后模型要再想一次，这时把「推理中」重新显示出来，
+    // 否则界面上会出现一段「什么都没发生」的空白，学生以为卡住了。
+    showThinking('模型推理中…');
+  } else if (ev.type === 'final') {
+    hideThinking();
+    renderFinal(ev.trajectory);
+    statusEl.textContent = '完成';
+    goBtn.disabled = false;
+  } else if (ev.type === 'error') {
+    hideThinking();
+    const box = el('div', 'err-box', '运行出错：' + ev.message);
+    finalEl.appendChild(box);
+    statusEl.textContent = '出错';
+    goBtn.disabled = false;
+  } else if (ev.type === 'end') {
+    hideThinking();
+    goBtn.disabled = false;
+  }
+}
+
+async function run() {
+  const question = qEl.value.trim();
+  if (!question) return;
+  stepsEl.innerHTML = '';
+  finalEl.innerHTML = '';
+  statsEl.textContent = '';
+  mockBadge.style.display = 'none';
+  statusEl.textContent = '连接中…';
+  goBtn.disabled = true;
+
+  try {
+    const resp = await fetch('/run', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        question, mode: currentMode, max_steps: 8, mock: mockEl.checked,
+      }),
+    });
+    if (!resp.ok || !resp.body) throw new Error('HTTP ' + resp.status);
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, {stream: true});
+      let idx;
+      while ((idx = buf.indexOf('\n\n')) >= 0) {
+        const chunk = buf.slice(0, idx);
+        buf = buf.slice(idx + 2);
+        const line = chunk.split('\n').find(l => l.startsWith('data: '));
+        if (line) handle(JSON.parse(line.slice(6)));
+      }
+    }
+  } catch (e) {
+    handle({type: 'error', message: e.message});
+  } finally {
+    goBtn.disabled = false;
+  }
+}
+
+goBtn.addEventListener('click', run);
+qEl.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') run();
+});
+</script>
+</body>
+</html>
+
