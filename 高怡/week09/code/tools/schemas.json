@@ -1,0 +1,158 @@
+{
+  "version": "1.0",
+  "description": "所有工具的 schema 集中定义。registry 启动时从这里加载。",
+  "tools": [
+    {
+      "name": "fund_recommend",
+      "display_name": "基金检索",
+      "description": "根据用户的投资需求、风险偏好、目标收益等条件，从基金池中检索并返回最合适的基金。当用户想'找基金''推荐基金''筛选基金'时调用此工具。返回基金代码、名称、类型、规模、公司等关键字段，后续查询详细信息需要先拿到基金代码。",
+      "impl_type": "http_service",
+      "service_endpoint": "http://127.0.0.1:8000/api/search_top",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "用户的基金需求描述，例如「推荐一只低风险的债券基金」「我想买新能源主题的基金」"
+          }
+        },
+        "required": ["query"]
+      },
+      "returns": {
+        "type": "object",
+        "description": "按匹配度从高到低排序的基金列表"
+      }
+    },
+    {
+      "name": "fund_detail",
+      "display_name": "基金详细信息",
+      "description": "查询单只基金的详细基础信息，包括基金名称、类型、成立时间、规模、基金公司、基金经理、托管银行、投资策略、业绩比较基准等，同时返回最新的单位净值、净值日期、日增长率、各周期收益率。需要先知道基金代码（6 位数字）。",
+      "impl_type": "akshare",
+      "ak_funcs": ["fund_individual_basic_info_xq", "fund_info_index_em"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码，例如 '000001'。可以先通过 fund_recommend 获取基金代码。"
+          }
+        },
+        "required": ["symbol"]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金基础信息（键值对）和净值收益率数据"
+      }
+    },
+    {
+      "name": "fund_nav_estimate",
+      "display_name": "基金净值估算",
+      "description": "查询单只基金的最新净值估算值（单位净值、净值日期、日增长率）。只覆盖指数型基金，非指数型基金可能查不到。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": ["fund_info_index_em"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": ["symbol"]
+      },
+      "returns": {
+        "type": "object",
+        "description": "净值和估算数据"
+      }
+    },
+    {
+      "name": "fund_achievement",
+      "display_name": "基金业绩",
+      "description": "查询单只基金的历史业绩表现，包括各周期（年度/季度/月度）的区间收益率、最大回撤、同类排名。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": ["fund_individual_achievement_xq"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": ["symbol"]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金历史业绩数据"
+      }
+    },
+    {
+      "name": "fund_holding",
+      "display_name": "基金持仓",
+      "description": "查询单只基金在某一年度的持仓明细，包括持仓股票代码、名称、占净值比例、持仓市值、所属季度。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": ["fund_portfolio_hold_em"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          },
+          "date": {
+            "type": "string",
+            "description": "年份，例如 '2024'。默认当前年份。",
+            "default": "2024"
+          }
+        },
+        "required": ["symbol"]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金持仓明细"
+      }
+    },
+    {
+      "name": "fund_announcement",
+      "display_name": "基金公告",
+      "description": "查询单只基金的公告历史，包含三类：分红公告（分红日期/金额/方式）、定期报告公告（年报/半年报/季报）、人事变更公告（基金经理/高管任免）。返回结果按公告日期降序排列，并带 category 字段区分公告类型。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": ["fund_announcement_dividend_em", "fund_announcement_report_em", "fund_announcement_personnel_em"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": ["symbol"]
+      },
+      "returns": {
+        "type": "object",
+        "description": "合并后的公告列表，带 category 区分类型"
+      }
+    },
+    {
+      "name": "fund_analysis",
+      "display_name": "基金数据分析",
+      "description": "查询单只基金的综合风险收益分析指标，包括较同类风险收益比、较同类抗风险波动、年化波动率、年化夏普比率、最大回撤。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": ["fund_individual_analysis_xq"],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": ["symbol"]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金风险收益分析指标"
+      }
+    }
+  ]
+}
