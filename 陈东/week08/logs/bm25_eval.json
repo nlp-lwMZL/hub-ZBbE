@@ -1,0 +1,20 @@
+{
+  "method": "bm25",
+  "dataset": "lcqmc/validation.jsonl",
+  "metrics": {
+    "accuracy": 0.7213133378777551,
+    "f1": 0.7202368286046504,
+    "f1_pos": 0.7376189966841373,
+    "threshold": 67.7619592507106,
+    "score_min": 0.0,
+    "score_max": 211.7561
+  },
+  "config": {
+    "k1": 1.5,
+    "b": 0.75,
+    "split": "validation",
+    "n_samples": 8802
+  },
+  "runtime_s": 0.79,
+  "score_ms_per_pair": 0.01
+}

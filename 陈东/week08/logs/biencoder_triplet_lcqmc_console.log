@@ -1,0 +1,99 @@
+设备: cuda
+加载 checkpoint: F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\homework\outputs\checkpoints\biencoder_triplet_lcqmc_best.pt
+训练信息: {'bert_path': 'F:\\learn\\ai-llm\\badou\\course\\week4-大语言模型\\bert-base-chinese', 'data_dir': 'F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\data\\lcqmc', 'loss': 'triplet', 'pool': 'mean', 'num_hidden_layers': 4, 'epochs': 3, 'batch_size': 32, 'max_length': 64, 'lr': 2e-05, 'head_lr_mult': 5.0, 'warmup_ratio': 0.1, 'grad_accum': 1, 'margin': 0.3, 'balance_train': 0, 'tag': 'lcqmc', 'seed': 42, 'log_every': 50}
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|##########| 71/71 [00:00<00:00, 47344.29it/s]
+模型: BiEncoder (pool=mean, layers=4)
+参数量: 45.6M  (BERT 骨干: 45.6M)
+
+==========================================================
+BiEncoder（triplet）评估结果（validation，8,802 条）
+  阈值          : 0.8800（读自 checkpoint）
+  Accuracy      : 0.7197
+  F1 (weighted) : 0.7192
+  F1 (正例)     : 0.7070
+  AUC           : 0.8031
+
+  [口径对照] 若在本集重搜阈值 0.88：Acc 0.7197 / F1(w) 0.7192（偏乐观，仅作参考，不要拿去做方案对比）
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 20313 (\N{CJK UNIFIED IDEOGRAPH-4F59}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 24358 (\N{CJK UNIFIED IDEOGRAPH-5F26}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 30456 (\N{CJK UNIFIED IDEOGRAPH-76F8}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 20284 (\N{CJK UNIFIED IDEOGRAPH-4F3C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 23494 (\N{CJK UNIFIED IDEOGRAPH-5BC6}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 20998 (\N{CJK UNIFIED IDEOGRAPH-5206}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 24067 (\N{CJK UNIFIED IDEOGRAPH-5E03}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 27491 (\N{CJK UNIFIED IDEOGRAPH-6B63}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 26679 (\N{CJK UNIFIED IDEOGRAPH-6837}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 26412 (\N{CJK UNIFIED IDEOGRAPH-672C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 36127 (\N{CJK UNIFIED IDEOGRAPH-8D1F}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 26368 (\N{CJK UNIFIED IDEOGRAPH-6700}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 20248 (\N{CJK UNIFIED IDEOGRAPH-4F18}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 38408 (\N{CJK UNIFIED IDEOGRAPH-9608}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:184: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 23494 (\N{CJK UNIFIED IDEOGRAPH-5BC6}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 30456 (\N{CJK UNIFIED IDEOGRAPH-76F8}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 20284 (\N{CJK UNIFIED IDEOGRAPH-4F3C}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 20998 (\N{CJK UNIFIED IDEOGRAPH-5206}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 24067 (\N{CJK UNIFIED IDEOGRAPH-5E03}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 20313 (\N{CJK UNIFIED IDEOGRAPH-4F59}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 24358 (\N{CJK UNIFIED IDEOGRAPH-5F26}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 27491 (\N{CJK UNIFIED IDEOGRAPH-6B63}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 26679 (\N{CJK UNIFIED IDEOGRAPH-6837}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 26412 (\N{CJK UNIFIED IDEOGRAPH-672C}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 36127 (\N{CJK UNIFIED IDEOGRAPH-8D1F}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 26368 (\N{CJK UNIFIED IDEOGRAPH-6700}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 20248 (\N{CJK UNIFIED IDEOGRAPH-4F18}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 38408 (\N{CJK UNIFIED IDEOGRAPH-9608}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\common\metrics.py:188: UserWarning: Glyph 20540 (\N{CJK UNIFIED IDEOGRAPH-503C}) missing from font(s) DejaVu Sans.
+  fig.savefig(save_path, dpi=150)
+  图表已保存 → F:\learn\ai-llm\badou\course\week8\week8-文本匹配\code\homework\outputs\figures\biencoder_validation_sim_dist.png
+
+              precision    recall  f1-score   support
+
+         不相似       0.70      0.76      0.73      4400
+          相似       0.74      0.68      0.71      4402
+
+    accuracy                           0.72      8802
+   macro avg       0.72      0.72      0.72      8802
+weighted avg       0.72      0.72      0.72      8802
+
