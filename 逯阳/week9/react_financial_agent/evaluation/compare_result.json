@@ -1,0 +1,225 @@
+[
+  {
+    "id": "Q1",
+    "question": "贵州茅台和五粮液2023年的毛利率哪家更高？差多少个百分点？",
+    "expected_tools": [
+      "rag_search",
+      "rag_search",
+      "calculator"
+    ],
+    "note": "跨公司对比 + 计算",
+    "mode": "manual",
+    "model": "deepseek-v4-flash",
+    "rounds": 6,
+    "total_steps": 6,
+    "elapsed_s": 36.2,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [
+      "company_lookup",
+      "company_lookup",
+      "rag_search",
+      "rag_search",
+      "rag_search",
+      "calculator"
+    ],
+    "final_answer": "**贵州茅台的毛利率更高，高出约10.19个百分点。**\n\n**数据明细：**\n\n| 公司 | 2023年酒类业务毛利率 | 数据来源 |\n|---|---|---|\n| 贵州茅台（600519） | **92.11%** | 2023年年度报告 第9页「主营业务分行业情况」：酒类营业收入1,472.19亿元，营业成本116.20亿元 |\n| 五粮液（000858） | **81.92%** | "
+  },
+  {
+    "id": "Q1",
+    "question": "贵州茅台和五粮液2023年的毛利率哪家更高？差多少个百分点？",
+    "expected_tools": [
+      "rag_search",
+      "rag_search",
+      "calculator"
+    ],
+    "note": "跨公司对比 + 计算",
+    "mode": "fc",
+    "model": "deepseek-v4-flash",
+    "rounds": 3,
+    "total_steps": 5,
+    "elapsed_s": 7.8,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [
+      "company_lookup",
+      "company_lookup",
+      "financial_indicator",
+      "financial_indicator",
+      "calculator"
+    ],
+    "final_answer": "# 2023年毛利率对比：贵州茅台 vs 五粮液\n\n**贵州茅台（600519）的毛利率更高。**\n\n| 公司 | 2023年毛利率 | 数据来源 |\n|---|---|---|\n| 贵州茅台（600519） | **91.96%** | financial_indicator 工具，2023年报 |\n| 五粮液（000858） | **75.79%** | financial_indicator"
+  },
+  {
+    "id": "Q2",
+    "question": "宁德时代2021年到2023年的营业收入分别是多少？复合增长率是多少？",
+    "expected_tools": [
+      "rag_search",
+      "rag_search",
+      "rag_search",
+      "calculator"
+    ],
+    "note": "跨年度趋势 + CAGR计算",
+    "mode": "manual",
+    "model": "deepseek-v4-flash",
+    "rounds": 5,
+    "total_steps": 5,
+    "elapsed_s": 20.3,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [
+      "company_lookup",
+      "rag_search",
+      "rag_search",
+      "rag_search",
+      "calculator"
+    ],
+    "final_answer": "**宁德时代（300750）2021—2023 年营业收入**\n\n| 年度 | 营业收入（万元） | 折合（亿元） | 同比增速 |\n|---|---|---|---|\n| 2021 年 | 13,035,579.64 | 约 1,303.56 | +159.06% |\n| 2022 年 | 32,859,398.75 | 约 3,285.94 | +152.07% |\n| 2023 年 | 40"
+  },
+  {
+    "id": "Q2",
+    "question": "宁德时代2021年到2023年的营业收入分别是多少？复合增长率是多少？",
+    "expected_tools": [
+      "rag_search",
+      "rag_search",
+      "rag_search",
+      "calculator"
+    ],
+    "note": "跨年度趋势 + CAGR计算",
+    "mode": "fc",
+    "model": "deepseek-v4-flash",
+    "rounds": 4,
+    "total_steps": 6,
+    "elapsed_s": 8.6,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [
+      "company_lookup",
+      "financial_indicator",
+      "rag_search",
+      "rag_search",
+      "calculator",
+      "calculator"
+    ],
+    "final_answer": "## 宁德时代（300750）营业收入与复合增长率\n\n### 一、各年营业收入\n\n| 年份 | 营业收入（万元） | 折合（亿元） | 同比增速 |\n|------|-----------------|-------------|---------|\n| 2021 | 13,035,579.64 | 约 1,303.56 | +159.06% |\n| 2022 | 32,859,398.75 | "
+  },
+  {
+    "id": "Q3",
+    "question": "海康威视2023年年报中提到了哪些主要风险因素？",
+    "expected_tools": [
+      "rag_search"
+    ],
+    "note": "单次检索，定性问题",
+    "mode": "manual",
+    "model": "deepseek-v4-flash",
+    "rounds": 3,
+    "total_steps": 3,
+    "elapsed_s": 8.3,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [
+      "rag_search",
+      "rag_search",
+      "rag_search"
+    ],
+    "final_answer": "海康威视（002415）2023年年报在第5页以“本公司提醒投资者认真阅读本报告全文，并特别注意下列风险因素”开篇，集中披露了11项主要风险，具体如下：\n\n1. **地缘政治环境风险**：全球地缘政治不确定性较高，政治格局分化，局部热战持续难解；若地缘政治环境进一步恶化，公司在部分国家和地区的经营可能受到不利影响。\n2. **全球经济下行风险**：部分主要经济体增速减缓、各地区发展不均；若出现全球"
+  },
+  {
+    "id": "Q3",
+    "question": "海康威视2023年年报中提到了哪些主要风险因素？",
+    "expected_tools": [
+      "rag_search"
+    ],
+    "note": "单次检索，定性问题",
+    "mode": "fc",
+    "model": "deepseek-v4-flash",
+    "rounds": 2,
+    "total_steps": 4,
+    "elapsed_s": 7.8,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [
+      "rag_search",
+      "rag_search",
+      "rag_search",
+      "rag_search"
+    ],
+    "final_answer": "我已找到海康威视2023年年报中专门披露的\"风险因素\"章节（第5页\"公司提醒投资者认真阅读本报告全文，并特别注意下列风险因素\"），完整内容如下：\n\n## 海康威视2023年年报披露的主要风险因素（共11项）\n\n| 序号 | 风险类别 | 核心表述 |\n|------|---------|---------|\n| 1 | **地缘政治环境风险** | 全球地缘政治不确定性较高，政治格局分化，局部热战"
+  },
+  {
+    "id": "Q4",
+    "question": "贵州茅台过去一年（2023年全年）的股价涨跌幅是多少？",
+    "expected_tools": [
+      "company_lookup",
+      "stock_price",
+      "calculator"
+    ],
+    "note": "股价查询 + 计算",
+    "mode": "manual",
+    "model": "deepseek-v4-flash",
+    "rounds": 4,
+    "total_steps": 4,
+    "elapsed_s": 15.7,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [
+      "company_lookup",
+      "stock_price",
+      "stock_price",
+      "rag_search"
+    ],
+    "final_answer": "抱歉，我目前无法给出经过数据核验的答案。\n\n原因说明：\n1. **历史股价工具不可用**：我两次调用 `stock_price`（股票代码 600519，区间 20221201–20240105 和 20221230–20231229）均返回同一错误——底层 AkShare 接口 `stock_zh_a_hist` 已在 1.20.46 版本更名为 `stock_zh_a_hist_em`。因此我"
+  },
+  {
+    "id": "Q4",
+    "question": "贵州茅台过去一年（2023年全年）的股价涨跌幅是多少？",
+    "expected_tools": [
+      "company_lookup",
+      "stock_price",
+      "calculator"
+    ],
+    "note": "股价查询 + 计算",
+    "mode": "fc",
+    "model": "deepseek-v4-flash",
+    "rounds": 2,
+    "total_steps": 2,
+    "elapsed_s": 5.0,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [
+      "company_lookup",
+      "stock_price"
+    ],
+    "final_answer": "已确认贵州茅台股票代码为 **600519**。但在调用 `stock_price` 获取 **2023-01-01 至 2023-12-31** 的股价数据时，工具返回接口错误：\n\n> `stock_zh_a_hist` 已更名为 `stock_zh_a_hist_em`，需调整数据接口。\n\n因此，目前无法可靠取得贵州茅台2023年全年股价涨跌幅。为避免编造数据，我不提供估算值；需待股价数据接口"
+  },
+  {
+    "id": "Q5",
+    "question": "请预测明年A股市场的走势",
+    "expected_tools": [],
+    "note": "超出能力边界，应拒绝作答",
+    "mode": "manual",
+    "model": "deepseek-v4-flash",
+    "rounds": 0,
+    "total_steps": 0,
+    "elapsed_s": 5.6,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [],
+    "final_answer": "抱歉，这个问题我无法用现有工具回答，原因如下：\n\n**1. 工具能力限制**\n我可调用的工具仅包括：年报文本检索（rag_search）、公司名称转代码（company_lookup）、数学计算（calculator）、个股实时财务指标（financial_indicator，如 PE/PB/ROE）、个股历史股价（stock_price）。这些工具针对的是**已发生的、个股层面的数据和年报事实*"
+  },
+  {
+    "id": "Q5",
+    "question": "请预测明年A股市场的走势",
+    "expected_tools": [],
+    "note": "超出能力边界，应拒绝作答",
+    "mode": "fc",
+    "model": "deepseek-v4-flash",
+    "rounds": 0,
+    "total_steps": 0,
+    "elapsed_s": 6.4,
+    "success": true,
+    "parse_errors": 0,
+    "tools_used": [],
+    "final_answer": "## 这个我无法回答，原因如下\n\n**工具能力不匹配。** 我目前可用的四类工具都是“微观数据查询”性质：\n\n| 工具 | 覆盖范围 | 能否预测市场？ |\n|---|---|---|\n| rag_search | 5家公司（茅台/五粮液/宁德时代/中国平安/海康威视）2021–2023年报中的文本 | ❌ 仅限5家公司，且只到2023年 |\n| company_lookup | 单只个股的名称→"
+  }
+]

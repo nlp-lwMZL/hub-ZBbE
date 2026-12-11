@@ -1,0 +1,39 @@
+设备: cuda  评估集: validation
+
+=======================================================
+加载 biencoder_cosine ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 63/199 [00:00<00:00, 576.14it/s]Loading weights:  61%|██████    | 121/199 [00:00<00:00, 557.05it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 714.34it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+=======================================================
+加载 biencoder_triplet ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 36/199 [00:00<00:00, 293.91it/s]Loading weights:  47%|████▋     | 94/199 [00:00<00:00, 438.58it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 878.79it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+=======================================================
+加载 crossencoder ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 36/199 [00:00<00:00, 329.08it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 993.28it/s]
+模型: CrossEncoder (layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+========================================================================
+方法                          epoch  Accuracy  F1(weighted)           额外信息
+------------------------------------------------------------------------
+  biencoder_cosine              1    0.8213        0.8209 threshold=0.71
+  biencoder_triplet             1    0.8661        0.8660 threshold=0.80
+  crossencoder                  1    0.8645        0.8644         argmax
+
+─────────────────────────────────────────────────────────────────
+结论速览：
+  最高 Accuracy : biencoder_triplet (0.8661)
+  最高 F1       : biencoder_triplet  (0.8660)
+
+  Cosine vs Triplet (Δ):
+    Accuracy: +0.0448  F1: +0.0452
+    → TripletLoss 更优，三元组对语义距离的约束更精确
+
+对比日志 → D:\project\文本匹配项目\week08\outputs\logs\method_comparison.json
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\method_comparison_bar.png
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\biencoder_sim_distributions.png
