@@ -1,0 +1,88 @@
+{
+  "method": "biencoder_triplet",
+  "argv": [
+    "biencoder/train.py",
+    "--loss",
+    "triplet",
+    "--epochs",
+    "3",
+    "--num_hidden_layers",
+    "4",
+    "--batch_size",
+    "32",
+    "--seed",
+    "42",
+    "--log_every",
+    "50"
+  ],
+  "args": {
+    "bert_path": "D:\\badou\\项目材料准备\\pretrain_models\\bert-base-chinese",
+    "data_dir": "D:\\badou\\项目材料准备\\bert_text_matching\\data\\afqmc",
+    "loss": "triplet",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-11-23 18:06:30",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "transformers": "5.5.3"
+  },
+  "params": 45564672,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.067059,
+      "epoch_time_s": 159.5,
+      "val_acc": 0.645968,
+      "val_f1_weighted": 0.646615,
+      "val_f1_pos": 0.432814,
+      "threshold": 0.8,
+      "lr": 1.4809843400447427e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.014782,
+      "epoch_time_s": 129.2,
+      "val_acc": 0.653383,
+      "val_f1_weighted": 0.655484,
+      "val_f1_pos": 0.453616,
+      "threshold": 0.79,
+      "lr": 7.404921700223714e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.010302,
+      "epoch_time_s": 220.2,
+      "val_acc": 0.65709,
+      "val_f1_weighted": 0.658055,
+      "val_f1_pos": 0.452663,
+      "threshold": 0.8,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 515.7,
+  "finished": true,
+  "train_elapsed_s": 508.9,
+  "best_epoch": 3,
+  "best_val_f1": 0.6581,
+  "threshold": 0.8,
+  "ckpt": "D:\\badou\\项目材料准备\\bert_text_matching\\outputs\\checkpoints\\biencoder_triplet_best.pt",
+  "peak_gpu_mb": 1815.4
+}
