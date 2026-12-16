@@ -1,0 +1,21 @@
+openai>=1.40.0
+requests>=2.31.0
+fastapi>=0.110.0
+uvicorn>=0.29.0
+mcp>=1.2.0
+pydantic>=2.6.0
+
+# 知识层（第 10 周新增）：索引、检索、图谱、评测
+faiss-cpu>=1.8.0            # 向量索引：Flat / IVF / HNSW / PQ 全在里面
+sentence-transformers>=3.0.0  # 本地 embedding 推理，不调用云端 API
+jieba>=0.42.1               # BM25 需要中文分词
+rank-bm25>=0.2.2            # 关键词检索
+numpy>=1.26.0
+chromadb>=0.5.0             # 只在 bench_chroma.py 里用（嵌入式，无需服务）
+
+# 以下是年报下载与 PDF 解析用，非 Agent 运行必需
+pymupdf>=1.24.0             # PyMuPDF，文字层解析
+pdfplumber>=0.11.0          # 表格层解析
+
+# 可选的评测库：只有跑 ragas_compare.py 才需要，不装不影响主流程
+# ragas>=0.2.0

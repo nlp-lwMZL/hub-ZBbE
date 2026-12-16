@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>八斗投研工作台 · RAG 检索过程观察台</title>
+<style>
+  :root{
+    --navy:#1E3A5F; --teal:#2E86AB; --dark:#2D2D2D; --gray:#666;
+    --border:#DEDEDE; --bg:#F5F7FA; --card:#FFF; --code:#F5F5F5;
+    --red:#C0392B; --green:#217B45; --orange:#D4720A; --purple:#6C4AB6;
+    --lt-teal:#EBF4FA; --lt-orange:#FBEDE4; --lt-red:#F9E9E7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+       background:var(--bg);color:var(--dark);font-size:14px;line-height:1.6}
+  header{background:var(--navy);color:#fff;padding:14px 22px;display:flex;
+         align-items:center;gap:16px;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;font-weight:600}
+  header .sub{font-size:12px;color:#99C4DD}
+  .badge{font-size:11px;padding:2px 8px;border-radius:10px;background:#2A4E77;color:#99C4DD}
+  .badge.ok{background:#1E5A38;color:#9FE3BC}
+  .badge.bad{background:#5A1E1E;color:#F0A8A8}
+  nav.tabs{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--border);
+           padding:0 14px;position:sticky;top:0;z-index:50;overflow-x:auto}
+  nav.tabs button{background:none;border:none;padding:12px 18px;cursor:pointer;font-size:14px;
+                  color:var(--gray);border-bottom:3px solid transparent;white-space:nowrap;font-family:inherit}
+  nav.tabs button.active{color:var(--navy);border-bottom-color:var(--teal);font-weight:600}
+  main{padding:18px 22px 60px;max-width:1400px;margin:0 auto}
+  .panel{display:none} .panel.active{display:block}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  label{font-size:12px;color:var(--gray);display:block;margin-bottom:3px}
+  input[type=text],select{padding:8px 10px;border:1px solid var(--border);border-radius:6px;
+                          font-size:13px;font-family:inherit;background:#fff}
+  input[type=text]{min-width:340px}
+  button.primary{background:var(--teal);color:#fff;border:none;padding:9px 20px;border-radius:6px;
+                 cursor:pointer;font-size:14px;font-family:inherit}
+  button.primary:disabled{background:#9DB9C9;cursor:wait}
+  button.ghost{background:#fff;border:1px solid var(--border);padding:7px 14px;border-radius:6px;
+               cursor:pointer;font-size:12px;font-family:inherit;color:var(--dark)}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{background:#fff;border:1px solid var(--border);border-radius:14px;padding:5px 12px;
+        font-size:12px;cursor:pointer;color:var(--navy)}
+  .chip:hover{background:var(--lt-teal);border-color:var(--teal)}
+  .chip .why{color:var(--gray);font-size:11px}
+  /* 阶段卡片 */
+  .stage{background:var(--card);border:1px solid var(--border);border-radius:8px;
+         margin-top:14px;overflow:hidden}
+  .stage>h3{margin:0;padding:10px 14px;font-size:13px;background:#FAFBFC;
+            border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .stage>h3 .no{background:var(--navy);color:#fff;width:20px;height:20px;border-radius:50%;
+                display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+  .stage>h3 .ms{color:var(--gray);font-size:11px;margin-left:auto;font-family:Consolas,monospace}
+  .stage .body{padding:12px 14px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:980px){.cols{grid-template-columns:1fr}}
+  /* 命中条目 */
+  .hit{border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin-bottom:7px;
+       background:#fff;font-size:12.5px}
+  .hit.hit-gold{border-color:var(--green);background:#F3FAF6}
+  .hit .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+  .rk{font-family:Consolas,monospace;background:var(--navy);color:#fff;border-radius:4px;
+      padding:1px 6px;font-size:11px}
+  .src{font-size:11px;padding:1px 6px;border-radius:4px}
+  .src.vec{background:var(--lt-teal);color:var(--teal)}
+  .src.bm{background:var(--lt-orange);color:var(--orange)}
+  .pg{font-family:Consolas,monospace;color:var(--navy);font-weight:600}
+  .sc{font-family:Consolas,monospace;color:var(--gray);font-size:11px;margin-left:auto}
+  .pv{color:var(--gray);font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;
+      -webkit-box-orient:vertical;overflow:hidden}
+  /* 检索到的原文完整块 */
+  .full{background:var(--code);border-radius:6px;padding:10px;margin-top:6px;
+        white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:240px;overflow:auto;
+        font-family:"Microsoft YaHei",sans-serif}
+  code,pre,textarea.mono{font-family:Consolas,"Courier New",monospace}
+  pre.ctx{background:var(--code);border-radius:6px;padding:12px;font-size:11.5px;
+          max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:0}
+  .kv{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--gray)}
+  .kv b{color:var(--dark);font-family:Consolas,monospace}
+  .arrow{color:var(--teal);font-weight:700;margin:0 8px}
+  .bar{height:6px;background:#E8EDF2;border-radius:3px;overflow:hidden;margin-top:4px}
+  .bar>i{display:block;height:100%;background:var(--teal)}
+  .note{font-size:11.5px;color:var(--gray);margin-top:8px}
+  /* 代码位置标注：说明「这个页对应哪个文件」，不写实现细节 */
+  .codemap{background:#FAFBFC;border:1px dashed #CFD9E2;border-radius:6px;
+           padding:9px 13px;margin:10px 0 0;font-size:11.5px;line-height:1.85}
+  .codemap .hd{font-weight:600;color:var(--navy);margin-bottom:2px}
+  .codemap .item{display:flex;gap:10px;align-items:baseline}
+  .codemap .k{color:var(--gray);min-width:78px;flex:none}
+  .codemap code{background:#EDF3F8;color:#23507A;padding:1px 6px;border-radius:3px;
+                font-size:11px;white-space:nowrap}
+  .codemap .d{color:#555}
+  .warn{background:var(--lt-red);border-left:3px solid var(--red);padding:8px 12px;
+        font-size:12px;border-radius:4px;margin-top:10px}
+  .okbox{background:#F3FAF6;border-left:3px solid var(--green);padding:8px 12px;
+         font-size:12px;border-radius:4px;margin-top:10px}
+  .ans{background:#fff;border:1px solid var(--border);border-left:4px solid var(--teal);
+       border-radius:6px;padding:14px;white-space:pre-wrap;font-size:14px}
+  .cite{display:inline-block;background:var(--lt-teal);color:var(--teal);border-radius:4px;
+        padding:1px 7px;font-size:11.5px;margin:2px 4px 0 0;font-family:Consolas,monospace}
+  table.tb{width:100%;border-collapse:collapse;font-size:12px}
+  table.tb th{background:var(--navy);color:#fff;padding:6px 8px;text-align:left;font-weight:600}
+  table.tb td{padding:5px 8px;border-bottom:1px solid var(--border)}
+  table.tb tr:last-child td{border-bottom:none}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid #fff;border-top-color:transparent;
+        border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hidden{display:none}
+  footer{color:var(--gray);font-size:11.5px;padding:10px 22px 24px;max-width:1400px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>八斗投研工作台 · RAG 检索过程观察台</h1>
+  <span class="sub">15 份年报 / 3,525 页 → 10,997 个块 → 两套索引</span>
+  <span id="readyBadge" class="badge">加载中…</span>
+  <span id="metaBadge" class="badge hidden"></span>
+</header>
+
+<nav class="tabs">
+  <button data-tab="pipe" class="active">① 检索与生成</button>
+  <button data-tab="graph">② 图谱查询</button>
+  <button data-tab="web">③ 联网搜索</button>
+  <button data-tab="agent">④ Agent 选工具</button>
+  <button data-tab="about">说明</button>
+</nav>
+
+<main>
+  <!-- ============ ① 检索与生成（原「流水线」+「问答」合并） ============ -->
+  <section id="tab-pipe" class="panel active">
+    <div class="row">
+      <div>
+        <label>问题</label>
+        <input id="q" type="text" placeholder="例：萤石网络2024年的营业收入是多少" />
+      </div>
+      <div><label>公司</label><select id="company"><option value="">不限</option></select></div>
+      <div><label>年份</label><select id="year"><option value="">不限</option></select></div>
+      <div><label>检索方式</label>
+        <select id="mode">
+          <option value="hybrid">混合 RRF</option>
+          <option value="vector">纯向量</option>
+          <option value="bm25">纯 BM25</option>
+        </select>
+      </div>
+      <div><label>改写</label>
+        <select id="rewrite">
+          <option value="1">开（去掉公司名与年份）</option>
+          <option value="0">关（用原句）</option>
+        </select>
+      </div>
+      <button id="goPipe" class="primary">跑一次检索</button>
+    </div>
+    <div class="examples" id="exRag"></div>
+    <div class="note" style="margin-top:6px">先看检索的每一步（0.7 秒、不花钱），
+      最后一步可以让模型基于同一段上下文作答（这一步才调 LLM）。</div>
+
+    <div class="codemap">
+      <div class="hd">这一页对应的代码</div>
+      <div class="item"><span class="k">检索流水线</span><code>knowledge/pipeline.py</code><span class="d">retrieve_debug()：把每一步中间结果摊开；build_messages() 拼注入文本</span></div>
+      <div class="item"><span class="k">检索与融合</span><code>knowledge/retrieve.py</code><span class="d">Retriever 类、查询改写 rewrite_query_detail、RRF</span></div>
+      <div class="item"><span class="k">索引</span><code>knowledge/index.py</code><span class="d">FAISS 向量索引 + BM25 关键词索引</span></div>
+      <div class="item"><span class="k">块怎么来的</span><code>knowledge/parse.py</code><code>knowledge/chunk.py</code><span class="d">解析 → 分块（表格独立成块、按行分段、数字修复）</span></div>
+      <div class="item"><span class="k">接口</span><code>service/app.py</code><span class="d">/retrieve（只检索）、/ask（检索 + 生成）</span></div>
+      <div class="item"><span class="k">评测</span><code>eval/rag_eval.py</code><span class="d">Hit@K / Ev@K / 归因矩阵，产物在 outputs/rag_eval/</span></div>
+    </div>
+
+    <div id="pipeOut"></div>
+  </section>
+
+
+  <!-- ============ ③ 图谱 ============ -->
+  <section id="tab-graph" class="panel">
+    <div class="row">
+      <div style="flex:1">
+        <label>直接问一句话（会自动路由成图谱查询）</label>
+        <input id="gq" type="text" style="width:100%"
+               placeholder="例：萤石网络的间接控股股东是谁 / 中国电科控制的上市公司一共几家 / 国睿和四创有没有直接关联交易" />
+      </div>
+      <button id="goGraphQ" class="primary">提问</button>
+    </div>
+    <div class="note" style="margin-top:6px">没有大模型参与路由：靠关键词规则把问句映射成
+      <code>op</code> + 参数，命中依据会显示在结果第一块。规则可复现、可解释。</div>
+
+    <div class="codemap">
+      <div class="hd">这一页对应的代码</div>
+      <div class="item"><span class="k">问题 → 参数</span><code>tools/kg.py</code><span class="d">route_question() 与 _OP_RULES（关键词规则，不调模型）</span></div>
+      <div class="item"><span class="k">查询语句</span><code>tools/kg.py</code><span class="d">_cypher()：四种 op 各一段固定模板，参数直接插值</span></div>
+      <div class="item"><span class="k">真查图</span><code>knowledge/graph_query.py</code><span class="d">GraphQA：内存图遍历（chain / listed / related / exists）</span></div>
+      <div class="item"><span class="k">图怎么建的</span><code>knowledge/extract_graph.py</code><span class="d">规则抽边：控股链 / 名单 / 关联交易，带 year + page</span></div>
+      <div class="item"><span class="k">接口</span><code>service/app.py</code><span class="d">/graph：question 或 op 两种入口</span></div>
+      <div class="item"><span class="k">评测</span><code>eval/graph_eval.py</code><span class="d">图题四类判定 + 向量对照，题集在 eval/questions_graph.json</span></div>
+    </div>
+
+    <div class="examples" id="exGraph"></div>
+
+    <details style="margin-top:12px">
+      <summary class="note" style="cursor:pointer">或者用结构化参数直接指定（讲消融时用）</summary>
+      <div class="row" style="margin-top:10px">
+        <div><label>查询类型</label>
+          <select id="op">
+            <option value="chain">chain · 往上追控股链（多跳）</option>
+            <option value="listed">listed · 上市公司名单（聚合）</option>
+            <option value="related">related · 关联交易（时序）</option>
+            <option value="exists">exists · 有没有直接关系（否证）</option>
+          </select>
+        </div>
+        <div><label>公司</label><input id="gCompany" type="text" placeholder="萤石网络" /></div>
+        <div><label>关联方 / 另一方</label><input id="gParty" type="text" placeholder="海康威视" /></div>
+        <button id="goGraph" class="ghost">按参数查</button>
+      </div>
+    </details>
+
+    <div id="graphOut"></div>
+  </section>
+
+  <!-- ============ ③ 联网搜索 ============ -->
+  <section id="tab-web" class="panel">
+    <p class="note">年报只覆盖 2023-2025 年中电科系 15 份 PDF。问实时新闻、模型更新、宏观动态这类
+      <b>年报之外</b>的事，走这里：调用 DeepSeek 原生搜索接口（<code>/v1/tools/search</code>）
+      取回结构化结果，再交给模型生成带来源链接与引用的回答。</p>
+
+    <div class="codemap">
+      <div class="hd">这一页对应的代码</div>
+      <div class="item"><span class="k">联网工具</span><code>tools/web_search.py</code><span class="d">两阶段：/v1/tools/search 取结构化结果 → /chat/completions 生成带 [n] 引用的答案</span></div>
+      <div class="item"><span class="k">模型</span><code>deepseek-flash</code><span class="d">生成答案用这个模型；Search API 按次计费（5元/千次），模型 token 另算</span></div>
+      <div class="item"><span class="k">接口</span><code>service/app.py</code><span class="d">/web_search：返回 answer + sources + citations + usage</span></div>
+      <div class="item"><span class="k">作为 Agent 工具</span><code>tools/registry.py</code><span class="d">web_search 注册为第三个工具，描述里点明何时别用</span></div>
+    </div>
+
+    <div class="row">
+      <div style="flex:1">
+        <label>问题（年报之外的时效性事实）</label>
+        <input id="wq" type="text" style="width:100%" placeholder="例：DeepSeek V4.1 有哪些更新？" />
+      </div>
+      <button id="goWeb" class="primary">联网搜索</button>
+    </div>
+    <div class="examples" id="exWeb"></div>
+    <div class="note" style="margin-top:6px">要配 <code>LLM_API_KEY</code>（或 <code>DEEPSEEK_API_KEY</code>）环境变量；
+      Search API 按成功请求次数计费（5 元/千次），模型 token 另算。回答里的来源都带 URL，可点开核验。</div>
+    <div id="webOut"></div>
+  </section>
+
+  <!-- ============ ④ Agent ============ -->
+  <section id="tab-agent" class="panel">
+    <p class="note">这一版给模型三个工具：<code>search_report</code>（年报检索）、
+      <code>query_graph</code>（图谱）、<code>web_search</code>（联网）。看它把哪类问题交给谁。</p>
+
+    <div class="codemap">
+      <div class="hd">这一页对应的代码</div>
+      <div class="item"><span class="k">主循环</span><code>harness/react.py</code><span class="d">run_agent()：调模型 → 执行工具 → 把结果回灌，emit 每步事件</span></div>
+      <div class="item"><span class="k">工具清单</span><code>tools/registry.py</code><span class="d">TOOL_SPECS 定义 schema，dispatch() 统一执行（异常也转成结构化结果）</span></div>
+      <div class="item"><span class="k">工具 1</span><code>tools/rag.py</code><span class="d">search_report()：包一层检索，返回带页码的片段</span></div>
+      <div class="item"><span class="k">工具 2</span><code>tools/kg.py</code><span class="d">query_graph()：包一层图查询，返回带年份页码的边</span></div>
+      <div class="item"><span class="k">工具 3</span><code>tools/web_search.py</code><span class="d">web_search()：原生 Search API + 模型生成，返回带来源 URL 的回答</span></div>
+      <div class="item"><span class="k">接入方式</span><code>modes/function_call/runner.py</code><span class="d">FunctionCallProvider：把 schema 交给模型、把 tool_call 转成函数调用</span></div>
+      <div class="item"><span class="k">事件流</span><code>service/app.py</code><span class="d">/agent：SSE 透传 tool_start / step / final</span></div>
+    </div>
+    <div class="row">
+      <div><label>问题</label><input id="q3" type="text" placeholder="例：萤石网络的间接控股股东是谁 / DeepSeek V4.1 有哪些更新" /></div>
+      <button id="goAgent" class="primary">让模型自己选工具</button>
+    </div>
+    <div class="examples" id="exAgent"></div>
+    <div id="agentOut"></div>
+  </section>
+
+  <!-- ============ 说明 ============ -->
+  <section id="tab-about" class="panel">
+    <div class="stage"><h3>整个项目：文件都在哪</h3><div class="body">
+      <div class="codemap" style="margin-top:0">
+        <div class="hd">数据链路（离线，跑一次）</div>
+        <div class="item"><span class="k">原始语料</span><code>data/cetc/raw_pdf/</code><span class="d">15 份年报 PDF</span></div>
+        <div class="item"><span class="k">解析</span><code>knowledge/parse.py</code><span class="d">→ data/cetc/parsed/（带页码与章节路径的块）</span></div>
+        <div class="item"><span class="k">分块</span><code>knowledge/chunk.py</code><span class="d">→ data/cetc/chunks/（10,997 块）</span></div>
+        <div class="item"><span class="k">索引</span><code>knowledge/index.py</code><span class="d">→ data/cetc/index_qwen3/（FAISS + BM25）</span></div>
+        <div class="item"><span class="k">图谱</span><code>knowledge/extract_graph.py</code><span class="d">→ data/cetc/graph/（26 节点 / 109 边）</span></div>
+      </div>
+      <div class="codemap" style="margin-top:10px">
+        <div class="hd">查询链路（在线，每次请求）</div>
+        <div class="item"><span class="k">编排</span><code>knowledge/pipeline.py</code><span class="d">把检索各步摊开，并拼出注入模型的文本</span></div>
+      <div class="item"><span class="k">三个工具</span><code>tools/rag.py</code><code>tools/kg.py</code><code>tools/web_search.py</code><span class="d">年报检索 / 图谱 / 联网（DeepSeek）</span></div>
+      <div class="item"><span class="k">服务</span><code>service/app.py</code><span class="d">/retrieve /ask /graph /web_search /agent /meta /health</span></div>
+        <div class="item"><span class="k">页面</span><code>service/static/index.html</code><span class="d">单文件、无外部依赖</span></div>
+      </div>
+      <div class="codemap" style="margin-top:10px">
+        <div class="hd">评测（产物都在 outputs/）</div>
+        <div class="item"><span class="k">检索与生成</span><code>eval/rag_eval.py</code><span class="d">题集 eval/questions_rag.json（20 题：14 检索 + 6 拒答）</span></div>
+        <div class="item"><span class="k">图题</span><code>eval/graph_eval.py</code><span class="d">题集 eval/questions_graph.json（10 题，四类）</span></div>
+        <div class="item"><span class="k">RAGAS 对照</span><code>eval/ragas_compare.py</code><span class="d">需额外 pip install ragas</span></div>
+        <div class="item"><span class="k">基准</span><code>knowledge/bench_index.py</code><code>knowledge/bench_chroma.py</code><span class="d">四种索引 / Chroma 嵌入式</span></div>
+        <div class="item"><span class="k">延迟</span><code>eval/bench_latency.py</code><span class="d">一次查询的时间花在哪</span></div>
+      </div>
+      <div class="note">想从头复现整条链路：<code>parse.py → chunk.py → index.py → eval/rag_eval.py</code>，
+        每步都能单独重跑（见 README 的「快速开始」与 USAGE_GUIDE）。</div>
+    </div></div>
+
+    <div class="stage"><h3>这一页在讲什么</h3><div class="body">
+      <p>同一批年报做两套索引，按题型分流：</p>
+      <table class="tb">
+        <tr><th>问题类型</th><th>例子</th><th>该用什么</th></tr>
+        <tr><td>单点事实</td><td>萤石 2024 营收是多少</td><td>search_report（检索，Ev@5 93%）</td></tr>
+        <tr><td>多跳 / 聚合 / 时序 / 否证</td><td>间接控股股东是谁；18 家有增减吗</td><td>query_graph（图，图题 10/10）</td></tr>
+        <tr><td>年报之外的时效性事实</td><td>DeepSeek V4.1 有哪些更新；今年 GDP 目标</td><td>web_search（原生 Search API + 生成，带来源引用）</td></tr>
+        <tr><td>行情 / 预测 / 投资建议</td><td>现在股价多少；该不该买</td><td>拒答 / 联网查事实但不给建议</td></tr>
+      </table>
+      <p class="note">图题 10/10、同样 10 题交给检索只有 3/10——不是图比检索强，是两类问题需要两种索引。
+        联网工具补的是年报之外那一块：它和年报检索按数据来源分工，不是谁替代谁。</p>
+    </div></div>
+    <div class="stage"><h3>两个指标口径</h3><div class="body">
+      <div class="kv">
+        <div><b>Hit@K</b><br>人工确认的「主陈述页」有没有进前 K 条</div>
+        <div><b>Ev@K</b><br>前 K 条里有没有任何一条正文真的含答案数值</div>
+      </div>
+      <p class="note">两者差额 = 证据取到了、但没定位到最该引用的那一页。
+        实测向量 29 点、BM25 29 点、混合 43 点。</p>
+    </div></div>
+  </section>
+</main>
+
+<footer>所有数字来自本地实测；检索与图查询都在本机跑（embedding 本地推理，不调用云端 API）。</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 模型偶尔仍会输出 markdown 加粗（**x**），而页面不渲染 markdown —— 不处理就会看到裸星号。
+// 这里只做最小转换：先转义（保证安全），再把成对的 **x** 变成 <b>x</b>，最后换行转 <br>。
+// 不做完整 markdown 解析：只认识加粗与换行，其余一律按纯文本显示，避免把 < > 当标签注入。
+const mdLite = (s) => esc(s).replace(/\*\*([^*\n]{1,80})\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+
+// ---------------- tabs
+document.querySelectorAll('nav.tabs button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    $('tab-' + b.dataset.tab).classList.add('active');
+  };
+});
+
+// ---------------- 启动：等预热 + 拉元数据
+let META = null;
+async function boot() {
+  const badge = $('readyBadge');
+  for (let i = 0; i < 600; i++) {
+    try {
+      const h = await (await fetch('/health')).json();
+      if (h.retriever && h.graph) {
+        badge.className = 'badge ok';
+        badge.textContent = `已就绪 · 预热 ${(h.warmup_ms / 1000).toFixed(0)}s`;
+        $('metaBadge').className = 'badge';
+        $('metaBadge').textContent = `${h.retriever ? '检索 ✓' : '检索 ✗'} ${h.graph ? '图谱 ✓' : '图谱 ✗'}`;
+        $('metaBadge').classList.remove('hidden');
+        if (h.error) { badge.className = 'badge bad'; badge.textContent = '部分失败：' + h.error; }
+        break;
+      }
+      badge.textContent = `预热中… 已等 ${i}s`;
+      await new Promise(r => setTimeout(r, 1000));
+    } catch { await new Promise(r => setTimeout(r, 1000)); }
+  }
+  META = await (await fetch('/meta')).json();
+  fillSelect('company', META.corpus.companies);
+  fillSelect('year', META.corpus.years);
+  renderExamples();
+}
+function fillSelect(id, arr) {
+  const el = $(id);
+  (arr || []).forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.appendChild(o); });
+}
+function renderExamples() {
+  const rag = META.examples.rag || [];
+  const gph = META.examples.graph || [];
+  const web = META.examples.web || [];
+
+  $('exRag').innerHTML = rag.map((e, i) =>
+    `<span class="chip" data-k="rag" data-i="${i}">${esc(e.q)} <span class="why">· ${esc(e.note)}</span></span>`).join('');
+
+  // 图谱页：示例就是「能直接问的一句话」，点一下填进问题框
+  $('exGraph').innerHTML = gph.map((e, i) =>
+    `<span class="chip" data-k="graphq" data-i="${i}">${esc(e.q)}
+       <span class="why">· ${esc(e.note || '')}</span></span>`).join('');
+
+  // 联网页：时效性示例
+  $('exWeb').innerHTML = web.map((e, i) =>
+    `<span class="chip" data-k="web" data-i="${i}">${esc(e.q)}
+       <span class="why">· ${esc(e.note || '')}</span></span>`).join('');
+
+  // Agent 页：三类问题混排，看模型把哪类交给哪个工具
+  $('exAgent').innerHTML = [...rag, ...gph, ...web].map((e, i) =>
+    `<span class="chip" data-k="agent" data-i="${i}">${esc(e.q)}
+       <span class="why">· ${esc(e.note || '')}</span></span>`).join('');
+
+  document.querySelectorAll('.chip').forEach(c => {
+    c.onclick = () => {
+      const k = c.dataset.k, i = +c.dataset.i;
+      if (k === 'rag') {
+        const e = META.examples.rag[i];
+        $('q').value = e.q;
+        $('company').value = e.company || '';
+        $('year').value = e.year || '';
+      } else if (k === 'graphq') {
+        $('gq').value = META.examples.graph[i].q;
+        $('gq').focus();
+      } else if (k === 'web') {
+        $('wq').value = META.examples.web[i].q;
+        $('wq').focus();
+      } else {
+        const all = [...rag, ...gph, ...web];
+        $('q3').value = all[i].q;
+        $('q3').focus();
+      }
+    };
+  });
+}
+boot();
+
+// ---------------- 渲染工具
+function stageCard(no, title, ms, bodyHtml) {
+  return `<div class="stage"><h3><span class="no">${no}</span>${title}
+    ${ms != null ? `<span class="ms">${ms} ms</span>` : ''}</h3><div class="body">${bodyHtml}</div></div>`;
+}
+function hitRow(h, kind) {
+  const cls = kind === 'vec' ? 'vec' : 'bm';
+  const label = kind === 'vec' ? '向量' : 'BM25';
+  return `<div class="hit"><div class="top">
+      <span class="rk">#${h.rank}</span>
+      <span class="src ${cls}">${label}</span>
+      <span>${esc(h.company)} ${esc(h.year)}</span>
+      <span class="pg">第 ${h.page} 页</span>
+      <span class="sc">${h.score.toFixed(4)}</span>
+    </div><div class="pv">${esc(h.preview)}</div></div>`;
+}
+
+// ---------------- ① 流水线
+$('goPipe').onclick = async () => {
+  const btn = $('goPipe'), out = $('pipeOut');
+  const body = {
+    question: $('q').value.trim(), company: $('company').value, year: $('year').value,
+    mode: $('mode').value, rewrite: $('rewrite').value === '1'
+  };
+  if (!body.question) { out.innerHTML = '<div class="warn">先写一个问题</div>'; return; }
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>检索中…';
+  try {
+    const r = await (await fetch('/retrieve', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(body)})).json();
+    if (!r.ok) { out.innerHTML = `<div class="warn">${esc(r.reason || '检索失败')}</div>`; return; }
+    const st = r.stages, t = r.timing;
+    let html = '';
+
+    // ① 改写
+    const chg = r.rewrite_changed;
+    html += stageCard(1, '查询改写 · 把已用于过滤的信息从查询里去掉', t.rewrite_ms,
+      `<div class="kv"><div>原句：<b>${esc(r.question)}</b></div></div>
+       <div style="margin-top:6px">改写后：<b style="color:${chg ? 'var(--teal)' : 'var(--gray)'}">${esc(r.rewritten)}</b>
+       <span class="arrow">${chg ? '← 变了' : '（未变）'}</span></div>
+       ${(r.rewrite_removed || []).length ? `<div style="margin-top:8px">删掉的成分：
+         ${r.rewrite_removed.map(x => `<span class="cite">${esc(x)}</span>`).join('')}
+         <span class="note" style="display:inline">← 这些已用于左边的元数据过滤，留着只会稀释语义</span>
+       </div>` : ''}
+       ${r.rewrite_fallback ? `<div class="warn">整句只剩公司名与年份，删完就没有内容了，
+         所以回退成原句——发一个空查询去检索，结果必然是垃圾。</div>` : ''}
+       <div class="note">改写不是「截断句子」，而是把已经交给过滤条件的那部分拿掉，
+       剩下的字一个不少。所以「萤石网络2024年的营业收入是多少」会变成
+       「营业收入是多少」——中间的「的」是原来那句话里的连接词，删完就一起收掉了。
+       实测单题 Hit@5 从 0% → 86%。</div>`);
+
+    // ② 过滤
+    html += stageCard(2, '元数据前置过滤 · 只在选定行里搜', t.filter_ms,
+      `<div class="kv">
+         <div>公司：<b>${esc(r.filters.company || '不限')}</b></div>
+         <div>年份：<b>${esc(r.filters.year || '不限')}</b></div>
+         <div>可检索块：<b>${r.filters.allowed_chunks.toLocaleString()}</b> / 10,997</div>
+       </div>
+       <div class="note">用的是 FAISS <code>IDSelectorBatch</code> 前置过滤。
+       先取结果再筛列表会拿错块——FAISS 返回的是全量行号。</div>`);
+
+    // ③ 编码
+    html += stageCard(3, '查询编码 · 加任务指令后编码', t.encode_ms,
+      `<div class="kv"><div>模型：<b>Qwen3-Embedding-0.6B</b></div>
+        <div>维度：<b>1024</b></div><div>归一化：<b>L2</b></div>
+        <div>内积 = 余弦</div></div>
+       <div class="note">查询侧加指令、文档侧不加——这类模型非对称训练，只改一边会静默掉点。</div>`);
+
+    // ④ 两路召回
+    html += stageCard(4, `两路召回 · 各取前 ${r.recall_k} 条（下面显示前 8）`,
+      `向量 ${t.vector_ms} + BM25 ${t.bm25_ms}`,
+      `<div class="cols">
+         <div><div class="note" style="margin:0 0 6px">向量召回（按余弦）</div>
+           ${st.vector.slice(0, 8).map(h => hitRow(h, 'vec')).join('')}</div>
+         <div><div class="note" style="margin:0 0 6px">BM25 召回（按字面）</div>
+           ${st.bm25.slice(0, 8).map(h => hitRow(h, 'bm')).join('')}</div>
+       </div>
+       <div class="note">两路各有强项：向量对「换个说法」更宽容；BM25 对数字与专有名词更准。</div>`);
+
+    // ⑤ RRF
+    html += stageCard(5, `RRF 融合 · score = Σ 1/(k + rank)，k = ${r.rrf_k}`, t.fuse_ms,
+      `<table class="tb"><tr><th>#</th><th>页码</th><th>向量名次</th><th>BM25 名次</th>
+        <th>贡献（向量+BM25）</th><th>RRF</th><th>片段</th></tr>
+        ${st.fused.slice(0, 8).map(f => `<tr>
+          <td><span class="rk">#${f.rank}</span></td>
+          <td class="pg">p${f.page}</td>
+          <td>${f.from_vector ? '#' + f.from_vector : '—'}</td>
+          <td>${f.from_bm25 ? '#' + f.from_bm25 : '—'}</td>
+          <td class="sc">${f.c_vector.toFixed(5)} + ${f.c_bm25.toFixed(5)}</td>
+          <td class="sc"><b>${f.rrf.toFixed(5)}</b></td>
+          <td class="pv">${esc((f.section || f.preview).slice(0, 34))}</td></tr>`).join('')}
+      </table>
+      <div class="note">看第 1 行：向量排第 ${st.fused[0]?.from_vector || '?'}、BM25 排第 ${st.fused[0]?.from_bm25 || '?'}，
+       两路一平均就成了第 1。反过来，一路排第 1、另一路排第 40，就会被两路都靠前的页面反超——
+       这就是「混合检索不一定更好」的来源。</div>`);
+
+    // ⑥ 最终上下文（这一层只到「拼好的资料」）
+    html += stageCard(6, `拼上下文 · 取前 ${r.top_k} 条，每段带「公司 年份 页码」`,
+      `${r.context_chars} 字符`,
+      st.final.map(h => `<div class="hit"><div class="top">
+          <span class="rk">#${h.rank}</span>
+          <span>${esc(h.company)} ${esc(h.year)}</span>
+          <span class="pg">第 ${h.page}–${h.page_end} 页</span>
+          <span class="sc">${h.chars} 字符</span>
+        </div><div class="pv">${esc(h.preview)}</div>
+        <details><summary class="note" style="cursor:pointer">展开这一块原文</summary>
+          <div class="full">${esc(h.full)}</div></details></div>`).join('') +
+      `<div class="note">每一段截到 800 字符再拼（够用即可，上下文越长越贵也越容易稀释注意力）。</div>`);
+
+    // ⑦ 最终注入模型的完整文本
+    const P = r.prompt;
+    html += stageCard(7, '最终注入模型的文本 · 系统提示 + 用户消息（原样发送）',
+      `合计 ${P.total_chars} 字符`,
+      `<div class="kv" style="margin-bottom:10px">
+         <div>系统提示 <b>${P.system_chars}</b> 字符</div>
+         <div>用户消息 <b>${P.user_chars}</b> 字符（其中资料 ${P.context_chars}）</div>
+         <div>合计 <b>${P.total_chars}</b> 字符</div>
+       </div>
+       <div class="note" style="margin:0 0 4px">【system】约束：只用资料 / 给页码 / 不给投资建议</div>
+       <pre class="ctx" style="max-height:150px">${esc(P.system)}</pre>
+       <div class="note" style="margin:12px 0 4px">【user】资料 + 问题 + 作答要求</div>
+       <pre class="ctx">${esc(P.user)}</pre>
+       <div class="note">上面两块就是这次真正发给模型的内容，没有额外加工。
+         答案里的每个数字都应该能在这段「资料」里找到出处——这就是溯源率的判据。</div>`);
+
+    // 耗时条
+    const tot = Math.max(t.total_ms, 1);
+    const seg = [
+      ['改写', t.rewrite_ms, '#9DB9C9'], ['过滤', t.filter_ms, '#B9CBD8'],
+      ['编码', t.encode_ms, 'var(--red)'], ['向量', t.vector_ms, 'var(--teal)'],
+      ['BM25', t.bm25_ms, 'var(--orange)'], ['融合', t.fuse_ms, 'var(--purple)']
+    ].filter(x => x[1] > 0);
+    html += stageCard('Σ', '这次检索花在哪', t.total_ms,
+      `<div class="bar">${seg.map(([n, v, c]) =>
+          `<i style="width:${(v / tot * 100).toFixed(1)}%;background:${c}" title="${n} ${v}ms"></i>`).join('')}</div>
+       <div class="kv" style="margin-top:8px">${seg.map(([n, v]) =>
+          `<div>${n} <b>${v}</b> ms</div>`).join('')}</div>
+       <div class="note">编码通常占八成以上。换索引只能省几毫秒，端到端看不见——
+       优化先找瓶颈，不是先换零件。</div>`);
+
+    // ⑧ 生成回答：默认不自动跑（要调 LLM、要花钱），按需点一次
+    html += `<div class="stage"><h3><span class="no">⑧</span>生成回答 · 把上面这段上下文交给模型
+      <span class="ms">仅此步调 LLM</span></h3>
+      <div class="body">
+        <div class="note">前面 7 步都是本地计算（0.7 秒、零成本）；这一步才会花一次 API 调用。
+          用的就是上面那块【system】+【user】，不会再改一个字。</div>
+        <div style="margin-top:10px"><button id="genBtn" class="primary">基于这段上下文生成回答</button></div>
+        <div id="genOut" style="margin-top:12px"></div>
+      </div></div>`;
+
+    out.innerHTML = html;
+
+    // 绑定生成按钮：提交与本次检索完全相同的参数，保证「看到的上下文」= 「生成用的上下文」
+    const gen = $('genBtn');
+    if (gen) {
+      gen.onclick = async () => {
+        const g = $('genOut');
+        gen.disabled = true; gen.innerHTML = '<span class="spin"></span>生成中…';
+        try {
+          const a = await (await fetch('/ask', {method:'POST',
+            headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)})).json();
+          if (!a.ok) { g.innerHTML = `<div class="warn">${esc(a.reason || '生成失败')}</div>`; return; }
+          let h = '';
+          if (a.refused) {
+            h += `<div class="okbox"><b>拒答</b> · 语料范围校验拦住了（答案不在语料里）</div>`;
+          }
+          h += `<div class="ans">${mdLite(a.answer || '（空）')}</div>`;
+          if ((a.citations || []).length) {
+            h += `<div style="margin-top:10px">引用：
+              ${a.citations.map(c => `<span class="cite">${esc(c.company)} ${esc(c.year)} p${c.page}</span>`).join('')}
+            </div>`;
+          }
+          // 核对：模型实际收到的字数，应当与上面第 7 步一致
+          if (a.sent) {
+            const same = a.sent.total_chars === P.total_chars;
+            h += `<div class="note">本次实际发送 ${a.sent.total_chars} 字符，
+              与上面第 7 步的 ${P.total_chars} 字符 ${same ? '<b style="color:var(--green)">一致 ✓</b>'
+                                                              : '<b style="color:var(--red)">不一致 ✗</b>'}。</div>`;
+          }
+          if (a.usage) h += `<div class="note">tokens: ${esc(JSON.stringify(a.usage))}</div>`;
+          h += `<div class="note">答案里每个数字都应该能在第 6/7 步那段资料里找到出处；
+            找不到就是「无出处」——溯源率就是这么算的。</div>`;
+          g.innerHTML = h;
+        } catch (e) {
+          g.innerHTML = `<div class="warn">请求失败：${esc(e.message)}</div>`;
+        } finally {
+          gen.disabled = false; gen.textContent = '基于这段上下文生成回答';
+        }
+      };
+    }
+  } catch (e) {
+    out.innerHTML = `<div class="warn">请求失败：${esc(e.message)}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = '跑一次检索';
+  }
+};
+
+// ---------------- ③ 图谱
+// 渲染：路由 → 查询语句 → 结果 → 总结
+// 把这次图谱查询的「问题 + 结构化结果」交给 /graph/summarize，拿一段自然语言回复。
+// 只传这两样、不让后端重查图：页面展示的结构化结果与送模型的内容必须是同一份。
+async function bindSummarize(r, asked) {
+  const btn = $("sumBtn");
+  if (!btn) return;
+  btn.onclick = async () => {
+    const out = $("sumOut");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>生成中…';
+    try {
+      const j = await (await fetch("/graph/summarize", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question: asked || "（未提供问题）", content: r.content || ""}),
+      })).json();
+      if (!j.ok) {
+        out.innerHTML = `<div class="warn">${esc(j.answer || "生成失败")}</div>`;
+        return;
+      }
+      let h = `<div class="ans">${mdLite(j.answer)}</div>`;
+      if (j.usage && Object.keys(j.usage).length) {
+        h += `<div class="note">tokens: ${esc(JSON.stringify(j.usage))}</div>`;
+      }
+      // 一致性核对：送模型的字符数应当等于上面 S 卡那段文本的长度 + 提示词
+      h += `<div class="note">送模型的图谱文本 <b>${(r.content || "").length}</b> 字符
+        ＋ 提示词 ${j.user_chars || 0} 字符（含问题）。回复里的年份与页码都能在上面 R 卡里对上。</div>`;
+      out.innerHTML = h;
+    } catch (e) {
+      out.innerHTML = `<div class="warn">请求失败：${esc(e.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "基于这段图谱结果生成回复";
+    }
+  };
+}
+
+function renderGraph(r, asked) {
+  const d = r.data || {};
+  const q = d.query || {};
+  let html = "";
+
+  // ⓿ 路由（只有自然语言入口才有）
+  if (r.route) {
+    const rt = r.route;
+    html += `<div class="stage"><h3><span class="no">R</span>问题 → 结构化查询 · 路由依据</h3>
+      <div class="body">
+        <div class="kv"><div>你问：<b>${esc(asked || "")}</b></div></div>
+        <div style="margin-top:8px">理解成：
+          <span class="cite">op = ${esc(rt.op)}</span>
+          ${rt.company ? `<span class="cite">company = ${esc(rt.company)}</span>` : ""}
+          ${rt.party ? `<span class="cite">party = ${esc(rt.party)}</span>` : ""}
+          ${rt.years && rt.years.length ? `<span class="cite">years = ${esc(rt.years.join(","))}</span>` : ""}
+        </div>
+        <div class="note">依据：${esc(rt.reason || "")}
+          ${rt.matched_names && rt.matched_names.length
+            ? `｜认出的公司串：${rt.matched_names.map(x => `<code>${esc(x)}</code>`).join(" ")}` : ""}</div>
+        <div class="note">这一步没有大模型参与，是关键词规则 + 图里的别名表。
+          规则的好处是每次一样、说得出依据；代价是问法太新时可能判错，那时用下面的结构化参数直接指定。</div>
+      </div></div>`;
+  }
+
+  // ① 查询语句
+  html += `<div class="stage"><h3><span class="no">Q</span>查询语句 · 图查询 vs 检索的本质区别
+    <span class="ms">${r.latency_ms || 0} ms</span></h3>
+    <div class="body">
+      <div class="note" style="margin:0 0 6px">结构化参数（这次到底问了什么）</div>
+      <pre class="ctx" style="max-height:120px">${esc(JSON.stringify(q.params || (r.used || {}), null, 2))}</pre>
+      <div class="note" style="margin:12px 0 6px">等价的 Cypher（如果这张图导进了 Neo4j，直接跑这段）</div>
+      <pre class="ctx" style="max-height:210px">${esc(q.cypher || "（无）")}</pre>
+      <div class="note">检索的输入是<b>一句自然语言</b>，靠相似度猜「哪几段像答案」；
+        图的输入是<b>一条查询语句</b>，问什么就返回什么，不问就不会返回。
+        这也是否证题只能交给图的原因：Cypher 能表达「不存在」，相似度不能。</div>
+    </div></div>`;
+
+  // ② 结果
+  const edges = d.edges || (d.best ? [].concat(d.best) : []);
+  if (edges.length) {
+    const hasAmt = edges.some(e => typeof e.amount_yuan === "number" && e.amount_yuan);
+    html += `<div class="stage"><h3><span class="no">E</span>查询结果 · ${edges.length} 条边
+      <span class="ms">结构化返回</span></h3>
+      <div class="body"><table class="tb"><tr><th>源</th><th>关系</th><th>目标</th><th>年份</th><th>页码</th>
+        ${hasAmt ? "<th>金额（元）</th>" : ""}</tr>
+      ${edges.map(e => `<tr><td>${esc(e.src)}</td><td><code>${esc(e.rel)}</code></td>
+        <td>${esc(e.dst)}</td><td>${esc(e.year || "未标注")}</td>
+        <td class="pg">${e.page > 0 ? "p" + e.page : "未定位"}</td>
+        ${hasAmt ? `<td class="sc">${typeof e.amount_yuan === "number" ? e.amount_yuan.toLocaleString() : "—"}</td>` : ""}
+        </tr>`).join("")}
+      </table>
+      ${d.coverage ? `<div class="note">字段覆盖率：带页码 <b>${Math.round(d.coverage.page_rate * 100)}%</b>
+        （${d.coverage.with_page}/${d.coverage.total}）、
+        带年份 <b>${Math.round(d.coverage.year_rate * 100)}%</b>（${d.coverage.with_year}/${d.coverage.total}）。
+        没覆盖的那些来自名单枚举与人工核对表，原文里没有单页出处——不伪装成有。</div>` : ""}
+      </div></div>`;
+  }
+
+  // ③ 总结
+  const cls = r.error_type === "empty" ? "okbox" : (r.ok ? "okbox" : "warn");
+  html += `<div class="stage"><h3><span class="no">S</span>总结 · 作为工具输出交给模型的文本</h3>
+    <div class="body"><div class="${cls}">${esc(r.content).replace(/\n/g, "<br>")}</div>
+    <div class="note">这段就是工具返回给模型的全部内容。模型只看到这段，
+      所以「每条边都写清年份与页码」必须写进文本，不能只放在结构化字段里。</div></div></div>`;
+
+  // L 卡：把上面这段结构化结果交给模型，看它最终会怎么回答
+  // 默认不自动跑 —— 上面几步都是本地计算（毫秒级、零成本），这一步要花一次 LLM 调用
+  html += `<div class="stage"><h3><span class="no">L</span>LLM 回复总结 · 把上面这段交给模型
+    <span class="ms">仅此步调 LLM</span></h3>
+    <div class="body">
+      <div class="note">图谱查询本身是毫秒级的本地计算；这一步才花一次模型调用。
+        用的提示词与图题评测里那份是同一份（<code>knowledge/summarize.py</code>），
+        所以这里看到的回复，和评测里统计的回复是一回事。</div>
+      <div style="margin-top:10px"><button id="sumBtn" class="primary">基于这段图谱结果生成回复</button></div>
+      <div id="sumOut" style="margin-top:12px"></div>
+    </div></div>`;
+
+  // 绑定「生成回复」按钮。注意这里要回到 DOM 之后才能拿到元素，
+  // 所以把绑定放在调用方（callGraph）里做，renderGraph 只负责出 HTML。
+
+  if ((r.used && r.used.op === "exists") || (r.route && r.route.op === "exists")) {
+    html += `<div class="stage"><h3><span class="no">!</span>为什么否证题必须用图</h3><div class="body">
+      <div class="note">检索永远只会返回「最相似的几条」，结构上无法表达「不存在这条关系」。
+      拿它答否证题，模型只能从「没找到」推断「没有」——这不可靠，而且它会编。
+      图里查一次就能确定地说「有」或「没有」。</div></div></div>`;
+  }
+  return html;
+}
+
+async function callGraph(body, btn, label) {
+  const out = $("graphOut");
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>查询中…';
+  try {
+    const r = await (await fetch("/graph", {method: "POST",
+      headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})).json();
+    out.innerHTML = renderGraph(r, body.question || "");
+    bindSummarize(r, body.question || "");
+  } catch (e) {
+    out.innerHTML = `<div class="warn">请求失败：${esc(e.message)}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = label;
+  }
+}
+
+$("goGraphQ").onclick = () => {
+  const q = $("gq").value.trim();
+  if (!q) { $("graphOut").innerHTML = '<div class="warn">先写一个问题</div>'; return; }
+  callGraph({question: q}, $("goGraphQ"), "提问");
+};
+$("gq").addEventListener("keydown", e => { if (e.key === "Enter") $("goGraphQ").click(); });
+
+$("goGraph").onclick = () => callGraph({
+  op: $("op").value, company: $("gCompany").value.trim(),
+  party: $("gParty").value.trim()}, $("goGraph"), "按参数查");
+
+// ---------------- ③ 联网搜索
+$("goWeb").onclick = async () => {
+  const btn = $("goWeb"), out = $("webOut");
+  const q = $("wq").value.trim();
+  if (!q) { out.innerHTML = '<div class="warn">先写一个问题</div>'; return; }
+  btn.disabled = true; btn.textContent = "搜索中…";
+  out.innerHTML = '<div class="note">DeepSeek 正在联网检索并生成回答，通常需要几秒…</div>';
+  try {
+    const resp = await fetch('/web_search', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({query: q})
+    });
+    const j = await resp.json();
+    if (!j.ok) {
+      out.innerHTML = `<div class="warn">${esc(j.content || j.error_type || "搜索失败")}</div>`;
+      return;
+    }
+    const d = j.data || {};
+    let h = `<div class="stage"><h3><span class="no">答</span>联网回答
+        <span class="ms">${j.latency_ms} ms</span></h3><div class="body">
+        <div class="ans">${mdLite(d.answer || '')}</div></div></div>`;
+
+    const srcs = d.sources || [];
+    h += `<div class="stage"><h3><span class="no">源</span>联网来源 · ${srcs.length} 条</h3><div class="body">`;
+    if (srcs.length) {
+      h += `<table class="tb"><tr><th>#</th><th>站点</th><th>标题</th><th>链接</th></tr>`;
+      srcs.forEach((s, i) => {
+        h += `<tr><td>${i + 1}</td><td>${esc(s.site_name)}</td><td>${esc(s.title)}</td>
+              <td><a href="${esc(s.url)}" target="_blank" rel="noopener">打开</a></td></tr>`;
+      });
+      h += `</table>`;
+    } else {
+      h += `<div class="note">这次回答没有附带可展示的来源（模型可能判断无需联网）。</div>`;
+    }
+    h += `</div></div>`;
+
+    const u = d.usage || {};
+    h += `<div class="note">tokens: 输入 ${u.prompt_tokens || 0} / 输出 ${u.completion_tokens || 0}；
+      搜索命中 ${u.search_results || 0} 条（Search API ${u.api || ''}）。</div>`;
+    out.innerHTML = h;
+  } catch (e) {
+    out.innerHTML = `<div class="warn">请求失败：${esc(e.message)}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "联网搜索";
+  }
+};
+$("wq").addEventListener("keydown", e => { if (e.key === "Enter") $("goWeb").click(); });
+
+// ---------------- ④ Agent（流式渲染：事件到一条画一条）
+const A = {meta: null, calls: [], steps: [], final: null, summary: null, err: null, running: false};
+
+function aReset() {
+  A.meta = null; A.calls = []; A.steps = []; A.final = null;
+  A.summary = null; A.err = null; A.running = true;
+}
+
+// 每来一个事件就整块重画：事件最多几十条，重画比增量更新简单且不会错序
+function aRender() {
+  const out = $("agentOut");
+  let html = "";
+
+  // ① 工具清单
+  html += `<div class="stage"><h3><span class="no">T</span>给模型的工具（只有 2 个）</h3>
+    <div class="body">${(A.meta && A.meta.tool_docs ? A.meta.tool_docs : []).map(t => `
+      <div class="hit"><div class="top"><code>${esc(t.name)}</code>
+        <span class="src vec">必填 ${esc((t.required || []).join(" / ") || "无")}</span></div>
+        <div class="pv" style="-webkit-line-clamp:6">${esc(t.description)}</div></div>`).join("")}
+    <div class="note">工具越少、描述越清楚，选错就越少。
+      每个描述都点名了「什么时候别用我、去用另一个」——模型全靠这句话路由。</div></div></div>`;
+
+  // ② 逐步过程
+  const nRunning = A.calls.filter(c => !A.steps.some(s => s.step === c.step)).length;
+  html += `<div class="stage"><h3><span class="no">P</span>工具调用过程
+    <span class="ms">${A.steps.length} 步完成${nRunning ? " · " + nRunning + " 步执行中…" : ""}</span></h3>
+    <div class="body">`;
+
+  if (!A.steps.length && !A.calls.length) {
+    html += `<div class="note">${A.running ? "模型正在想第一步要调什么工具…" : "（还没有调用）"}</div>`;
+  }
+  A.steps.forEach(s => {
+    html += `<div class="hit" style="margin-bottom:12px">
+      <div class="top">
+        <span class="rk">第 ${s.step} 步</span>
+        <span class="src ${s.tool === "query_graph" ? "bm" : "vec"}">${esc(s.tool || "（未调工具）")}</span>
+        <span class="sc">${s.latency_ms || 0} ms${s.error_type ? " · " + esc(s.error_type) : ""}</span>
+      </div>
+      <div class="note" style="margin:6px 0 4px">① 模型在这一步说的话（Thought）</div>
+      ${s.thought
+        ? `<div class="full" style="max-height:130px">${esc(s.thought)}</div>`
+        : `<div class="note" style="font-style:italic">（空）function calling 里模型决定调工具时，
+           正文常常是空的——它把要说的话放进了 tool_calls 的参数里，看下面②更直接。</div>`}
+      ${s.tool ? `<div class="note" style="margin:8px 0 4px">② 工具调用的输入（参数）</div>
+        <pre class="ctx" style="max-height:130px">${esc(JSON.stringify(s.args || {}, null, 2))}</pre>` : ""}
+      ${s.observation ? `<div class="note" style="margin:8px 0 4px">③ 工具返回的输出（模型只能看到这段）</div>
+        <pre class="ctx" style="max-height:260px">${esc(s.observation)}</pre>` : ""}
+    </div>`;
+  });
+  // 正在执行的调用（已发出、还没返回）
+  A.calls.filter(c => !A.steps.some(s => s.step === c.step)).forEach(c => {
+    html += `<div class="hit" style="margin-bottom:12px;border-style:dashed">
+      <div class="top"><span class="rk">第 ${c.step} 步</span>
+        <span class="src ${c.tool === "query_graph" ? "bm" : "vec"}">${esc(c.tool)}</span>
+        <span class="sc"><span class="spin" style="border-color:#888;border-top-color:transparent"></span>工具执行中…</span></div>
+      <div class="note" style="margin:6px 0 4px">② 工具调用的输入（参数）</div>
+      <pre class="ctx" style="max-height:130px">${esc(JSON.stringify(c.args || {}, null, 2))}</pre>
+    </div>`;
+  });
+  html += `</div></div>`;
+
+  if (A.err) html += `<div class="warn">运行失败：${esc(A.err)}</div>`;
+
+  // ③ 最终回答
+  if (A.final || A.summary) {
+    const ans = (A.final && A.final.answer) || (A.summary && A.summary.answer) || "";
+    const ms = (A.summary && A.summary.total_ms) || 0;
+    html += `<div class="stage"><h3><span class="no">A</span>最终回答 · 走了 ${A.steps.length} 步
+      <span class="ms">${ms ? ms + " ms" : ""}</span></h3>
+      <div class="body"><div class="ans">${mdLite(ans)}</div>
+      ${A.summary && A.summary.total_tokens && Object.keys(A.summary.total_tokens).length
+        ? `<div class="note">累计 tokens: ${esc(JSON.stringify(A.summary.total_tokens))}</div>` : ""}
+      </div></div>`;
+  }
+
+  // ④ 这次路由
+  if (A.steps.length) {
+    const used = [...new Set(A.steps.map(s => s.tool).filter(Boolean))];
+    html += `<div class="stage"><h3><span class="no">Σ</span>这次路由</h3><div class="body">
+      <div class="kv">
+        <div>用了哪些工具：<b>${esc(used.join(" → "))}</b></div>
+        <div>调用次数：<b>${A.steps.filter(s => s.tool).length}</b></div>
+        <div>失败：<b>${A.steps.filter(s => !s.ok).length}</b> 次</div>
+      </div>
+      <div class="note">${used.includes("query_graph") && used.includes("search_report")
+        ? "这一题同时用了两种索引——真实投研问题常见「先用图定位、再用检索取数」的混用。"
+        : used.includes("query_graph")
+          ? "只用了图：这是结构性问题（多跳/聚合/时序/否证），检索答不了。"
+          : "只用了检索：这是单点事实，答案在某一页上，查图没有意义。"}</div>
+    </div></div>`;
+  }
+  out.innerHTML = html;
+}
+
+$("goAgent").onclick = async () => {
+  const btn = $("goAgent");
+  const q = $("q3").value.trim();
+  if (!q) { $("agentOut").innerHTML = '<div class="warn">先写一个问题</div>'; return; }
+  aReset(); aRender();
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>运行中…';
+  try {
+    const resp = await fetch("/agent", {method: "POST",
+      headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q})});
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      const parts = buf.split("\n\n"); buf = parts.pop();
+      for (const p of parts) {
+        if (!p.startsWith("data: ")) continue;
+        let e; try { e = JSON.parse(p.slice(6)); } catch { continue; }
+        if (e.type === "meta") A.meta = e;
+        else if (e.type === "tool_start") A.calls.push(e);
+        else if (e.type === "step") A.steps.push(e.step);
+        else if (e.type === "final") A.final = e;
+        else if (e.type === "summary") A.summary = e;
+        else if (e.type === "error") A.err = e.message;
+        aRender();          // 每条事件都立刻重画
+      }
+    }
+    A.running = false; aRender();
+  } catch (e) {
+    A.err = e.message; A.running = false; aRender();
+  } finally {
+    btn.disabled = false; btn.textContent = "让模型自己选工具";
+  }
+};
+
+$("q3").addEventListener("keydown", e => { if (e.key === "Enter") $("goAgent").click(); });
+
+</script>
+</body>
+</html>
