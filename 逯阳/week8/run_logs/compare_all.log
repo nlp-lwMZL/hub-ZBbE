@@ -1,0 +1,38 @@
+SFT 结果: 500 条，Accuracy=0.8420
+样本下标: 500 个（[6, 9, 27, 35, 53] ... [8785, 8786, 8797]）
+API zero-shot: deepseek-chat，Accuracy=0.9138
+
+=======================================================
+评估 biencoder_cosine（500 条）...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  21%|██        | 41/199 [00:00<00:00, 375.09it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1076.33it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+  Accuracy=0.8140  F1(pos)=0.8194  错误 93 条
+
+=======================================================
+评估 biencoder_triplet（500 条）...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 45/199 [00:00<00:00, 371.73it/s]Loading weights:  82%|████████▏ | 164/199 [00:00<00:00, 810.25it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 896.15it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+  Accuracy=0.8740  F1(pos)=0.8701  错误 63 条
+
+=======================================================
+评估 crossencoder（500 条）...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 23/199 [00:00<00:00, 227.45it/s]Loading weights:  28%|██▊       | 56/199 [00:00<00:00, 285.97it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 938.17it/s]
+模型: CrossEncoder (layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+  Accuracy=0.8720  F1(pos)=0.8715  错误 64 条
+
+======================================================================================
+方法                     范式             Acc       P       R  F1(pos)    ms/条    错误
+--------------------------------------------------------------------------------------
+  biencoder_cosine     判别式         0.8140  0.7757  0.8683   0.8194     5.2    93
+  biencoder_triplet    判别式         0.8740  0.8719  0.8683   0.8701     5.0    63
+  crossencoder         判别式         0.8720  0.8510  0.8930   0.8715     4.2    64
+  qwen_sft             生成式         0.8420  0.8694  0.7942   0.8301       —    79
+  api_deepseek-chat    生成式(API)    0.8900  0.9017  0.8683   0.8847       —    55
+
+配对检验（biencoder_triplet vs api_deepseek-chat）：A对B错 31 条，A错B对 39 条，p=0.4030 → 不显著
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\compare_all_validation.png
+  报告已保存 → D:\project\文本匹配项目\week08\outputs\compare_all_validation.md
+  JSON 已保存 → D:\project\文本匹配项目\week08\outputs\logs\compare_all_validation.json

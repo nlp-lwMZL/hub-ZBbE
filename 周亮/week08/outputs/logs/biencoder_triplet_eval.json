@@ -1,0 +1,24 @@
+{
+  "method": "biencoder_triplet",
+  "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/biencoder_triplet_best.pt",
+  "threshold_source": "checkpoint (searched on validation during training)",
+  "threshold": 0.5873332522809505,
+  "splits": {
+    "validation": {
+      "n": 8620,
+      "accuracy": 0.7614849187935034,
+      "f1_pos": 0.7904606604158174,
+      "auc": 0.8547142592819591,
+      "threshold": 0.5873332522809505
+    },
+    "test": {
+      "n": 8620,
+      "accuracy": 0.7584686774941996,
+      "f1_pos": 0.7905432595573441,
+      "auc": 0.8578139602806883,
+      "threshold": 0.5873332522809505
+    }
+  },
+  "device": "cuda",
+  "runtime_s": 15.7
+}

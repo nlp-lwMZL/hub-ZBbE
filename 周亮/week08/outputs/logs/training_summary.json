@@ -1,0 +1,99 @@
+{
+  "dataset": "bq_corpus: train_sample_10k / validation / test",
+  "protocol": {
+    "threshold": "validation argmax F1(pos), frozen on test",
+    "metrics": [
+      "accuracy",
+      "f1_pos",
+      "auc"
+    ],
+    "device": "cuda if available else cpu"
+  },
+  "methods": {
+    "biencoder_triplet": {
+      "best": {
+        "epoch": 3,
+        "val_f1_pos": 0.7904606604158174,
+        "threshold": 0.5873332522809505
+      },
+      "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/biencoder_triplet_best.pt",
+      "args": {
+        "model_name_or_path": "/content/models/chinese-roberta-wwm-ext",
+        "data_dir": "/content/week8/data/bq_corpus",
+        "output_dir": "/content/drive/MyDrive/week8/outputs",
+        "loss": "triplet",
+        "margin": 0.3,
+        "epochs": 3,
+        "batch_size": 32,
+        "lr": 2e-05,
+        "max_length": 64,
+        "seed": 42,
+        "device": "auto",
+        "warmup_ratio": 0.1,
+        "grad_accum": 1,
+        "limit_train": 0,
+        "limit_eval": 0,
+        "log_every": 50,
+        "neg_strategy": "random",
+        "tag": ""
+      },
+      "runtime_s": 779.0
+    },
+    "biencoder_cosine": {
+      "best": {
+        "epoch": 3,
+        "val_f1_pos": 0.8328508630856652,
+        "threshold": 0.5527556875348092
+      },
+      "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/biencoder_cosine_best.pt",
+      "args": {
+        "model_name_or_path": "/content/models/chinese-roberta-wwm-ext",
+        "data_dir": "/content/week8/data/bq_corpus",
+        "output_dir": "/content/drive/MyDrive/week8/outputs",
+        "loss": "cosine",
+        "margin": 0.3,
+        "epochs": 3,
+        "batch_size": 32,
+        "lr": 2e-05,
+        "max_length": 64,
+        "seed": 42,
+        "device": "auto",
+        "warmup_ratio": 0.1,
+        "grad_accum": 1,
+        "limit_train": 0,
+        "limit_eval": 0,
+        "log_every": 50,
+        "neg_strategy": "random",
+        "tag": ""
+      },
+      "runtime_s": 880.0
+    },
+    "crossencoder": {
+      "best": {
+        "epoch": 3,
+        "val_f1_pos": 0.8250397636900705,
+        "aux_threshold": -0.06813920259475736
+      },
+      "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/crossencoder_best.pt",
+      "args": {
+        "model_name_or_path": "/content/models/chinese-roberta-wwm-ext",
+        "data_dir": "/content/week8/data/bq_corpus",
+        "output_dir": "/content/drive/MyDrive/week8/outputs",
+        "epochs": 3,
+        "batch_size": 32,
+        "lr": 2e-05,
+        "max_length": 64,
+        "seed": 42,
+        "device": "auto",
+        "warmup_ratio": 0.1,
+        "grad_accum": 1,
+        "limit_train": 0,
+        "limit_eval": 0,
+        "log_every": 50,
+        "tag": ""
+      },
+      "runtime_s": 409.4
+    }
+  },
+  "updated": "2026-11-30 13:22:56"
+}

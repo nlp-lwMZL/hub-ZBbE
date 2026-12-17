@@ -1,0 +1,65 @@
+{
+  "method": "biencoder_cosine_lcqmc",
+  "argv": [
+    "mycode/train_biencoder.py",
+    "--loss",
+    "cosine"
+  ],
+  "args": {
+    "bert_path": "F:\\ai\\LLM\\8\\week08\\pretrain_models\\roberta-base-chinese",
+    "data_dir": "data/lcqmc",
+    "train_file": "train_sample_30k.jsonl",
+    "val_file": "validation.jsonl",
+    "test_file": "test.jsonl",
+    "loss": "cosine",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "",
+    "seed": 42,
+    "log_every": 50,
+    "eval_only": false,
+    "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\biencoder_cosine_lcqmc_best.pt"
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-11-30 23:40:08",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "transformers": "4.51.3",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "runtime_s": 70.18,
+  "metrics": {
+    "validation": {
+      "accuracy": 0.754033,
+      "f1_weighted": 0.753549,
+      "f1_pos": 0.764495,
+      "auc": 0.831091,
+      "threshold": 0.87,
+      "n_samples": 8802
+    },
+    "test": {
+      "accuracy": 0.7908,
+      "f1_weighted": 0.787764,
+      "f1_pos": 0.813148,
+      "auc": 0.900957,
+      "threshold": 0.87,
+      "n_samples": 12500
+    }
+  },
+  "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\biencoder_cosine_lcqmc_best.pt",
+  "loss": "cosine",
+  "threshold": 0.87,
+  "threshold_source": "checkpoint"
+}

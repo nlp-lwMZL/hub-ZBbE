@@ -1,0 +1,42 @@
+{
+  "method": "crossencoder_lcqmc",
+  "argv": [
+    "crossencoder/evaluate.py",
+    "--ckpt",
+    "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\outputs\\checkpoints\\crossencoder_lcqmc_best.pt",
+    "--data_dir",
+    "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\data\\lcqmc",
+    "--bert_path",
+    "F:\\learn\\ai-llm\\badou\\course\\week4-大语言模型\\bert-base-chinese",
+    "--tag",
+    "lcqmc"
+  ],
+  "args": {
+    "ckpt": "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\outputs\\checkpoints\\crossencoder_lcqmc_best.pt",
+    "data_dir": "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\data\\lcqmc",
+    "bert_path": "F:\\learn\\ai-llm\\badou\\course\\week4-大语言模型\\bert-base-chinese",
+    "batch_size": 64,
+    "max_length": 128,
+    "split": "validation",
+    "tag": "lcqmc"
+  },
+  "env": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-12-04 11:47:18",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "transformers": "5.17.0"
+  },
+  "runtime_s": 5.4,
+  "metrics": {
+    "accuracy": 0.794933,
+    "f1_weighted": 0.794461,
+    "f1_pos": 0.804336,
+    "n_samples": 8802
+  },
+  "split": "validation",
+  "ckpt": "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\outputs\\checkpoints\\crossencoder_lcqmc_best.pt",
+  "decision": "argmax"
+}

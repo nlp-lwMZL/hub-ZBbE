@@ -1,0 +1,88 @@
+{
+  "method": "biencoder_triplet_bq_corpus",
+  "argv": [
+    "mycode/train_biencoder.py",
+    "--data_dir",
+    "data/bq_corpus",
+    "--train_file",
+    "train_sample_10k.jsonl",
+    "--loss",
+    "triplet"
+  ],
+  "args": {
+    "bert_path": "F:\\ai\\LLM\\8\\week08\\pretrain_models\\roberta-base-chinese",
+    "data_dir": "data/bq_corpus",
+    "train_file": "train_sample_10k.jsonl",
+    "val_file": "validation.jsonl",
+    "test_file": "test.jsonl",
+    "loss": "triplet",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "",
+    "seed": 42,
+    "log_every": 50,
+    "eval_only": false,
+    "ckpt": null
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-12-01 21:47:28",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "transformers": "4.51.3",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "params": 45564672,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.124823,
+      "epoch_time_s": 45.7,
+      "val_acc": 0.713341,
+      "val_f1_weighted": 0.713138,
+      "val_f1_pos": 0.721389,
+      "threshold": 0.63,
+      "lr": 1.4786729857819906e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.069314,
+      "epoch_time_s": 48.3,
+      "val_acc": 0.72935,
+      "val_f1_weighted": 0.728879,
+      "val_f1_pos": 0.740749,
+      "threshold": 0.61,
+      "lr": 7.393364928909953e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.057747,
+      "epoch_time_s": 51.7,
+      "val_acc": 0.734223,
+      "val_f1_weighted": 0.733728,
+      "val_f1_pos": 0.745755,
+      "threshold": 0.61,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 146.9,
+  "finished": true,
+  "train_elapsed_s": 145.7,
+  "best_epoch": 3,
+  "best_val_f1": 0.7337,
+  "threshold": 0.61,
+  "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\biencoder_triplet_bq_corpus_best.pt",
+  "peak_gpu_mb": 1811.9
+}

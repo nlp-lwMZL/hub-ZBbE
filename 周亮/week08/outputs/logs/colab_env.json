@@ -1,0 +1,35 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "cuda_devices": [
+    "Tesla T4"
+  ],
+  "cuda_memory_gb": [
+    14.6
+  ],
+  "transformers": "5.22.1",
+  "huggingface_hub": "1.33.0",
+  "numpy": "2.4.6",
+  "matplotlib": "3.10.0",
+  "sklearn": "1.6.1",
+  "device": "cuda",
+  "disk_free_gb": 9.1,
+  "files_ready": true,
+  "missing_files": [],
+  "paths": {
+    "pkg": "/content/week8",
+    "root": "/content/drive/MyDrive/week8",
+    "code": "/content/week8",
+    "data": "/content/week8/data/bq_corpus",
+    "model_root": "/content/models",
+    "model": "/content/models/chinese-roberta-wwm-ext",
+    "bge_model": "/content/models/bge-base-zh-v1.5",
+    "outputs": "/content/drive/MyDrive/week8/outputs",
+    "checkpoints": "/content/drive/MyDrive/week8/outputs/checkpoints",
+    "logs": "/content/drive/MyDrive/week8/outputs/logs",
+    "figures": "/content/drive/MyDrive/week8/outputs/figures",
+    "predictions": "/content/drive/MyDrive/week8/outputs/predictions"
+  }
+}

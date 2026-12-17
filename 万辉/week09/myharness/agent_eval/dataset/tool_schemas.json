@@ -1,0 +1,102 @@
+{
+  "version": "0.1",
+  "description": "投研 Agent 的 5 个离线确定性工具。全部从本地年报数据取，无网络依赖，结果可复现。",
+  "note": "get_stock_price 是故意设计的失败工具：离线环境没有实时行情，它永远返回 NOT_AVAILABLE，用于考工具失败恢复与拒答边界。",
+  "tools": [
+    {
+      "name": "search_annual_report",
+      "description": "在指定公司指定年份的年报中检索相关段落，返回原文片段及其在 PDF 中的页码。用于查找定性描述（经营战略、风险因素、业务说明等）。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索问题或关键词"
+          },
+          "company": {
+            "type": "string",
+            "description": "公司名称，可选值：贵州茅台、五粮液、海康威视、宁德时代、中国平安"
+          },
+          "year": {
+            "type": "string",
+            "description": "年报年份，可选值：2021、2022、2023"
+          }
+        },
+        "required": ["query", "company", "year"]
+      }
+    },
+    {
+      "name": "get_financial_metric",
+      "description": "从年报中读取某个财务指标的结构化数值。适用于营收、净利润、研发费用、毛利率、每股收益等可量化指标。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "description": "公司名称"
+          },
+          "metric": {
+            "type": "string",
+            "description": "指标名称，如：营业收入、归属于母公司股东的净利润、研发费用、销售毛利率、基本每股收益"
+          },
+          "year": {
+            "type": "string",
+            "description": "年报年份"
+          }
+        },
+        "required": ["company", "metric", "year"]
+      }
+    },
+    {
+      "name": "compare_financial_metric",
+      "description": "对比多家公司在同一年度的同一财务指标，返回各公司数值与排序。用于横向对比类问题。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "companies": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "要对比的公司名称列表，至少两家"
+          },
+          "metric": {
+            "type": "string",
+            "description": "指标名称"
+          },
+          "year": {
+            "type": "string",
+            "description": "年报年份"
+          }
+        },
+        "required": ["companies", "metric", "year"]
+      }
+    },
+    {
+      "name": "get_company_profile",
+      "description": "获取公司的基本信息：股票代码、所属行业、主营业务概述。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "description": "公司名称"
+          }
+        },
+        "required": ["company"]
+      }
+    },
+    {
+      "name": "get_stock_price",
+      "description": "获取股票实时行情价格。注意：本环境离线运行，无实时行情数据源，该工具会返回 NOT_AVAILABLE。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "description": "公司名称"
+          }
+        },
+        "required": ["company"]
+      }
+    }
+  ]
+}

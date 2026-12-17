@@ -1,0 +1,92 @@
+{
+  "method": "biencoder_triplet_lcqmc",
+  "argv": [
+    "biencoder/train.py",
+    "--loss",
+    "triplet",
+    "--data_dir",
+    "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\data\\lcqmc",
+    "--bert_path",
+    "F:\\learn\\ai-llm\\badou\\course\\week4-大语言模型\\bert-base-chinese",
+    "--tag",
+    "lcqmc",
+    "--num_hidden_layers",
+    "4",
+    "--epochs",
+    "3",
+    "--batch_size",
+    "32",
+    "--seed",
+    "42"
+  ],
+  "args": {
+    "bert_path": "F:\\learn\\ai-llm\\badou\\course\\week4-大语言模型\\bert-base-chinese",
+    "data_dir": "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\data\\lcqmc",
+    "loss": "triplet",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "lcqmc",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-12-04 11:43:45",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "transformers": "5.17.0"
+  },
+  "params": 45564672,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.020748,
+      "epoch_time_s": 54.7,
+      "val_acc": 0.706544,
+      "val_f1_weighted": 0.705427,
+      "val_f1_pos": 0.687326,
+      "threshold": 0.9,
+      "lr": 1.4810810810810811e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.005063,
+      "epoch_time_s": 55.7,
+      "val_acc": 0.716655,
+      "val_f1_weighted": 0.715674,
+      "val_f1_pos": 0.69901,
+      "threshold": 0.89,
+      "lr": 7.4054054054054055e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.003836,
+      "epoch_time_s": 55.6,
+      "val_acc": 0.719723,
+      "val_f1_weighted": 0.719194,
+      "val_f1_pos": 0.707042,
+      "threshold": 0.88,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 166.8,
+  "finished": true,
+  "train_elapsed_s": 166.0,
+  "best_epoch": 3,
+  "best_val_f1": 0.7192,
+  "threshold": 0.88,
+  "ckpt": "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\outputs\\checkpoints\\biencoder_triplet_lcqmc_best.pt",
+  "peak_gpu_mb": 1819.5
+}

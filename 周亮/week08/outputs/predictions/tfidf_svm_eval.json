@@ -1,0 +1,56 @@
+{
+  "method": "tfidf_svm",
+  "params": {
+    "C": 1.0,
+    "min_df": 2,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "analyzer": "char_wb",
+    "max_features": 300000,
+    "n_features": 14238,
+    "fit_time_s": 0.12
+  },
+  "data": {
+    "train": {
+      "n": 10000,
+      "truncated_pairs": 0,
+      "truncated_sentences": 0
+    },
+    "validation": {
+      "n": 8620,
+      "truncated_pairs": 1,
+      "truncated_sentences": 1
+    },
+    "test": {
+      "n": 8620,
+      "truncated_pairs": 2,
+      "truncated_sentences": 2
+    }
+  },
+  "threshold_source": "validation: argmax F1(pos)",
+  "val_search_f1_pos": 0.7173420092674752,
+  "validation": {
+    "n": 8620,
+    "accuracy": 0.667401392111369,
+    "f1_pos": 0.7173420092674752,
+    "auc": 0.7618551272711143,
+    "threshold": -0.3101676528037878
+  },
+  "test": {
+    "n": 8620,
+    "accuracy": 0.65707656612529,
+    "f1_pos": 0.7104799216454456,
+    "auc": 0.750647087090373,
+    "threshold": -0.3101676528037878
+  },
+  "validation_at_default_threshold_0": {
+    "n": 8620,
+    "accuracy": 0.6991879350348028,
+    "f1_pos": 0.697326952258667,
+    "auc": 0.7618551272711143,
+    "threshold": 0.0
+  },
+  "runtime_s": 2.84
+}

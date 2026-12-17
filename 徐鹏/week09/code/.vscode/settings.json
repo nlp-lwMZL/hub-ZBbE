@@ -1,0 +1,24 @@
+{
+  // 本项目当前使用的 Python 解释器（torch_env 里已装好 requirements.txt）
+  // 如果换电脑/换环境，按 Ctrl+Shift+P → "Python: Select Interpreter" 重新选择即可。
+  "python.defaultInterpreterPath": "D:\\software\\Miniconda3\\envs\\torch_env\\python.exe",
+
+  // 项目内的 common / harness / tools / modes / service 是顶层包，
+  // 代码靠 sys.path 注入来 import；这里让 Pylance 也能解析，避免满屏红线。
+  "python.analysis.extraPaths": ["${workspaceFolder}"],
+  "python.autoComplete.extraPaths": ["${workspaceFolder}"],
+
+  // 调试时读取项目根目录的 .env（与 F5 的 envFile 一致）
+  "python.envFile": "${workspaceFolder}/.env",
+
+  // 终端里激活当前 Python 环境
+  "python.terminal.activateEnvironment": true,
+
+  // 源码里中文字符串较多，统一按 UTF-8 打开
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": true,
+
+  // 不启用 pytest / unittest 自动发现
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestEnabled": false
+}

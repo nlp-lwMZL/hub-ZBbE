@@ -1,0 +1,4 @@
+
+[模式] mcp    [工具] get_stock_quote, get_stock_kline, search_news, get_company_profile, convert_currency, list_announcements, calculate, text_similarity
+
+  → 第 1 步  text_similarity  {'text_a': '什么时候还款', 'text_b': '什么时候能进行还款'}

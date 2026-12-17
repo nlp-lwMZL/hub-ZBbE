@@ -1,0 +1,40 @@
+{
+  "method": "biencoder_cosine",
+  "argv": [
+    "biencoder/evaluate.py",
+    "--ckpt",
+    "outputs/checkpoints/biencoder_cosine_best.pt"
+  ],
+  "args": {
+    "ckpt": "outputs/checkpoints/biencoder_cosine_best.pt",
+    "data_dir": "D:\\workspace\\nlp_study\\徐鹏\\week08\\code\\data\\bq_corpus",
+    "bert_path": "D:\\workspace\\pretrain_models\\bert-base-chinese",
+    "batch_size": 64,
+    "max_length": 64,
+    "split": "validation",
+    "search_threshold": false,
+    "tag": ""
+  },
+  "env": {
+    "python": "3.10.17",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "time": "2026-12-06 21:09:30",
+    "torch": "2.7.0+cu118",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "transformers": "5.20.2"
+  },
+  "runtime_s": 25.92,
+  "metrics": {
+    "accuracy": 0.773898,
+    "f1_weighted": 0.773836,
+    "f1_pos": 0.778094,
+    "auc": 0.847091,
+    "threshold": 0.68,
+    "n_samples": 8620
+  },
+  "split": "validation",
+  "ckpt": "D:\\workspace\\nlp_study\\徐鹏\\week08\\code\\outputs\\checkpoints\\biencoder_cosine_best.pt",
+  "loss": "cosine",
+  "threshold_source": "checkpoint"
+}

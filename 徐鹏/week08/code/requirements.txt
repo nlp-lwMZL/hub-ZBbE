@@ -1,0 +1,22 @@
+# 本项目运行时依赖（以本机实际安装版本为准，不锁版本）
+# 实测环境：Python 3.12.7 / torch 2.6.0+cu126 / transformers 5.5.3 / RTX 4060 Laptop
+
+# ── 核心：BERT 两种范式 + 基线 ──────────────────────────────────────────
+torch
+transformers
+
+# ── 评估与可视化 ────────────────────────────────────────────────────────
+scikit-learn          # Acc / F1 / classification_report / LinearSVC（baseline/tfidf_svm.py）
+matplotlib            # 相似度分布图、数据探索图、方法对比柱状图
+tqdm                  # 进度条（非终端环境自动关闭，不会刷爆 console.log）
+
+# ── 数据 ────────────────────────────────────────────────────────────────
+datasets              # tools/download_data.py 下载 AFQMC/LCQMC/BQ（parquet 版仓库）
+requests              # 数据下载的备用直连方式
+
+# ── LLM API（只有 llm_api_zero_shot/llm_compare.py 需要，可选）──────────
+openai                # OpenAI 兼容接口，默认指向 DeepSeek
+
+# ── 可选：不装也能跑 ────────────────────────────────────────────────────
+# faiss-cpu           # service/match_service.py 的 search() 大批量文档时加速（内积索引=余弦）
+# rank_bm25           # 本项目的 BM25 是手写的（pair 级打分用库反而绕），不装不影响

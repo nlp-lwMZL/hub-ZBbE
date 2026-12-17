@@ -1,0 +1,314 @@
+########## 1/5 evaluate val
+设备: cuda
+加载 checkpoint: outputs/checkpoints/crossencoder_best.pt
+训练信息: {'bert_path': 'D:\\project\\pretrain_models\\bert-base-chinese', 'data_dir': 'D:\\project\\文本匹配项目\\data\\lcqmc', 'num_hidden_layers': 12, 'epochs': 1, 'max_train': -1, 'batch_size': 32, 'max_length': 64, 'lr': 2e-05, 'head_lr_mult': 5.0, 'warmup_ratio': 0.1, 'grad_accum': 1, 'dropout': 0.3, 'hidden_dropout': 0.2, 'weight_decay': 0.05, 'eval_every': 750, 'ckpt_name': 'crossencoder_reg_best.pt', 'log_name': 'crossencoder_reg_log.json'}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  21%|██        | 41/199 [00:00<00:00, 398.24it/s]Loading weights:  41%|████      | 81/199 [00:00<00:00, 220.41it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 530.45it/s]
+模型: CrossEncoder (layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+==================================================
+CrossEncoder 评估结果（validation，8802 条）
+  Accuracy: 0.8701
+  F1      : 0.8700
+
+              precision    recall  f1-score   support
+
+         不相似       0.90      0.83      0.87      4400
+          相似       0.84      0.91      0.87      4402
+
+    accuracy                           0.87      8802
+   macro avg       0.87      0.87      0.87      8802
+weighted avg       0.87      0.87      0.87      8802
+
+########## 2/5 evaluate test
+设备: cuda
+加载 checkpoint: outputs/checkpoints/crossencoder_best.pt
+训练信息: {'bert_path': 'D:\\project\\pretrain_models\\bert-base-chinese', 'data_dir': 'D:\\project\\文本匹配项目\\data\\lcqmc', 'num_hidden_layers': 12, 'epochs': 1, 'max_train': -1, 'batch_size': 32, 'max_length': 64, 'lr': 2e-05, 'head_lr_mult': 5.0, 'warmup_ratio': 0.1, 'grad_accum': 1, 'dropout': 0.3, 'hidden_dropout': 0.2, 'weight_decay': 0.05, 'eval_every': 750, 'ckpt_name': 'crossencoder_reg_best.pt', 'log_name': 'crossencoder_reg_log.json'}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 65/199 [00:00<00:00, 631.62it/s]Loading weights:  65%|██████▍   | 129/199 [00:00<00:00, 516.48it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 799.91it/s]
+模型: CrossEncoder (layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+==================================================
+CrossEncoder 评估结果（test，12500 条）
+  Accuracy: 0.8550
+  F1      : 0.8536
+
+              precision    recall  f1-score   support
+
+         不相似       0.94      0.76      0.84      6250
+          相似       0.80      0.95      0.87      6250
+
+    accuracy                           0.86     12500
+   macro avg       0.87      0.86      0.85     12500
+weighted avg       0.87      0.86      0.85     12500
+
+########## 3/5 compare_methods val
+设备: cuda  评估集: validation
+
+=======================================================
+加载 biencoder_cosine ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 36/199 [00:00<00:00, 352.16it/s]Loading weights:  37%|███▋      | 74/199 [00:00<00:00, 367.87it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 792.79it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+=======================================================
+加载 biencoder_triplet ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 45/199 [00:00<00:00, 361.58it/s]Loading weights:  45%|████▍     | 89/199 [00:00<00:00, 399.94it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 642.09it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+=======================================================
+加载 crossencoder ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 54/199 [00:00<00:00, 507.39it/s]Loading weights:  64%|██████▍   | 128/199 [00:00<00:00, 606.04it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 673.49it/s]
+模型: CrossEncoder (layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+========================================================================
+方法                          epoch  Accuracy  F1(weighted)           额外信息
+------------------------------------------------------------------------
+  biencoder_cosine              1    0.8213        0.8209 threshold=0.71
+  biencoder_triplet             1    0.8661        0.8660 threshold=0.80
+  crossencoder                  1    0.8701        0.8700         argmax
+
+─────────────────────────────────────────────────────────────────
+结论速览：
+  最高 Accuracy : crossencoder (0.8701)
+  最高 F1       : crossencoder  (0.8700)
+
+  Cosine vs Triplet (Δ):
+    Accuracy: +0.0448  F1: +0.0452
+    → TripletLoss 更优，三元组对语义距离的约束更精确
+
+对比日志 → D:\project\文本匹配项目\week08\outputs\logs\method_comparison.json
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\method_comparison_bar.png
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\biencoder_sim_distributions.png
+########## 4/5 compare_methods test
+设备: cuda  评估集: test
+
+=======================================================
+加载 biencoder_cosine ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  25%|██▍       | 49/199 [00:00<00:00, 464.66it/s]Loading weights:  74%|███████▍  | 147/199 [00:00<00:00, 760.75it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 864.51it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+=======================================================
+加载 biencoder_triplet ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  19%|█▊        | 37/199 [00:00<00:00, 369.19it/s]Loading weights:  38%|███▊      | 76/199 [00:00<00:00, 362.91it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 777.47it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+=======================================================
+加载 crossencoder ...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 52/199 [00:00<00:00, 498.56it/s]Loading weights:  58%|█████▊    | 116/199 [00:00<00:00, 521.64it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 778.19it/s]
+模型: CrossEncoder (layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+========================================================================
+方法                          epoch  Accuracy  F1(weighted)           额外信息
+------------------------------------------------------------------------
+  biencoder_cosine              1    0.8176        0.8142 threshold=0.71
+  biencoder_triplet             1    0.8712        0.8712 threshold=0.80
+  crossencoder                  1    0.8550        0.8536         argmax
+
+─────────────────────────────────────────────────────────────────
+结论速览：
+  最高 Accuracy : biencoder_triplet (0.8712)
+  最高 F1       : biencoder_triplet  (0.8712)
+
+  Cosine vs Triplet (Δ):
+    Accuracy: +0.0536  F1: +0.0570
+    → TripletLoss 更优，三元组对语义距离的约束更精确
+
+对比日志 → D:\project\文本匹配项目\week08\outputs\logs\method_comparison_test.json
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\method_comparison_bar_test.png
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\biencoder_sim_distributions_test.png
+########## 5/5 compare_all 500
+SFT 结果: 500 条，Accuracy=0.8420
+样本下标: 500 个（[6, 9, 27, 35, 53] ... [8785, 8786, 8797]）
+API zero-shot: deepseek-chat，Accuracy=0.9138
+
+=======================================================
+评估 biencoder_cosine（500 条）...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  34%|███▎      | 67/199 [00:00<00:00, 657.34it/s]Loading weights:  67%|██████▋   | 133/199 [00:00<00:00, 635.26it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 935.33it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+  Accuracy=0.8140  F1(pos)=0.8194  错误 93 条
+
+=======================================================
+评估 biencoder_triplet（500 条）...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 30/199 [00:00<00:00, 295.10it/s]Loading weights:  37%|███▋      | 74/199 [00:00<00:00, 379.56it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 783.59it/s]
+模型: BiEncoder (pool=mean, layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+  Accuracy=0.8740  F1(pos)=0.8701  错误 63 条
+
+=======================================================
+评估 crossencoder（500 条）...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 34/199 [00:00<00:00, 328.27it/s]Loading weights:  34%|███▎      | 67/199 [00:00<00:00, 306.73it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 732.41it/s]
+模型: CrossEncoder (layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+  Accuracy=0.8760  F1(pos)=0.8760  错误 62 条
+
+======================================================================================
+方法                     范式             Acc       P       R  F1(pos)    ms/条    错误
+--------------------------------------------------------------------------------------
+  biencoder_cosine     判别式         0.8140  0.7757  0.8683   0.8194     5.8    93
+  biencoder_triplet    判别式         0.8740  0.8719  0.8683   0.8701     5.5    63
+  crossencoder         判别式         0.8760  0.8521  0.9012   0.8760     4.6    62
+  qwen_sft             生成式         0.8420  0.8694  0.7942   0.8301       —    79
+  api_deepseek-chat    生成式(API)    0.8900  0.9017  0.8683   0.8847       —    55
+
+配对检验（crossencoder vs api_deepseek-chat）：A对B错 32 条，A错B对 39 条，p=0.4767 → 不显著
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\compare_all_validation.png
+  报告已保存 → D:\project\文本匹配项目\week08\outputs\compare_all_validation.md
+  JSON 已保存 → D:\project\文本匹配项目\week08\outputs\logs\compare_all_validation.json
+########## 6/6 badcase CE
+加载 checkpoint: outputs\checkpoints\crossencoder_best.pt
+数据集: validation.jsonl  共 8,802 条
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 50/199 [00:00<00:00, 469.96it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1281.40it/s]
+模型: CrossEncoder (layers=12)
+参数量: 102.3M  (BERT 骨干: 102.3M)
+
+整体准确率: 0.8701  错误数: 1143
+
+============================================================
+Bad Case 汇总  (共 1143 个错误)
+────────────────────────────────────────────────────────────
+  FP 假阳性（预测相似，实际不同）:  735 条
+    其中高置信度错误  (Δscore>0.15): 563 条
+    其中临界错误     (Δscore≤0.15): 172 条
+  FN 假阴性（预测不同，实际相似）:  408 条
+    其中高置信度错误  (Δscore>0.15): 294 条
+    其中临界错误     (Δscore≤0.15): 114 条
+
+────────────────────────────────────────────────────────────
+Bad Case 语言特征分析：
+
+  【FP（假阳性）】共 735 条
+    长度差     : 均值=1.2  中位=1
+    s1 长度    : 均值=10.3
+    s2 长度    : 均值=10.3
+    字符 Jaccard: 均值=0.696  （1=完全重叠，0=无共同字符）
+
+  【FN（假阴性）】共 408 条
+    长度差     : 均值=2.5  中位=2
+    s1 长度    : 均值=14.9
+    s2 长度    : 均值=15.4
+    字符 Jaccard: 均值=0.520  （1=完全重叠，0=无共同字符）
+
+============================================================
+
+  FP 高置信度错误（score最高的5条） (展示 5 条)：
+    score=0.999  | '张杰，这发型叫什么呢？'
+                  | '张杰这个发型叫什么？'
+
+    score=0.999  | '向来缘浅奈何情深是什么意思。'
+                  | '向来情深奈何缘浅什么意思'
+
+    score=0.999  | '两小无猜是什么生肖'
+                  | '什么生肖两小无猜'
+
+    score=0.999  | '炭木耳是什么意思'
+                  | '碳木耳什么意思'
+
+    score=0.999  | '李娜扇耳光的是谁'
+                  | '扇李娜耳光是谁'
+
+
+  FP 临界错误（5条） (展示 5 条)：
+    score=0.507  | '讲外星人的电影有哪些'
+                  | '小孩与外星人的电影有哪些'
+
+    score=0.561  | '微信公众平台怎么用？'
+                  | '怎么做微信公众平台'
+
+    score=0.536  | '我舅舅女儿的儿子该叫我什么，'
+                  | '我儿子叫我舅舅家的女儿叫什么'
+
+    score=0.573  | '穿越到民国的军事小说'
+                  | '穿越到民国也可以回到现代的军事小说'
+
+    score=0.508  | '有谁知道这牌子怎么写'
+                  | '谁知道这是啥牌子的？'
+
+
+  FN 高置信度错误（score最低的5条） (展示 5 条)：
+    score=0.001  | '中国好声音第四季哈林战队四强有谁'
+                  | '中国好声音4庾澄庆队四强名单有谁'
+
+    score=0.002  | '古诗饮湖上出清后语的意思'
+                  | '饮湖上初晴后雨的意思'
+
+    score=0.002  | '桃花源记里不复出焉的焉是什么意思'
+                  | '来自绝境,不复出焉中焉的意思是什么?'
+
+    score=0.002  | '请推荐几本建筑识图的入门书籍，多谢！'
+                  | '求推荐关于土木工程或建筑类的入门书籍'
+
+    score=0.002  | '这个韩文翻译成中文是什么意思'
+                  | '这句话用英文读什么意思'
+
+
+  FN 临界错误（5条） (展示 5 条)：
+    score=0.367  | '四川城市职业学院怎么样？'
+                  | '选择四川城市职业学院好不好?'
+
+    score=0.392  | '哲学的物质范畴和自然科学的物质范畴是什么关系'
+                  | '简述哲学物质范畴与自然科学的物质概念关系'
+
+    score=0.450  | '货到付款的网站是哪个'
+                  | '什么购物网站是货到付款的？'
+
+    score=0.379  | '小米手机怎么解除黑名单里的电话号码'
+                  | '小米手机怎么把黑名单的人取消'
+
+    score=0.453  | '河北省固安县别墅房价：求答案谢谢亲的指点?'
+                  | '固安别墅最新房价求答案谢谢亲的指点?'
+
+  图表已保存 → D:\project\文本匹配项目\week08\outputs\figures\crossencoder_badcase_dist.png
+
+============================================================
+优化方向建议（基于当前 bad case 分析）
+============================================================
+
+【1】数据层面
+  ├─ 难负样本增强（Hard Negative Mining）
+  │    当前负样本是随机采样，FP 案例中很多是"话题相关但语义不同"的句对。
+  │    → 用训练好的 BiEncoder 在大规模数据中挖掘相似度高但标签为 0 的对，
+  │      加入训练集，提升负例的区分难度。
+  │
+  ├─ 数据增强（正样本扩充）
+  │    LCQMC 正样本约 13.8 万条（58%），比 AFQMC 充足得多，
+  │    但同一问题的改写句仍然有限。
+  │    → 对正样本做同义改写（换词、调序），扩充正例数量。
+  │      可用 LLM API 批量生成改写句。
+  │
+  └─ 跨数据集迁移
+       BQ Corpus（已下载，8.6 万对）领域更偏银行客服。
+       → 先在 LCQMC 上预训练 Sentence-BERT，再 fine-tune 到目标领域，
+         这是「大规模通用语料预训练 + 小规模领域微调」的常规套路。
+
+【2】模型层面（针对 FP：字符重叠高但语义不同）
+  ├─ 加大 CosineEmbeddingLoss 的 margin（0.3 → 0.5）
+  │    让模型对负例要求更严格，不只是让余弦相似度 < margin，
+  │    而是要推得更远，减少高词汇重叠带来的假阳性。
+  │
+  └─ 引入 Interaction 特征辅助
+       BiEncoder 看不到词序交互，而这类 FP 往往需要理解"北京到上海"vs"上海到北京"
+       这类词序敏感的差异。可在顶层加一个轻量级 Cross-Attention（保留向量化能力）。
+
+【4】评估与部署层面
+  ├─ 阈值校准
+  │    当前阈值在 val 集上网格搜索。LCQMC 的 val 是 50:50，但线上分布通常不是，
+  │    而且正负比一变，F1 最优的阈值就会跟着移（权重 F1 偏向多数类）。
+  │    → 收集真实线上日志，按实际分布重新校准阈值（Platt scaling 等）。
+  │
+  ├─ 两阶段级联（最实用的工程改进）
+  │    BiEncoder（召回 Top-K）→ CrossEncoder（精排 Top-1）
+  │    这是 rag_annual_report Reranker 的完整版。
+  │    → 可用当前两个 checkpoint 直接组合，无需重新训练。
+  │
+  └─ 层数与 batch_size 的消融
+       本次用全量 12 层。4 层只有 1/3 的时间，但语义建模能力明显更弱。
+       → 建议学生实验：4 层 vs 8 层 vs 12 层的消融，
+         以及 batch_size 对 BiEncoder 对比学习效果的影响。
+

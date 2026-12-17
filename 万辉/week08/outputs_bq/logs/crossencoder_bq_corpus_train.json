@@ -1,0 +1,84 @@
+{
+  "method": "crossencoder_bq_corpus",
+  "argv": [
+    "mycode/train_crossencoder.py",
+    "--data_dir",
+    "data/bq_corpus",
+    "--train_file",
+    "train_sample_10k.jsonl"
+  ],
+  "args": {
+    "bert_path": "F:\\ai\\LLM\\8\\week08\\pretrain_models\\roberta-base-chinese",
+    "data_dir": "data/bq_corpus",
+    "train_file": "train_sample_10k.jsonl",
+    "val_file": "validation.jsonl",
+    "test_file": "test.jsonl",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "max_length": 128,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "balance_train": 0,
+    "tag": "",
+    "select_metric": "weighted_f1",
+    "seed": 42,
+    "log_every": 50,
+    "eval_only": false,
+    "ckpt": null
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-12-01 21:53:57",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "transformers": "4.51.3",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "params": 45566210,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.616,
+      "epoch_time_s": 89.6,
+      "val_acc": 0.753248,
+      "val_f1_weighted": 0.753242,
+      "val_f1_pos": 0.752473,
+      "train_acc": 0.6371,
+      "lr": 1.4799054373522459e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.488515,
+      "epoch_time_s": 82.9,
+      "val_acc": 0.772158,
+      "val_f1_weighted": 0.772047,
+      "val_f1_pos": 0.777576,
+      "train_acc": 0.7647,
+      "lr": 7.3995271867612296e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.444375,
+      "epoch_time_s": 57.7,
+      "val_acc": 0.773086,
+      "val_f1_weighted": 0.772996,
+      "val_f1_pos": 0.77803,
+      "train_acc": 0.7944,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 233.3,
+  "finished": true,
+  "train_elapsed_s": 230.2,
+  "best_epoch": 3,
+  "best_select_metric": "weighted_f1",
+  "best_value": 0.773,
+  "ckpt": "F:\\ai\\LLM\\8\\week08\\outputs\\checkpoints\\crossencoder_bq_corpus_best.pt",
+  "peak_gpu_mb": 1446.1
+}

@@ -1,0 +1,88 @@
+{
+  "method": "biencoder_cosine",
+  "argv": [
+    "biencoder/train.py",
+    "--loss",
+    "cosine",
+    "--epochs",
+    "3",
+    "--num_hidden_layers",
+    "4",
+    "--batch_size",
+    "32",
+    "--seed",
+    "42",
+    "--log_every",
+    "50"
+  ],
+  "args": {
+    "bert_path": "D:\\badou\\项目材料准备\\pretrain_models\\bert-base-chinese",
+    "data_dir": "D:\\badou\\项目材料准备\\bert_text_matching\\data\\afqmc",
+    "loss": "cosine",
+    "pool": "mean",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 64,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "margin": 0.3,
+    "balance_train": 0,
+    "tag": "",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-11-23 17:56:58",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "transformers": "5.5.3"
+  },
+  "params": 45564672,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.252504,
+      "epoch_time_s": 230.3,
+      "val_acc": 0.6557,
+      "val_f1_weighted": 0.652996,
+      "val_f1_pos": 0.429339,
+      "threshold": 0.53,
+      "lr": 1.4810213940648726e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.221595,
+      "epoch_time_s": 293.7,
+      "val_acc": 0.674467,
+      "val_f1_weighted": 0.668245,
+      "val_f1_pos": 0.440907,
+      "threshold": 0.54,
+      "lr": 7.405106970324363e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.214076,
+      "epoch_time_s": 261.9,
+      "val_acc": 0.68304,
+      "val_f1_weighted": 0.668532,
+      "val_f1_pos": 0.414384,
+      "threshold": 0.55,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 791.2,
+  "finished": true,
+  "train_elapsed_s": 785.9,
+  "best_epoch": 3,
+  "best_val_f1": 0.6685,
+  "threshold": 0.55,
+  "ckpt": "D:\\badou\\项目材料准备\\bert_text_matching\\outputs\\checkpoints\\biencoder_cosine_best.pt",
+  "peak_gpu_mb": 1404.5
+}

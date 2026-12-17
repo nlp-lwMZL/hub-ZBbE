@@ -1,0 +1,41 @@
+{
+  "method": "tfidf_svm",
+  "argv": [
+    "baseline/tfidf_svm.py"
+  ],
+  "args": {
+    "data_dir": "D:\\badou\\项目材料准备\\bert_text_matching\\data\\afqmc",
+    "split": "validation",
+    "C": 1.0,
+    "ngram_min": 1,
+    "ngram_max": 3,
+    "max_features": 300000
+  },
+  "env": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-11-23 18:26:16",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "transformers": "5.5.3"
+  },
+  "runtime_s": 80.08,
+  "metrics": {
+    "accuracy": 0.6489805375347544,
+    "f1": 0.6305219225472312,
+    "f1_pos": 0.34044405746626033,
+    "threshold": -0.06614577809858613
+  },
+  "n_samples": 4316,
+  "split": "validation",
+  "C": 1.0,
+  "ngram": "1-3",
+  "n_features": 72949,
+  "fit_s": 4.5,
+  "metrics_at_default_threshold": {
+    "accuracy": 0.6570898980537535,
+    "f1": 0.6264495109190332,
+    "f1_pos": 0.3005671077504726
+  }
+}

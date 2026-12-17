@@ -1,0 +1,40 @@
+{
+  "method": "biencoder_cosine",
+  "argv": [
+    "biencoder/evaluate.py",
+    "--ckpt",
+    "outputs/checkpoints/biencoder_cosine_best.pt"
+  ],
+  "args": {
+    "ckpt": "outputs/checkpoints/biencoder_cosine_best.pt",
+    "data_dir": "D:\\badou\\项目材料准备\\bert_text_matching\\data\\afqmc",
+    "bert_path": "D:\\badou\\项目材料准备\\pretrain_models\\bert-base-chinese",
+    "batch_size": 64,
+    "max_length": 64,
+    "split": "validation",
+    "search_threshold": false,
+    "tag": ""
+  },
+  "env": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-11-23 18:56:39",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "transformers": "5.5.3"
+  },
+  "runtime_s": 29.0,
+  "metrics": {
+    "accuracy": 0.68304,
+    "f1_weighted": 0.668532,
+    "f1_pos": 0.414384,
+    "auc": 0.69544,
+    "threshold": 0.55,
+    "n_samples": 4316
+  },
+  "split": "validation",
+  "ckpt": "D:\\badou\\项目材料准备\\bert_text_matching\\outputs\\checkpoints\\biencoder_cosine_best.pt",
+  "loss": "cosine",
+  "threshold_source": "checkpoint"
+}

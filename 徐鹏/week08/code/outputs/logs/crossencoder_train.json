@@ -1,0 +1,74 @@
+{
+  "method": "crossencoder",
+  "argv": [
+    "crossencoder/train.py"
+  ],
+  "args": {
+    "bert_path": "D:\\workspace\\pretrain_models\\bert-base-chinese",
+    "data_dir": "D:\\workspace\\nlp_study\\徐鹏\\week08\\code\\data\\bq_corpus",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 128,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "balance_train": 0,
+    "tag": "",
+    "select_metric": "weighted_f1",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.10.17",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "time": "2026-12-06 21:17:44",
+    "torch": "2.7.0+cu118",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "transformers": "5.20.2"
+  },
+  "params": 45566210,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.599902,
+      "epoch_time_s": 54.5,
+      "val_acc": 0.74826,
+      "val_f1_weighted": 0.747281,
+      "val_f1_pos": 0.732165,
+      "train_acc": 0.6661,
+      "lr": 1.4799054373522459e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.474664,
+      "epoch_time_s": 54.8,
+      "val_acc": 0.775638,
+      "val_f1_weighted": 0.775542,
+      "val_f1_pos": 0.771395,
+      "train_acc": 0.7754,
+      "lr": 7.3995271867612296e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.405609,
+      "epoch_time_s": 54.3,
+      "val_acc": 0.78051,
+      "val_f1_weighted": 0.780461,
+      "val_f1_pos": 0.777621,
+      "train_acc": 0.818,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 164.9,
+  "finished": true,
+  "train_elapsed_s": 163.6,
+  "best_epoch": 3,
+  "best_select_metric": "weighted_f1",
+  "best_value": 0.7805,
+  "ckpt": "D:\\workspace\\nlp_study\\徐鹏\\week08\\code\\outputs\\checkpoints\\crossencoder_best.pt",
+  "peak_gpu_mb": 1447.6
+}

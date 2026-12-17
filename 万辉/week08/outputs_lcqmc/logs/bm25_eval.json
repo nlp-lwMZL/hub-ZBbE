@@ -1,0 +1,41 @@
+{
+  "method": "bm25",
+  "argv": [
+    "baseline/bm25.py",
+    "--data_dir",
+    "data/lcqmc",
+    "--train_file",
+    "train_sample_30k.jsonl"
+  ],
+  "args": {
+    "data_dir": "data/lcqmc",
+    "train_file": "train_sample_30k.jsonl",
+    "split": "validation",
+    "k1": 1.5,
+    "b": 0.75,
+    "limit": 0
+  },
+  "env": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "time": "2026-11-30 22:18:58",
+    "torch": "2.3.1+cu121",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "transformers": "4.51.3"
+  },
+  "runtime_s": 2.9,
+  "metrics": {
+    "accuracy": 0.7213133378777551,
+    "f1": 0.7202368286046504,
+    "f1_pos": 0.7376189966841373,
+    "threshold": 67.7619592507106,
+    "score_min": 0.0,
+    "score_max": 211.7561
+  },
+  "n_samples": 8802,
+  "split": "validation",
+  "k1": 1.5,
+  "b": 0.75,
+  "score_ms_per_pair": 0.012
+}

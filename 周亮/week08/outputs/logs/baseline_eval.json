@@ -1,0 +1,61 @@
+{
+  "dataset": "bq_corpus: train_sample_10k / validation / test",
+  "protocol": {
+    "idf_source": "train only",
+    "threshold": "searched on validation by F1(pos), frozen on test",
+    "metrics": [
+      "accuracy",
+      "f1_pos",
+      "auc"
+    ],
+    "max_chars_per_sentence": 200
+  },
+  "methods": {
+    "bm25": {
+      "method": "bm25",
+      "params": {
+        "k1": 1.5,
+        "b": 0.75,
+        "scoring": "bidirectional_average",
+        "tokenizer": "char_uni+bigram",
+        "idf_source": "train sentences (deduplicated)",
+        "n_idf_sentences": 12359
+      },
+      "data": {
+        "train": {
+          "n": 10000,
+          "truncated_pairs": 0,
+          "truncated_sentences": 0
+        },
+        "validation": {
+          "n": 8620,
+          "truncated_pairs": 1,
+          "truncated_sentences": 1
+        },
+        "test": {
+          "n": 8620,
+          "truncated_pairs": 2,
+          "truncated_sentences": 2
+        }
+      },
+      "threshold_source": "validation: argmax F1(pos)",
+      "val_search_f1_pos": 0.7125138837467605,
+      "validation": {
+        "n": 8620,
+        "accuracy": 0.6396751740139212,
+        "f1_pos": 0.7125138837467605,
+        "auc": 0.7381577120565701,
+        "threshold": 5.332473347334173
+      },
+      "test": {
+        "n": 8620,
+        "accuracy": 0.6403712296983759,
+        "f1_pos": 0.7164807023961953,
+        "auc": 0.7379267937025831,
+        "threshold": 5.332473347334173
+      },
+      "runtime_s": 0.68
+    }
+  },
+  "updated": "2026-12-01 01:34:01"
+}

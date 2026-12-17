@@ -1,0 +1,90 @@
+{
+  "method": "crossencoder",
+  "args": {
+    "model_name_or_path": "/content/models/chinese-roberta-wwm-ext",
+    "data_dir": "/content/week8/data/bq_corpus",
+    "output_dir": "/content/drive/MyDrive/week8/outputs",
+    "epochs": 3,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "max_length": 64,
+    "seed": 42,
+    "device": "auto",
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "limit_train": 0,
+    "limit_eval": 0,
+    "log_every": 50,
+    "tag": ""
+  },
+  "device": "cuda",
+  "n_train": 10000,
+  "n_val": 8620,
+  "n_params": 102269186,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.57329,
+      "train_acc": 0.6889,
+      "val_argmax": {
+        "n": 8620,
+        "accuracy": 0.7865429234338747,
+        "f1_pos": 0.7868890433171184,
+        "auc": 0.8639647122518248
+      },
+      "val_tuned_threshold": {
+        "n": 8620,
+        "accuracy": 0.7723897911832946,
+        "f1_pos": 0.793299620733249,
+        "auc": 0.8639647122518248,
+        "threshold": -0.6896042823791504
+      },
+      "elapsed_s": 132.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.401364,
+      "train_acc": 0.8231,
+      "val_argmax": {
+        "n": 8620,
+        "accuracy": 0.8103248259860789,
+        "f1_pos": 0.8024646611090975,
+        "auc": 0.8913168407458782
+      },
+      "val_tuned_threshold": {
+        "n": 8620,
+        "accuracy": 0.815893271461717,
+        "f1_pos": 0.8188562949434997,
+        "auc": 0.8913168407458782,
+        "threshold": -0.6325865411758422
+      },
+      "elapsed_s": 268.3
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.281718,
+      "train_acc": 0.8863,
+      "val_argmax": {
+        "n": 8620,
+        "accuracy": 0.8213457076566125,
+        "f1_pos": 0.8250397636900705,
+        "auc": 0.8976673821698291
+      },
+      "val_tuned_threshold": {
+        "n": 8620,
+        "accuracy": 0.8219257540603249,
+        "f1_pos": 0.8264163745335293,
+        "auc": 0.8976673821698291,
+        "threshold": -0.06813920259475736
+      },
+      "elapsed_s": 407.8
+    }
+  ],
+  "best": {
+    "epoch": 3,
+    "val_f1_pos": 0.8250397636900705,
+    "aux_threshold": -0.06813920259475736
+  },
+  "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/crossencoder_best.pt",
+  "runtime_s": 409.4
+}

@@ -1,0 +1,93 @@
+{
+  "method": "biencoder_triplet",
+  "args": {
+    "model_name_or_path": "/content/models/chinese-roberta-wwm-ext",
+    "data_dir": "/content/week8/data/bq_corpus",
+    "output_dir": "/content/drive/MyDrive/week8/outputs",
+    "loss": "triplet",
+    "margin": 0.3,
+    "epochs": 3,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "max_length": 64,
+    "seed": 42,
+    "device": "auto",
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "limit_train": 0,
+    "limit_eval": 0,
+    "log_every": 50,
+    "neg_strategy": "random",
+    "tag": ""
+  },
+  "device": "cuda",
+  "n_train": 10000,
+  "n_val": 8620,
+  "n_params": 102267648,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.040634,
+      "val": {
+        "n": 8620,
+        "accuracy": 0.7639211136890951,
+        "f1_pos": 0.7879987498697781,
+        "auc": 0.853504401628382,
+        "threshold": 0.6105412493646145
+      },
+      "val_at_threshold_0": {
+        "n": 8620,
+        "accuracy": 0.5136890951276102,
+        "f1_pos": 0.6737743190661478,
+        "auc": 0.853504401628382,
+        "threshold": 0.0
+      },
+      "elapsed_s": 264.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.010062,
+      "val": {
+        "n": 8620,
+        "accuracy": 0.758584686774942,
+        "f1_pos": 0.7860154241645244,
+        "auc": 0.849958405423332,
+        "threshold": 0.6025698524713516
+      },
+      "val_at_threshold_0": {
+        "n": 8620,
+        "accuracy": 0.5230858468677494,
+        "f1_pos": 0.6780483984650325,
+        "auc": 0.849958405423332,
+        "threshold": 0.0
+      },
+      "elapsed_s": 518.9
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.00542,
+      "val": {
+        "n": 8620,
+        "accuracy": 0.7614849187935034,
+        "f1_pos": 0.7904606604158174,
+        "auc": 0.8547143400324477,
+        "threshold": 0.5873332522809505
+      },
+      "val_at_threshold_0": {
+        "n": 8620,
+        "accuracy": 0.5250580046403712,
+        "f1_pos": 0.678952321204517,
+        "auc": 0.8547143400324477,
+        "threshold": 0.0
+      },
+      "elapsed_s": 772.7
+    }
+  ],
+  "best": {
+    "epoch": 3,
+    "val_f1_pos": 0.7904606604158174,
+    "threshold": 0.5873332522809505
+  },
+  "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/biencoder_triplet_best.pt",
+  "runtime_s": 779.0
+}

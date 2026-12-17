@@ -1,0 +1,84 @@
+{
+  "method": "crossencoder",
+  "argv": [
+    "crossencoder/train.py",
+    "--epochs",
+    "3",
+    "--num_hidden_layers",
+    "4",
+    "--batch_size",
+    "32",
+    "--seed",
+    "42",
+    "--log_every",
+    "50"
+  ],
+  "args": {
+    "bert_path": "D:\\badou\\项目材料准备\\pretrain_models\\bert-base-chinese",
+    "data_dir": "D:\\badou\\项目材料准备\\bert_text_matching\\data\\afqmc",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 128,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "balance_train": 0,
+    "tag": "",
+    "select_metric": "weighted_f1",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-11-23 18:21:37",
+    "torch": "2.6.0+cu126",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "transformers": "5.5.3"
+  },
+  "params": 45566210,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.610805,
+      "epoch_time_s": 303.1,
+      "val_acc": 0.690454,
+      "val_f1_weighted": 0.564926,
+      "val_f1_pos": 0.004471,
+      "train_acc": 0.687598,
+      "lr": 1.4810213940648726e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.566705,
+      "epoch_time_s": 237.1,
+      "val_acc": 0.686284,
+      "val_f1_weighted": 0.66199,
+      "val_f1_pos": 0.376037,
+      "train_acc": 0.692666,
+      "lr": 7.405106970324363e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.525883,
+      "epoch_time_s": 287.1,
+      "val_acc": 0.689527,
+      "val_f1_weighted": 0.660637,
+      "val_f1_pos": 0.361905,
+      "train_acc": 0.712821,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 836.4,
+  "finished": true,
+  "train_elapsed_s": 827.3,
+  "best_epoch": 2,
+  "best_select_metric": "weighted_f1",
+  "best_value": 0.662,
+  "ckpt": "D:\\badou\\项目材料准备\\bert_text_matching\\outputs\\checkpoints\\crossencoder_best.pt",
+  "peak_gpu_mb": 1447.6
+}

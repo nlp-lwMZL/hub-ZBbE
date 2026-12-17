@@ -1,0 +1,88 @@
+{
+  "method": "crossencoder_lcqmc",
+  "argv": [
+    "crossencoder/train.py",
+    "--data_dir",
+    "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\data\\lcqmc",
+    "--bert_path",
+    "F:\\learn\\ai-llm\\badou\\course\\week4-大语言模型\\bert-base-chinese",
+    "--tag",
+    "lcqmc",
+    "--num_hidden_layers",
+    "4",
+    "--epochs",
+    "3",
+    "--batch_size",
+    "32",
+    "--seed",
+    "42"
+  ],
+  "args": {
+    "bert_path": "F:\\learn\\ai-llm\\badou\\course\\week4-大语言模型\\bert-base-chinese",
+    "data_dir": "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\data\\lcqmc",
+    "num_hidden_layers": 4,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 128,
+    "lr": 2e-05,
+    "head_lr_mult": 5.0,
+    "warmup_ratio": 0.1,
+    "grad_accum": 1,
+    "balance_train": 0,
+    "tag": "lcqmc",
+    "select_metric": "weighted_f1",
+    "seed": 42,
+    "log_every": 50
+  },
+  "env": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time": "2026-12-04 11:46:49",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "transformers": "5.17.0"
+  },
+  "params": 45566210,
+  "log_every": 50,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.388458,
+      "epoch_time_s": 60.7,
+      "val_acc": 0.769825,
+      "val_f1_weighted": 0.76693,
+      "val_f1_pos": 0.792927,
+      "train_acc": 0.8142,
+      "lr": 1.481247532570075e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.242105,
+      "epoch_time_s": 61.5,
+      "val_acc": 0.789707,
+      "val_f1_weighted": 0.788474,
+      "val_f1_pos": 0.804644,
+      "train_acc": 0.9014,
+      "lr": 7.406237662850375e-06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.18971,
+      "epoch_time_s": 61.3,
+      "val_acc": 0.794933,
+      "val_f1_weighted": 0.794461,
+      "val_f1_pos": 0.804336,
+      "train_acc": 0.925167,
+      "lr": 0.0
+    }
+  ],
+  "total_elapsed_s": 184.2,
+  "finished": true,
+  "train_elapsed_s": 183.5,
+  "best_epoch": 3,
+  "best_select_metric": "weighted_f1",
+  "best_value": 0.7945,
+  "ckpt": "F:\\learn\\ai-llm\\badou\\course\\week8\\week8-文本匹配\\code\\homework\\outputs\\checkpoints\\crossencoder_lcqmc_best.pt",
+  "peak_gpu_mb": 1450.8
+}

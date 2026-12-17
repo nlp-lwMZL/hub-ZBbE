@@ -1,0 +1,40 @@
+{
+  "method": "crossencoder",
+  "checkpoint": "/content/drive/MyDrive/week8/outputs/checkpoints/crossencoder_best.pt",
+  "primary_protocol": "argmax (no threshold)",
+  "aux_threshold": -0.06813920259475736,
+  "splits": {
+    "validation": {
+      "argmax": {
+        "n": 8620,
+        "accuracy": 0.8213457076566125,
+        "f1_pos": 0.8250397636900705,
+        "auc": 0.8976674360034882
+      },
+      "aux_tuned_threshold": {
+        "n": 8620,
+        "accuracy": 0.8219257540603249,
+        "f1_pos": 0.8264163745335293,
+        "auc": 0.8976674360034882,
+        "threshold": -0.06813920259475736
+      }
+    },
+    "test": {
+      "argmax": {
+        "n": 8620,
+        "accuracy": 0.8179814385150812,
+        "f1_pos": 0.8237276710481969,
+        "auc": 0.8924926481817052
+      },
+      "aux_tuned_threshold": {
+        "n": 8620,
+        "accuracy": 0.8172853828306265,
+        "f1_pos": 0.8239239798770263,
+        "auc": 0.8924926481817052,
+        "threshold": -0.06813920259475736
+      }
+    }
+  },
+  "device": "cuda",
+  "runtime_s": 3.7
+}

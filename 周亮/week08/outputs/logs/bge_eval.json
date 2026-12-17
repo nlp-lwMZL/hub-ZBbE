@@ -1,0 +1,30 @@
+{
+  "method": "bge_base_zh_v1_5",
+  "trained": false,
+  "model": "/content/models/bge-base-zh-v1.5",
+  "pooling": "cls",
+  "query_instruction": "",
+  "passage_instruction": "",
+  "protocol": "validation argmax F1(pos) threshold, frozen on test",
+  "val_search_f1_pos": 0.8162443007104231,
+  "threshold": 0.6874433359503747,
+  "splits": {
+    "validation": {
+      "n": 8620,
+      "accuracy": 0.7989559164733179,
+      "f1_pos": 0.8162443007104231,
+      "f1_weighted": 0.7972445678992005,
+      "auc": 0.887121287610684,
+      "threshold": 0.6874433359503747
+    },
+    "test": {
+      "n": 8620,
+      "accuracy": 0.8006960556844548,
+      "f1_pos": 0.8196514801595634,
+      "f1_weighted": 0.7988236116281893,
+      "auc": 0.8891946417721129,
+      "threshold": 0.6874433359503747
+    }
+  },
+  "runtime_s": 137.2
+}
