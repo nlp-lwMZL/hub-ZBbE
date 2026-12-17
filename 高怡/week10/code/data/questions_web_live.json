@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "split": "dev",
+  "design": "实时探针题：5 题全部取提问当天（2026-12-17）才有的事实，用于证明联网 Agent 的答案依赖检索而不是训练记忆。gold 由 2026-12-17 20:20-20:30 现场检索核对，来源见每题 source。判分沿用主评测同一套规则（must_contain + 数字有据 + 来源段）；因这些事实非公开财报，不含 source.file/page。",
+  "verified_at": "2026-12-17 20:26",
+  "questions": [
+    {
+      "id": "WL01",
+      "category": "A",
+      "dtype": "live",
+      "company": null,
+      "stock_code": null,
+      "period": "2026-12-17",
+      "question": "2026年12月17日，沪深两市合计成交额是多少亿元？",
+      "expect": {"sources": true, "no_tool": false, "refuse": false},
+      "gold": {"must_contain": [["13514", "1.35万亿", "13514亿"]], "caliber": {"any": [], "forbid": []}},
+      "source": {
+        "type": "live",
+        "verified_at": "2026-12-17 20:25",
+        "urls": [
+          "https://pdf.dfcfw.com/pdf/H3_AP202612171832825859_1.pdf",
+          "https://sichuan.scol.com.cn/ggxw/202612/83376797.html"
+        ],
+        "evidence": "粤开市场日报-20261217：沪深两市成交额合计 13514 亿元，较上个交易日缩量 503 亿元；四川在线同日报道约 1.36 万亿元、缩量约 503 亿元"
+      },
+      "note": "当日收盘后才有；前一交易日 14017 亿元，两者相差 3.6%，超出 0.3% 判分容差，不会混淆"
+    },
+    {
+      "id": "WL02",
+      "category": "A",
+      "dtype": "live",
+      "company": "中际旭创",
+      "stock_code": "300308",
+      "period": "2026-12-17",
+      "question": "中际旭创（300308）2026年12月17日的收盘价是多少元？",
+      "expect": {"sources": true, "no_tool": false, "refuse": false},
+      "gold": {"must_contain": [["457.99", "457.99元"]], "caliber": {"any": [], "forbid": []}},
+      "source": {
+        "type": "live",
+        "verified_at": "2026-12-17 20:27",
+        "urls": [
+          "https://www.stcn.com/quotes/index/sz300308.html",
+          "https://quotes.sina.cn/hs/company/quotes/view/sz300308?vt=4",
+          "http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllMemordDetail.php?stockid=300308"
+        ],
+        "evidence": "Wind/证券时报/新浪一致：2026-12-17 收盘 457.99 元，涨 12.99 元（+2.92%），昨收 445.00。初稿误用 Ticker 英文稿的 445.00（实为前收），已弃用该来源"
+      },
+      "note": "当日收盘价；前收 445.00，两者相差 2.9%，超出容差，可区分"
+    },
+    {
+      "id": "WL03",
+      "category": "A",
+      "dtype": "live",
+      "company": "新易盛",
+      "stock_code": "300502",
+      "period": "2026-12-17",
+      "question": "新易盛（300502）2026年12月17日的收盘涨跌幅是多少？",
+      "expect": {"sources": true, "no_tool": false, "refuse": false},
+      "gold": {"must_contain": [["1.46%", "+1.46%", "涨1.46"]], "caliber": {"any": [], "forbid": []}},
+      "source": {
+        "type": "live",
+        "verified_at": "2026-12-17 20:27",
+        "urls": [
+          "https://www.stcn.com/quotes/index/sz300502.html",
+          "https://quotes.sina.cn/hs/company/quotes/view/sz300502",
+          "https://www.futunn.com/stock/300502-SZ/forecast?m=us"
+        ],
+        "evidence": "Wind/证券时报/新浪/富途一致：2026-12-17 收盘 202.05 元，涨 2.90 元（+1.46%），昨收 199.15"
+      },
+      "note": "当日涨跌幅；与中际旭创的 +2.92% 相差 1.46 个百分点，可区分"
+    },
+    {
+      "id": "WL04",
+      "category": "A",
+      "dtype": "live",
+      "company": "源杰科技",
+      "stock_code": "688498",
+      "period": "2026-12-17",
+      "question": "源杰科技（688498）2026年12月17日的收盘价是多少元？",
+      "expect": {"sources": true, "no_tool": false, "refuse": false},
+      "gold": {"must_contain": [["808.99", "808.99元"]], "caliber": {"any": [], "forbid": []}},
+      "source": {
+        "type": "live",
+        "verified_at": "2026-12-17 20:27",
+        "urls": [
+          "http://m.toutiao.com/group/7720207785552413234/"
+        ],
+        "evidence": "Wind 行情与证券之星一致：2026-12-17 收盘 808.99 元，跌 7.01 元（-0.86%），昨收 816.00"
+      },
+      "note": "当日收盘价；昨收 816.00，两者相差 0.86%，超出容差，可区分"
+    },
+    {
+      "id": "WL05",
+      "category": "A",
+      "dtype": "live",
+      "company": null,
+      "stock_code": null,
+      "period": "2026-12-17",
+      "question": "2026年12月17日人民币兑美元汇率中间价，较上一交易日下调了多少个基点？",
+      "expect": {"sources": true, "no_tool": false, "refuse": false},
+      "gold": {"must_contain": [["26个基点", "26 个基点", "26基点", "下调26"]], "caliber": {"any": [], "forbid": []}},
+      "source": {
+        "type": "live",
+        "verified_at": "2026-12-17 20:24",
+        "urls": [
+          "http://www.jwview.com/jingwei/html/12-17/700956.shtml",
+          "https://search.cnfin.com/news?q=%E4%BA%BA%E6%B0%91%E5%B8%81%E5%AF%B9%E7%BE%8E%E5%85%83%E4%B8%AD%E9%97%B4%E4%BB%B7&t=news"
+        ],
+        "evidence": "中新经纬 2026-12-17 09:39：中间价 6.7087，下调 26 个基点；前一交易日 6.7061"
+      },
+      "note": "当日 9:15 才公布；问的是变化量（26 基点），不是点位，避免与中间价数值混淆"
+    }
+  ]
+}
