@@ -1,0 +1,114 @@
+[
+  {
+    "id": "q_doc_billing",
+    "query": "用 DeepSeek 的网页搜索接口搭 Agent：Search 接口怎么计费？Search 和 Fetch 的 QPS 上限各是多少？如果改用服务端联网工具，搜索还另外收费吗？",
+    "min_searches": 2,
+    "offline_ok": true,
+    "why_multi_hop": "三个问题分别落在官方文档的不同位置：计费表、限速表、服务端工具说明。一次搜索顶多命中其中一段，模型必须至少再搜一次才能凑齐三件事。",
+    "hop_plan": [
+      "搜「DeepSeek Search API 计费」→ 拿到 5 元 / 1000 次成功请求、失败不计费",
+      "搜「DeepSeek Search Fetch QPS 限制」→ 拿到 Search 100、Fetch 25",
+      "搜「DeepSeek 联网工具 服务端 计费」→ 确认服务端工具搜索不单独计费、只算 token"
+    ],
+    "expect": "计费 5 元/1000 次成功请求；QPS Search 100、Fetch 25；服务端工具执行搜索不计费"
+  },
+  {
+    "id": "q_gold",
+    "query": "现在国际现货黄金多少美元一盎司？按今天的人民币汇率，折合人民币每克大约多少元？",
+    "min_searches": 2,
+    "why_multi_hop": "金价和汇率是两个互不相关的实时数据，任何一次搜索都只能拿到其中一个。拿到两个数之后还要换算（1 盎司 = 31.1035 克），这一步由模型算，不用再搜。",
+    "hop_plan": [
+      "搜「现货黄金 价格 美元 盎司 今天」→ 拿到美元/盎司",
+      "搜「美元 人民币 汇率 今天」→ 拿到汇率",
+      "模型换算：美元/盎司 ÷ 31.1035 × 汇率 = 元/克"
+    ],
+    "expect": "给出美元/盎司、汇率、元/克三个数字，并说明换算口径与数据时间"
+  },
+  {
+    "id": "q_nobel",
+    "query": "2024 年诺贝尔物理学奖授予了谁？他们获奖所依据的那项工作，最早发表在哪个期刊、哪一年？",
+    "min_searches": 2,
+    "why_multi_hop": "第一跳只知道「谁」，第二跳要拿「谁」的名字去查「代表作 / 论文」，第三跳可能要打开论文页或诺奖官网确认期刊与年份。名字不知道，后面根本搜不了。",
+    "hop_plan": [
+      "搜「2024 诺贝尔物理学奖 得主」→ 拿到两位得主姓名",
+      "搜「<得主姓名> 论文 期刊 年份」→ 找到奠基性论文",
+      "必要时抓取诺奖官网页面或论文页确认"
+    ],
+    "expect": "得主姓名 + 论文标题 + 期刊 + 年份，并附来源"
+  },
+  {
+    "id": "q_nvda",
+    "query": "英伟达市值首次突破 4 万亿美元是哪一天？当天纳斯达克综合指数的收盘点位是多少？",
+    "min_searches": 2,
+    "why_multi_hop": "先要确定「哪一天」，再拿这个日期去查「那天的指数收盘」。第一次搜索不可能同时给出一个具体日期的指数收盘——第二个查询的参数来自第一次的结果。",
+    "hop_plan": [
+      "搜「英伟达 市值 首次 突破 4万亿 美元」→ 拿到具体日期",
+      "搜「纳斯达克 综合指数 <该日期> 收盘」→ 拿到点位"
+    ],
+    "expect": "日期与当天纳指收盘点位，两者要互相印证（同日、不早于事件）"
+  },
+  {
+    "id": "q_langchain_migration",
+    "query": "LangChain 1.x 里 create_retrieval_chain 和 EnsembleRetriever 被挪到了哪个包？这个包在 PyPI 上的当前版本号是多少、pip 安装命令怎么写？",
+    "min_searches": 2,
+    "why_multi_hop": "「挪到哪个包」在迁移说明里，「当前版本号」在 PyPI 页面上，是两个站点。而且版本号会变，只能现查，不能凭记忆。",
+    "hop_plan": [
+      "搜「LangChain 1.0 create_retrieval_chain langchain_classic 迁移」→ 确认包名",
+      "搜「langchain-classic PyPI」→ 拿到当前版本号",
+      "组装 pip 安装命令"
+    ],
+    "expect": "langchain-classic（langchain_classic）+ 当前版本号 + pip install 命令"
+  },
+  {
+    "id": "q_deepseek_v4",
+    "query": "核实一下：DeepSeek 是否发布了 V4 系列模型？如果发布了，官方 API 里对应的模型名是什么、新增了哪些能力？",
+    "min_searches": 2,
+    "why_multi_hop": "这是「先证实、再取属性」的结构：第一次搜只能知道「有没有发布」，模型名和能力清单要再查一次官方文档；如果新闻和文档说法不一致，还得开一个页面核对。",
+    "hop_plan": [
+      "搜「DeepSeek V4 发布」→ 确认发布时间与版本",
+      "搜「DeepSeek API 模型名 deepseek-flash 能力」→ 拿到 API 模型标识",
+      "必要时抓取官方文档页"
+    ],
+    "expect": "是否发布 + 模型名（如 deepseek-flash）+ 新增能力，附官方链接"
+  },
+  {
+    "id": "q_llm_pricing",
+    "query": "对比 DeepSeek 和通义千问当前主力模型的 API 价格：上下文长度各是多少？输出 100 万 token 哪个更便宜、便宜多少？",
+    "min_searches": 2,
+    "why_multi_hop": "两家厂商的定价在两个不同的页面，必须各搜一次；拿到单价后还要统一口径（每百万 token）并做差，这是「多源取数 + 计算」的典型。",
+    "hop_plan": [
+      "搜「DeepSeek API 价格 每百万 token」→ 拿到输入/输出单价与上下文",
+      "搜「通义千问 API 价格 每百万 token」→ 拿到对手价格与上下文",
+      "模型统一单位、算差价"
+    ],
+    "expect": "两家各自的上下文与输出单价，以及「谁更便宜、便宜多少」的算术结论"
+  },
+  {
+    "id": "q_rag_survey",
+    "query": "帮我找一篇 2026 年发表的中文 RAG 综述论文，给出标题、arXiv 编号和第一作者单位。",
+    "min_searches": 2,
+    "why_multi_hop": "第一跳大概率搜不到（中文综述 + 限定年份本身很窄），模型必须改写关键词再搜（换英文 Technical Report / survey、去掉「中文」）；找到候选后还要打开 arXiv 页确认编号和单位。这是「改写重试」型的多跳。",
+    "hop_plan": [
+      "搜「2026 RAG 综述 中文」→ 可能空结果或噪音",
+      "改写搜索词再搜（RAG survey 2026 / retrieval-augmented generation review）",
+      "打开最相关的一条，确认 arXiv 编号与作者单位"
+    ],
+    "expect": "要么给出可核验的论文信息，要么如实说明「检索不到符合条件的论文」"
+  },
+  {
+    "id": "q_contrast_author",
+    "query": "《三体》的作者是谁？他还有哪些代表作？",
+    "min_searches": 1,
+    "why_multi_hop": "对照组：一个搜索就能答完。列出它是为了说明「不是所有问题都要多跳」——能一次答完却硬要搜五次，既慢又费钱。",
+    "hop_plan": ["搜一次《三体》作者即可"],
+    "expect": "刘慈欣 + 代表作（如《球状闪电》《流浪地球》）"
+  },
+  {
+    "id": "q_contrast_docs",
+    "query": "DeepSeek 开放平台的 API 文档首页地址是什么？",
+    "min_searches": 1,
+    "why_multi_hop": "对照组：单点事实，一次搜索足够。Agent 应该在这里「一次就收手」，这同样是指标——平均搜索次数不是越多越好。",
+    "hop_plan": ["搜一次官方文档即可"],
+    "expect": "https://api-docs.deepseek.com"
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "_note": "离线示意数据：只在 --offline 模式下使用。内容摘自 DeepSeek 官方文档（2026-12 可查到的原文要点），用于在没有网络/没有 Key 时验证 Agent 链路；它不代表实时检索结果，页面若有更新以官方文档为准。",
+  "_source_pages": [
+    "https://api-docs.deepseek.com/zh-cn/guides/search/",
+    "https://api-docs.deepseek.com/zh-cn/guides/web_tools/"
+  ],
+  "searches": [
+    {
+      "name": "server_tool_billing",
+      "match_any": ["联网工具", "服务端", "deepseek_web_search", "web_tools", "web search tool"],
+      "results": [
+        {
+          "title": "联网工具 - DeepSeek API Docs",
+          "url": "https://api-docs.deepseek.com/zh-cn/guides/web_tools/",
+          "summary": "DeepSeek 提供两个服务端工具（deepseek_web_search、deepseek_read_url），在对话中提供联网搜索、深度思考搜索与阅读链接。是否联网由模型判断，搜索和抓取都在服务端完成，客户端不需要执行任何工具。计费说明：模型通过服务端工具执行的搜索不计费（文字搜索、图片搜索与网页抓取），只有模型 Token 用量计费。",
+          "date": "2026-11-13T00:00:00+00:00",
+          "site": "api-docs.deepseek.com",
+          "authority": 4,
+          "rerank_score": 2.6
+        }
+      ]
+    },
+    {
+      "name": "search_qps",
+      "match_any": ["qps", "限速", "rate limit", "并发"],
+      "results": [
+        {
+          "title": "网页搜索与抓取 - DeepSeek API Docs（限速一节）",
+          "url": "https://api-docs.deepseek.com/zh-cn/guides/search/",
+          "summary": "限速：对每个账号，Search 和 Fetch 分别独立限速，互不占用额度。Search 的 QPS 限制为 100，Fetch 的 QPS 限制为 25。QPS 限制按账号粒度计算，与使用哪个 API Key 无关，并与模型并发限制相互独立；超过账号级 QPS 限制的请求会收到 HTTP 429 错误码。除账号级限制外，Fetch 还针对目标域名有 QPS 限制，超过也会返回 429。",
+          "date": "2026-11-13T00:00:00+00:00",
+          "site": "api-docs.deepseek.com",
+          "authority": 4,
+          "rerank_score": 2.5
+        }
+      ]
+    },
+    {
+      "name": "search_billing",
+      "match_any": ["计费", "收费", "价格", "billing", "pricing", "多少钱"],
+      "results": [
+        {
+          "title": "网页搜索与抓取 - DeepSeek API Docs（计费一节）",
+          "url": "https://api-docs.deepseek.com/zh-cn/guides/search/",
+          "summary": "计费：Search API 和 Fetch API 按成功请求次数计费，不按 token 或返回结果条数计费。两者均为每 1,000 次成功请求 5 元。只有返回 HTTP 200 且产生结果时才会计费（Search 的 results 非空、Fetch 返回网页正文）；请求失败、搜索无结果或超时不计费。count 只控制返回条数，不影响单次请求价格。",
+          "date": "2026-11-13T00:00:00+00:00",
+          "site": "api-docs.deepseek.com",
+          "authority": 4,
+          "rerank_score": 2.7
+        }
+      ]
+    }
+  ],
+  "default": {
+    "results": [
+      {
+        "title": "（离线样例）没有匹配的样例数据",
+        "url": "https://api-docs.deepseek.com/",
+        "summary": "当前是 --offline 离线样例模式，examples/mock_search.json 里只准备了「DeepSeek 搜索接口计费 / 限速 / 服务端工具」三组示意数据。这条查询没有对应的样例，所以只能返回这条占位结果。真实模式（去掉 --offline）下，这里会是搜索引擎对你这句查询的真实检索结果。",
+        "date": "",
+        "site": "api-docs.deepseek.com",
+        "authority": 4,
+        "rerank_score": 0.5
+      }
+    ]
+  },
+  "fetches": [
+    {
+      "match": "guides/search",
+      "title": "网页搜索与抓取 | DeepSeek API Docs",
+      "content": "# 网页搜索与抓取\n\nSearch 接口按 query 搜索网页，返回结构化结果；Fetch 接口抓取单个网页，以 Markdown 文本返回页面内容。两者都是原始 JSON API，使用与 DeepSeek API 相同的 Bearer 鉴权。\n\nSearch: POST https://api.deepseek.com/v1/tools/search\nFetch:  POST https://api.deepseek.com/v1/tools/fetch\n\n## 计费\n\nSearch API 和 Fetch API 按成功请求次数计费，不按 token 或返回结果条数计费：Search API 每 1,000 次成功请求 5 元；Fetch API 每 1,000 次成功请求 5 元。独立请求只有返回 HTTP 200 且产生结果时才会计费（Search 的 results 必须非空，Fetch 必须返回网页正文）。请求失败、搜索无结果或超时不计费。count 只控制返回的结果条数，不影响单次请求的价格。\n\n## 限速\n\n对每个账号，Search 和 Fetch 分别独立限速，互不占用额度：Search QPS 限制为 100；Fetch QPS 限制为 25。\n\n## 错误\n\n400 请求头或请求体不合法；401 API Key 缺失或无效；402 账号余额不足；403 Fetch 被安全策略拒绝；404 Fetch 未获取到可用网页内容；408 读取请求体超时；413 请求体超限；429 超过 QPS 限制；500 服务器内部错误；504 下游超时。遇到 408、429 或 5xx 请等待后重试。"
+    },
+    {
+      "match": "web_tools",
+      "title": "联网工具 | DeepSeek API Docs",
+      "content": "# 联网工具\n\nDeepSeek 提供两个服务端工具，在对话中提供与 DeepSeek 网页端相同的联网搜索、深度思考搜索与阅读链接。是否联网由模型判断，搜索和抓取都在服务端完成，客户端不需要执行任何工具。\n\n- 联网搜索：声明 deepseek_web_search，关闭思考。模型根据提问自动发起搜索，并附引用作答。\n- 深度思考搜索：声明 deepseek_web_search，开启思考。模型在多步推理中自主搜索、打开网页、页内查找。\n\n计费：模型通过服务端工具执行的搜索不计费（文字搜索、图片搜索与网页抓取），只有模型 Token 用量计费。\n\n注意：这两个工具为对话场景设计。如果要在 Agent 或自己的程序里搜索和抓取网页，请使用 Search 与 Fetch 接口。"
+    }
+  ]
+}
