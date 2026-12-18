@@ -1,0 +1,4 @@
+ddgs>=9.5,<10
+openai>=1.40
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
