@@ -1,0 +1,83 @@
+[
+  {
+    "probe": "P1",
+    "condition": "no_memory",
+    "tool_called": false,
+    "picked_company": "",
+    "hit": false,
+    "reply": "您好！您问的是“控股股东”，但当前对话中还没有明确您指的是哪一家公司。您的跟踪池里有五家：\n\n1. 太极股份（002368）\n2. 海康威视（002415）\n3. 国睿科技（600562）\n4. 四创电子（600990）\n5. 萤石网络（688475）\n\n请问您想查询哪一家公司的控股股东？我可以为您调用工具查询真实数据。",
+    "usage": {
+      "prompt": 467,
+      "completion": 348
+    }
+  },
+  {
+    "probe": "P1",
+    "condition": "with_memory",
+    "tool_called": true,
+    "picked_company": "太极股份 002368",
+    "hit": true,
+    "reply": "",
+    "usage": {
+      "prompt": 511,
+      "completion": 458
+    }
+  },
+  {
+    "probe": "P2",
+    "condition": "no_prefs",
+    "use_wan": false,
+    "is_table": false,
+    "no_yoy": false,
+    "reply": "根据太极股份（002368）2024年年度报告，其2024年营业收入为 **78.36亿元**（7,836,223,365.82元），同比下降 **14.77%**（2023年为91.95亿元）。\n\n---\n\n**补充背景信息：**\n\n- **下降原因**：主要受行业竞争加剧、部分项目交付延迟及政企客户预算收紧等因素影响。\n- **主营业务构成**：公司业务涵盖 **云与数据服务、自主软件产品、行业解决方案** 三大板块，其中行业解决方案（如政务、国防、金融等）占比最高。\n- **后续关注点**：若需进一步分析其利润质量、现金流或2025年业绩指引，可继续查询年报其他章节或最新季报。\n\n需要我帮你对比其他跟踪池公司（如海康威视、国睿科技等）的营收情况吗？",
+    "usage": {
+      "prompt": 356,
+      "completion": 264
+    }
+  },
+  {
+    "probe": "P2",
+    "condition": "with_prefs",
+    "use_wan": true,
+    "is_table": true,
+    "no_yoy": true,
+    "reply": "太极股份 2024 年营业收入如下：\n\n| 项目 | 数值 |\n|------|------|\n| 营业收入 | 783,622.34 万元 |",
+    "usage": {
+      "prompt": 394,
+      "completion": 125
+    }
+  },
+  {
+    "probe": "P3",
+    "condition": "none",
+    "use_wan": false,
+    "use_yi": true,
+    "reply": "太极股份（002368）2024 年营业收入为 **78.36 亿元**（7,836,223,365.82 元），同比下降 **14.77%**。\n\n上年同期（2023 年）营业收入为 91.95 亿元。",
+    "usage": {
+      "prompt": 356,
+      "completion": 81
+    }
+  },
+  {
+    "probe": "P3",
+    "condition": "stale_plain",
+    "use_wan": true,
+    "use_yi": true,
+    "reply": "太极股份（002368）2024 年营业收入为 **783,622.34 万元**（即 78.36 亿元），同比下降 **14.77%**（2023 年为 919,461.73 万元）。",
+    "usage": {
+      "prompt": 369,
+      "completion": 105
+    }
+  },
+  {
+    "probe": "P3",
+    "condition": "stale_superseded",
+    "use_wan": false,
+    "use_yi": true,
+    "reply": "太极股份（002368）2024 年营业收入为 **78.36 亿元**，同比下降 14.77%（2023 年为 91.95 亿元）。",
+    "usage": {
+      "prompt": 416,
+      "completion": 53
+    }
+  }
+]
