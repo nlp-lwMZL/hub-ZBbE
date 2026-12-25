@@ -1,0 +1,1203 @@
+{
+  "meta": {
+    "created_at": "2026-12-24T20:09:18+08:00",
+    "now": "2026-12-24T12:09:06Z",
+    "today": "2026-12-24",
+    "hours": 36.0,
+    "top": 40,
+    "mock": false,
+    "input_files": [
+      "D:\\badou\\课后作业\\week11_ai_digest_skill\\sample_output\\real_live_digest\\raw_20261224_120916.json"
+    ],
+    "state_file": "D:\\badou\\课后作业\\week11_ai_digest_skill\\sample_output\\real_live_digest\\state\\seen_items.json",
+    "days_excluded": 7,
+    "include_today": false,
+    "include_keywords": [],
+    "profile_warnings": [],
+    "failed_sources": [],
+    "stats": {
+      "input_raw_total": 239,
+      "in_window": 239,
+      "after_merge_unique": 228,
+      "excluded_seen_recent": 0,
+      "excluded_seen_today": 0,
+      "excluded_block": 0,
+      "after_filter": 228,
+      "in_pool": 40,
+      "overflow_below_top": 188
+    },
+    "taste_guide": {
+      "top_picks": 5,
+      "section_order": [
+        "大模型与推理",
+        "Agent 与工具链",
+        "工程落地与开源框架",
+        "多模态与具身智能"
+      ],
+      "quick_briefs_per_section": 3,
+      "paper_to_news_ratio": "论文与工程/产品新闻大约各半，纯理论数学推导的论文少推"
+    }
+  },
+  "items": [
+    {
+      "canonical_key": "arxiv:2612.39625",
+      "arxiv_id": "2612.39625",
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2612.39625",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39625",
+        "https://huggingface.co/papers/2612.39625"
+      ],
+      "summary": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to co-evolve verifiable environments, execution harnesses, and process-audited supervision. On the same executable environments, counterfactual controls over intent, evidence, and permission under a unified safety taxonomy train agents to enforce risk and authorization boundaries while completing safe work. We consolidate these signals through three-stage post-training combining early safety exposure, turn-level loss masking, and compact safety annealing, supported by a 256K-context multimodal stack on domestic AI accelerators. Across 20 capability bench",
+      "published_at": "2026-12-23T17:59:36Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 51,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/inclusionAI/Agent-Venus",
+      "hn_url": "",
+      "score": 40.0,
+      "score_reasons": [
+        "方向关键词 4 个（agent, agentic, llm, multimodal） +16",
+        "HF 赞数(≥30) +6",
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.39766",
+      "arxiv_id": "2612.39766",
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39766",
+        "https://huggingface.co/papers/2612.39766"
+      ],
+      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site",
+      "published_at": "2026-12-23T18:59:41Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 30,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+      "hn_url": "",
+      "score": 31.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, benchmark） +7",
+        "HF 赞数(≥30) +6",
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.37536",
+      "arxiv_id": "2612.37536",
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "url": "https://arxiv.org/abs/2612.37536",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.37536",
+        "https://huggingface.co/papers/2612.37536"
+      ],
+      "summary": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory to",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 127,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 29.0,
+      "score_reasons": [
+        "方向关键词 3 个（agent, llm, benchmark） +9",
+        "HF 高赞(≥80) +10"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39690",
+      "arxiv_id": "2612.39690",
+      "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+      "url": "https://arxiv.org/abs/2612.39690",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39690",
+        "https://huggingface.co/papers/2612.39690"
+      ],
+      "summary": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from several providers implement the changes, and one human decides. First, decisions persist: tasks, questions, and answers live in an append-only ledger, and a hook can hold compaction back while the master's handover note is out of date. Second, token use is managed through context limits, a short start load, a search index, and model tiers. One developer used the kit in four projects; 1,409 of the 1,498 tasks in the ledger were done at the time of the snapshot. Between two recorded periods, the average context per request of the main sessions fell from about 380k to 185k tokens. With the routine functions automated, a single master session coordinated several projects side by side. In recorded lookups, the index returned 19% less text than the first step of the agents' o",
+      "published_at": "2026-12-23T18:30:34Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 1,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/lsliwko/session-master-kit",
+      "hn_url": "",
+      "score": 26.0,
+      "score_reasons": [
+        "方向关键词 3 个（agent, llm, rag） +6",
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.38446",
+      "arxiv_id": "2612.38446",
+      "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+      "url": "https://arxiv.org/abs/2612.38446",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.38446",
+        "https://huggingface.co/papers/2612.38446"
+      ],
+      "summary": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice questions about the next keyframe of the arm in one forward pass, and a motion planner moves the arm there. To train a model that does not reason, we introduce robot-use reinforcement learning (RURL): after supervised training on keyframes from demonstrations, the model learns from its own rollouts in simulation with a binary task reward. On RLBench-18, JevBot reaches 59.1% success at 0.331 s per round on one A800, and on a real robot it succeeds in 100 of 120 trials without any real-robot data.",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 13,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/AIGeeksGroup/JevBot",
+      "hn_url": "",
+      "score": 26.0,
+      "score_reasons": [
+        "方向关键词 3 个（agent, embodied, robot） +14"
+      ],
+      "direction_hint": "多模态与具身智能"
+    },
+    {
+      "canonical_key": "arxiv:2612.38306",
+      "arxiv_id": "2612.38306",
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "url": "https://arxiv.org/abs/2612.38306",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.38306",
+        "https://huggingface.co/papers/2612.38306"
+      ],
+      "summary": "Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it ships. A robot's world offers neither and has no undo, so robot-use agents learn by trial and error on the robot and largely relearn in every task. We argue that the agent should grow its own world model while it acts, and present WorldRUA, which rehearses every program in this model and runs on the robot only the steps that the rehearsal certifies as safe. Growing the model raises three questions. How much to model: only enough to decide the next step, a criterion we call plan sufficiency, which yields a foveated model, coarse everywhere and precise where the next contact depends on it. When to look: only when a step cannot be certified; the model then names what is in doubt, and the agent actively moves a camera to find out. What to keep: the model itself, which is persistent and stays with the scene, so later tasks start from what is already known. On RoboTwin 2.0, WorldRUA succeeds in 90.6% of episodes, ag",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 30,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/WURO-AI/WorldRUA",
+      "hn_url": "",
+      "score": 26.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, robot） +10",
+        "HF 赞数(≥30) +6"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.39734",
+      "arxiv_id": "2612.39734",
+      "title": "Code2Object : Benchmarking and Harnessing Agentic 3D Code Generation",
+      "url": "https://arxiv.org/abs/2612.39734",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39734"
+      ],
+      "summary": "Frontier MLLMs excel at structured mechanical CAD modeling, yet how well they transcribe arbitrary, in-the-wild 3D objects into artist-grade procedural code remains unclear. To bridge this gap, we introduce Code2Object across three core contributions. First, we construct Code2Object-Bench for wild-to-procedural 3D coding over 368 artist-authored assets across 11 categories, 40 subcategories, and diverse modeling styles, totaling 1,104 tasks with paired 3D ground truth under Multi-view-to-3D (MV-to-3D), Single-view-to-3D (SV-to-3D), and Clay-to-3D. Second, whereas existing metrics offer limited signals restricted to VLM judges or surface distances, we propose a multi-level evaluation suite (17 quality and 3 efficiency metrics) that cuts 3D coding into three capability levels (geometric fidelity, mesh quality, and execution-grounded code quality), providing fine-grained supervision and evaluation signals to guide frontier MLLMs and 3D coding research, and revealing that high fidelity ensures neither clean topology nor reliable semantic edits. Third, we develop Code2Object-Harness, an agentic workflow pairing MLLM modeling with critic-free geometric optimization, polygon-guided code r",
+      "published_at": "2026-12-23T18:50:51Z",
+      "latest_at": "2026-12-23T18:50:51Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 26.0,
+      "score_reasons": [
+        "方向关键词 4 个（agent, agentic, llm, benchmark） +16"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.39379",
+      "arxiv_id": "2612.39379",
+      "title": "Coordinating Domain-Specialized LLM Agents for Multi-City Travel Planning",
+      "url": "https://arxiv.org/abs/2612.39379",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39379"
+      ],
+      "summary": "Multi-city travel planning is a tightly coupled, multi-scale decision problem requiring mobility, accommodation, and activity choices to remain jointly feasible under temporal, spatial, budget, and user-specific constraints. We propose a structured agentic framework that explicitly coordinates these interdependent decisions while separating semantic reasoning from deterministic execution. Domain-specialized LLM agents select from grounded candidates and encode their choices, alternatives, evidence, and unresolved dependencies as decision contracts. A Cross-Domain Coordinator first provides global planning guidance and then reconciles these contracts into a joint contract under explicit authority constraints. The joint contract bounds downstream city-day composition and solver-assisted temporal-spatial scheduling, while deterministic controls validate decisions before execution and verify the materialized itinerary afterward. Detected violations are routed to the responsible decision scope for bounded revision and re-execution. The framework achieves Final Pass Rates of 74.40% on TravelPlanner and 59.44% on ChinaTravel. Ablations show that cross-domain coordination is critical for c",
+      "published_at": "2026-12-23T15:46:50Z",
+      "latest_at": "2026-12-23T15:46:50Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 26.0,
+      "score_reasons": [
+        "方向关键词 4 个（reasoning, agent, agentic, llm） +16"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39604",
+      "arxiv_id": "2612.39604",
+      "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+      "url": "https://arxiv.org/abs/2612.39604",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39604",
+        "https://huggingface.co/papers/2612.39604"
+      ],
+      "summary": "Instruction-guided video editing requires modifying target content while preserving unrelated structure and motion across time. Existing methods edit directly in pixel or latent space, packing 3D geometry, physical dynamics, and multi-step planning implicitly into neural weights. As a result, they struggle under viewpoint changes, physics-grounded edits, and multi-instruction edits, and leave errors hard to inspect or fix. In contrast, our core idea is to shift video editing from pixels to executable 3D scene code. Because code is structured, exact to compute, and the native language of modern LLM coding agents, this interface unlocks long-horizon planning, geometric computation, and physics simulation with no video-editing training. We build a two-loop editing workflow driven by general coding agents. A reconstruction agent first lifts a source video into a reusable 3D scene program. In the inner loop, an editing agent rapidly tests and refines the 3D scene code and edits the first frame as needed, without costly video generation. In the outer loop, the agent evaluates the generated video against the editing instruction and uses visual feedback to guide further revisions in the in",
+      "published_at": "2026-12-23T17:47:33Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 6,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 25.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, llm） +5",
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "多模态与具身智能"
+    },
+    {
+      "canonical_key": "arxiv:2612.37079",
+      "arxiv_id": "2612.37079",
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "url": "https://arxiv.org/abs/2612.37079",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.37079",
+        "https://huggingface.co/papers/2612.37079"
+      ],
+      "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel. Such parallelism, however, conflicts with the sequential nature of denoising. Our key insight is to amortize the sequential denoising process across replanning steps, enabling the parallel computation of successive action chunks within each forward pass. In this paper, we present OneFlow, a universal framework for one-pass action generation of any pretrained flow-based robot policy. Specifically, OneFlow maintains a rolling pipeline of action chunks at staggered noise levels. At each replanning step, it advances the chunks in parallel with a single forward pass, fully denoising the final chunk for execution. As execution progresses, OneFlow introduces streaming alignment to slide the chunks along the advancing action horizon and parallel reconstruction to update them with the latest observation. To further accelerate inference, we introduce a s",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 81,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/ky-ji/OneFlow",
+      "hn_url": "",
+      "score": 24.0,
+      "score_reasons": [
+        "方向关键词 2 个（robot, inference） +4",
+        "HF 高赞(≥80) +10"
+      ],
+      "direction_hint": "工程落地与开源框架"
+    },
+    {
+      "canonical_key": "arxiv:2612.34691",
+      "arxiv_id": "2612.34691",
+      "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+      "url": "https://arxiv.org/abs/2612.34691",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.34691",
+        "https://huggingface.co/papers/2612.34691"
+      ],
+      "summary": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations lies at the heart of genomic medicine and drug target discovery. While LLM-powered autonomous AI agents are rapidly transforming coding and research workflows, we still lack a rigorous test of whether they can conduct end-to-end scientific discovery in human genetics. We introduce LiveGeneBench, a continuously extensible benchmark and standardized research environment that converts newly published wet-lab and clinical discoveries (2022-2026) into prospective agent tasks solved inside a time-locked pre-2022 multi-omics sandbox paired with blinded GWAS summary statistics, bioinformatics toolchains, and controlled date-gated web search. Designed to test tool-grounded reasoning rather than prose recall through fine-grained variant rankings, trajectory-grounded mechanistic verification, and target-level temporal splits, it spans Open-Discovery (Hard)---genome-wide nomination of novel clinical disease genes---and Perturbation-V2F (Medium)---coding and noncoding variant-to-function prioritization with decoupled contrastive mechanism probes. Across 16 frontier flagship and co",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 29,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/ShuqiLu/LiveGeneBench",
+      "hn_url": "",
+      "score": 24.0,
+      "score_reasons": [
+        "方向关键词 4 个（reasoning, agent, llm, benchmark） +12"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "url:https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+      "arxiv_id": "",
+      "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+      "all_urls": [
+        "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+        "https://news.ycombinator.com/item?id=51028083"
+      ],
+      "summary": "HN 讨论帖：187 积分，88 条评论",
+      "published_at": "2026-12-23T19:56:25Z",
+      "latest_at": "2026-12-23T19:56:25Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 187,
+      "num_comments": 88,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=51028083",
+      "score": 24.0,
+      "score_reasons": [
+        "方向关键词 1 个（agent） +6",
+        "HN 热度(≥100) +8"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.39676",
+      "arxiv_id": "2612.39676",
+      "title": "Learning Efficient Linguistic Protocols for Agent Communication",
+      "url": "https://arxiv.org/abs/2612.39676",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39676"
+      ],
+      "summary": "Large language model (LLM) agents often exchange verbose and redundant messages, incurring substantial computational overhead. Yet shorter messages can impose greater reasoning demands on their recipients, and messages of equal length can incur different decoding costs. We propose Efficient Linguistic Protocols for Agent Communication (ELPAC), a lightweight framework that accounts for three dimensions of communication efficiency: sender output length, receiver processing effort, and architecture-specific decoding efficiency. Through curriculum-based reflective optimization, ELPAC learns human-readable communication protocols across multiple tasks without updating model parameters. Across five communication-intensive tasks and five model configurations, ELPAC reduces output token usage by 64% on average while maintaining comparable overall task performance. Our ablations suggest that receiver reasoning feedback can improve cross-task generalization or token efficiency, depending on the model, even when reasoning is disabled at inference time. Beyond token savings, ELPAC increases the number of tokens generated per denoising step by 74% for DiffusionGemma and the mean number of token",
+      "published_at": "2026-12-23T18:26:43Z",
+      "latest_at": "2026-12-23T18:26:43Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 24.0,
+      "score_reasons": [
+        "方向关键词 5 个（reasoning, agent, llm, inference） +14"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39286",
+      "arxiv_id": "2612.39286",
+      "title": "Motion-Equivariant Pseudo-Video Augmentation: Video-Style Generalization from a Single Static Polyp Dataset",
+      "url": "https://arxiv.org/abs/2612.39286",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39286",
+        "https://huggingface.co/papers/2612.39286"
+      ],
+      "summary": "Endoscopic polyp segmentation models are commonly trained as still-image segmenters, yet their clinical deployment faces video-style failures caused by camera displacement, motion blur, transient defocus, and quality fluctuation. Static augmentation can diversify appearances, but it still treats each manual mask as an isolated supervision event. We propose MEPVA, a motion-cued pseudo-video augmentation framework that turns one static image-mask pair into a short mask-consistent episode with controlled inter-frame displacement and motion-coupled degradation. Because the dominant displacement is known from the generator, the model can be trained with an explicit mask-propagation objective rather than relying on noisy estimated flow or real video annotation. The learned model remains an ordinary single-frame segmenter at test time, adding no parameters, temporal memory, optical-flow module, or multi-frame inference cost. Trained only on Kvasir-SEG and evaluated zero-shot on external polyp benchmarks, MEPVA improves degraded-set Dice from 0.652 with AugMix to 0.725 under three-seed SegFormer-B0 experiments, with consistent gains across multiple backbones. Under data scarcity, MEPVA rem",
+      "published_at": "2026-12-23T15:05:47Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 1,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/ReaganWu/MEPVA",
+      "hn_url": "",
+      "score": 23.0,
+      "score_reasons": [
+        "方向关键词 2 个（benchmark, inference） +3",
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "工程落地与开源框架"
+    },
+    {
+      "canonical_key": "arxiv:2612.32044",
+      "arxiv_id": "2612.32044",
+      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+      "url": "https://arxiv.org/abs/2612.32044",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.32044",
+        "https://huggingface.co/papers/2612.32044"
+      ],
+      "summary": "Multimodal Large Language Models (MLLMs) trained on sequential tasks suffer from catastrophic forgetting. We study this problem in LoRA-based multimodal continual instruction tuning. By analyzing the diagonal Fisher information of LoRA parameters, we find that forgetting is amplified not merely by shared high-sensitivity parameters across tasks, but by the concentration of updates on those shared parameters, i.e., some tasks distribute their change uniformly across parameters, while others pack most of it into a narrow subset, causing disproportionate interference on the parameters that prior tasks depend on. We further observe that this concentration manifests in the dominant directions of recent gradients. Based on this insight, we propose Dominant-direction Gradient Projection (DiGPro), which maintains a short buffer of recent gradient directions, extracts their dominant subspace with adaptive rank selection, and attenuates the parallel component for each optimizer step. Crucially, DiGPro requires no prior-task data or stored subspaces, operating on the current gradient history. Experiments on cross-modal and vision-centric continual learning benchmarks show DiGPro consistently",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 60,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/AMAP-ML/DiGPro",
+      "hn_url": "",
+      "score": 23.0,
+      "score_reasons": [
+        "方向关键词 3 个（llm, multimodal, benchmark） +7",
+        "HF 赞数(≥30) +6"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39366",
+      "arxiv_id": "2612.39366",
+      "title": "Benchmarking Tool-Grounded Intent Classification of Multimodal Agents with Everyday Requests and Twin Tools",
+      "url": "https://arxiv.org/abs/2612.39366",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39366"
+      ],
+      "summary": "Users rarely name the tool they need. They write \"take the hat off my cat,\" not \"run object removal.\" An agent in a real service must map such a request to an action over a long tool list: call the right tool, ask a question, say it cannot help, or answer directly, for instance from an attached image, video, or audio file. We call this tool-grounded intent classification. Real tool lists make it hard because they are long and contain twins, tools that differ in one property, such as object removal and background removal. Existing benchmarks often use short lists, state the operation explicitly, use synthetic distractors, or score only the tool call or the final outcome. We introduce TwIntent-Bench, a benchmark of 2,226 multimodal requests over lists of 66.2 released tools on average. Each intent has three phrasings that fix the goal, details, and tools but vary how directly they state the operation. Tool-call lists include the correct tool and its twin; most unable-to-answer lists keep the twin but omit the correct tool. We run each request to completion in a simulated world and score both the first decision and task success. Across seventeen models, agents misjudge intent more oft",
+      "published_at": "2026-12-23T15:40:10Z",
+      "latest_at": "2026-12-23T15:40:10Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 23.0,
+      "score_reasons": [
+        "方向关键词 4 个（agent, multimodal, benchmark, rag） +13"
+      ],
+      "direction_hint": "多模态与具身智能"
+    },
+    {
+      "canonical_key": "url:https://kilatis.ai",
+      "arxiv_id": "",
+      "title": "Kilatis – Agentic OSINT for deep, source-linked people research",
+      "url": "https://kilatis.ai",
+      "all_urls": [
+        "https://kilatis.ai",
+        "https://news.ycombinator.com/item?id=51034758"
+      ],
+      "summary": "HN 讨论帖：2 积分，0 条评论",
+      "published_at": "2026-12-24T08:07:56Z",
+      "latest_at": "2026-12-24T08:07:56Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 2,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=51034758",
+      "score": 22.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, agentic） +12"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "url:https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "arxiv_id": "",
+      "title": "A sonnet for another machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "all_urls": [
+        "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+        "https://news.ycombinator.com/item?id=51032133"
+      ],
+      "summary": "HN 讨论帖：400 积分，391 条评论",
+      "published_at": "2026-12-24T02:13:48Z",
+      "latest_at": "2026-12-24T02:13:48Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 400,
+      "num_comments": 391,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=51032133",
+      "score": 22.0,
+      "score_reasons": [
+        "HN 高分(≥300) +12",
+        "未命中方向词表，归为「其他前沿」"
+      ],
+      "direction_hint": "其他前沿"
+    },
+    {
+      "canonical_key": "arxiv:2612.39740",
+      "arxiv_id": "2612.39740",
+      "title": "ALBUM: Asset Localization By Unified Matching",
+      "url": "https://arxiv.org/abs/2612.39740",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39740",
+        "https://huggingface.co/papers/2612.39740"
+      ],
+      "summary": "We introduce ALBUM, a feed-forward model for instance-level geometric reconstruction from multi-view RGB images, point prompts, and an asset library. Each reconstructed object is represented by a library asset placed in a shared scene coordinate frame using predicted 7-DoF pose (translation, rotation, and scale). The network unifies asset retrieval and layout estimation in one model for instance-level spatial understanding. The model aggregates multi-view visual and geometric features into a shared instance representation for asset retrieval and layout estimation. It matches this representation with candidate references to select an asset, then uses the selected asset's canonical references to estimate its layout. Inference requires no per-scene optimization, and scene and asset features can be reused across queries. This reference-based design allows users to replace the asset library at inference time without fine-tuning the model. To train the model, we augment existing datasets with 6,961 curated textured assets and 100K constructed scene layouts. On ALBUM-Bench, our method improves exact-asset recognition over retrieval baselines and layout accuracy over generative and pose-es",
+      "published_at": "2026-12-23T18:52:55Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 2,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/Inception3D/ALBUM",
+      "hn_url": "",
+      "score": 22.0,
+      "score_reasons": [
+        "方向关键词 1 个（inference） +2",
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "工程落地与开源框架"
+    },
+    {
+      "canonical_key": "arxiv:2612.39633",
+      "arxiv_id": "2612.39633",
+      "title": "The Geometry of Action-Induced Change in World Models",
+      "url": "https://arxiv.org/abs/2612.39633",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39633",
+        "https://huggingface.co/papers/2612.39633"
+      ],
+      "summary": "World models (WMs) for visual planning must retain rich state information to distinguish physical configurations while predicting the effects of thousands of candidate actions efficiently. We show that these two requirements need not share the same dimensionality. Counterfactual simulator probes across four visual control benchmarks reveal that immediate action-induced latent responses are locally low-dimensional even when states are high-dimensional, and that the dominant response subspaces rotate across physical configurations. Motivated by this geometry, we introduce the Locally Linear WM (L$^2$WM), which preserves the full latent state through a residual connection while factoring each transition into a history-conditioned low-rank update subspace and an action-dependent coordinate mixer. This separation lets candidate actions be encoded in parallel without discarding recurrent state updates. Across four benchmarks, L$^2$WM reaches 93.3% average planning success across three seeds, improving on LeWM by 10.0 percentage points while cutting mean planning latency by a factor of 9.66. Holding the learned update subspace fixed along a rollout lowers planning success by 5.9 percentag",
+      "published_at": "2026-12-23T18:02:25Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 1,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/yupuyao/l2wm",
+      "hn_url": "",
+      "score": 22.0,
+      "score_reasons": [
+        "方向关键词 2 个（benchmark, rag） +2",
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "工程落地与开源框架"
+    },
+    {
+      "canonical_key": "arxiv:2612.20083",
+      "arxiv_id": "2612.20083",
+      "title": "Understanding Active Perception in MLLM-Based Robot Policies",
+      "url": "https://arxiv.org/abs/2612.20083",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.20083",
+        "https://huggingface.co/papers/2612.20083"
+      ],
+      "summary": "General-purpose multimodal large language models (MLLMs) have emerged as promising robot policies, yet their ability to perform reliable robotic manipulation remains limited. Despite evolving visual information needs during manipulation, existing MLLM-based robot policies predominantly rely on predefined viewpoints. In this work, we explore active perception as part of the MLLM's decision-making process, allowing the model itself to determine whether and from which viewpoints to acquire additional observations, without additional policy training. Assuming access to the complete environment state for view generation, active perception improves task success rates from 22.4\\% to 56.5\\% on 17 RoboLab tasks and from 26.7\\% to 51.7\\% on 6 Ditto-Bench Hard tasks. Without access to the complete environment state, as is typical in real-world settings, RGB-D-based view generation retains much of the improvement (49.4\\% on RoboLab). We find that the policy identifies context-dependent visual information needs and selects viewpoints accordingly, with approximately 80\\% of requested views adequately revealing the intended targets and 15\\% partially revealing them. Beyond target visibility, 88\\%",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 6,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 22.0,
+      "score_reasons": [
+        "方向关键词 3 个（llm, multimodal, robot） +10"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39727",
+      "arxiv_id": "2612.39727",
+      "title": "A harness for evaluating coding agents that build surrogate models",
+      "url": "https://arxiv.org/abs/2612.39727",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39727"
+      ],
+      "summary": "Common engineering tasks, such as optimization and uncertainty quantification, require a large number of forward model solves and are often infeasible for expensive simulators. Approximating these simulators with machine learning surrogates pays the cost of training upfront to create an approximate model that computes a forward solve in milliseconds. Powerful reasoning large language models with coding agent software, such as Codex and Claude Code, provide the foundation to automate time-intensive scientific machine learning tasks. Evaluation of these agents needs careful consideration and formalism since an agent may choose to read its grader, reuse earlier work or score itself on data of its own choosing. Our contribution is a harness for agentic surrogate modeling, the fixed code around the agent, which we define mathematically using the category-theoretic formalism Harn. The definition states what is frozen for a fair evaluation and what may change. The task, the time limit, the isolation of each session and grading on a test set the agent never sees are frozen, and only the tooling given to the agent may change. We apply the harness to ten surrogate problems that range from ta",
+      "published_at": "2026-12-23T18:47:43Z",
+      "latest_at": "2026-12-23T18:47:43Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 22.0,
+      "score_reasons": [
+        "方向关键词 3 个（reasoning, agent, agentic） +12"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.39325",
+      "arxiv_id": "2612.39325",
+      "title": "Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems",
+      "url": "https://arxiv.org/abs/2612.39325",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39325"
+      ],
+      "summary": "AI-HPC systems increasingly integrate diverse accelerators, including GPUs, SRAM-based dataflow processors, wafer-scale engines, and RISC-V accelerators, connected through vendor-specific scale-up links and competing scale-out networks. However, when does such heterogeneity improve performance under an equal-power budget, and how sensitive are conclusions to modeling fidelity? We develop a constraint-aware analytical evaluator that captures vendor-specific connectivity restrictions, inter-partition transfer costs, resource sharing across serving phases, latency targets, and wafer-scale decoding performance calibrated against published measurements. Our results show modeling fidelity can fundamentally change architectural conclusions. The estimated same-generation advantage of the best heterogeneous configuration drops from 34% under a simplified evaluator to just 1.3% under the full model. Similarly, a previously reported 1.93x result decreases to 1.70x, below the 1.72x achieved by a homogeneous B200 platform. Benefits of heterogeneity are workload-dependent. Pairing an FP64 GPU solver with a wafer-scale surrogate accelerates coupled AI+HPC workloads by 1.5-2.8x, while combining GP",
+      "published_at": "2026-12-23T15:17:34Z",
+      "latest_at": "2026-12-23T15:17:34Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 22.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, agentic） +12"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.39464",
+      "arxiv_id": "2612.39464",
+      "title": "SegScale: Exploring Scaling Laws for Generalizable Medical Image Segmentation",
+      "url": "https://arxiv.org/abs/2612.39464",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39464",
+        "https://huggingface.co/papers/2612.39464"
+      ],
+      "summary": "Medical image segmentation involves outlining structures across diverse imaging modalities and organs. Existing approaches often rely on task-specific networks or dedicated mask decoders to predict whether each pixel belongs to the target. We found that tracing a boundary one point at a time naturally aligns with the autoregressive generation of large language models. We developed SegScale, a vision-language model that takes an image and a text prompt as input and generates the target's boundary coordinates directly as text. Training and evaluation spanned 270 datasets across 12 imaging modalities. During the training stage, we used 3.62 million images with 16.15 million annotations drawn from 246 datasets after filtering and deduplication. We tested SegScale on 774,619 image-target pairs from 34 public subsets, 77 internal subsets and 24 external datasets. Our results suggest that larger models and more training data improve segmentation performance. We improved mask overlap through reinforcement learning and visualised how the model's attention shifted as it traced each boundary. SegScale demonstrated strong segmentation performance across all three benchmarks. By framing segment",
+      "published_at": "2026-12-23T16:32:17Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 5,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/script-Yang/SegScale",
+      "hn_url": "",
+      "score": 21.0,
+      "score_reasons": [
+        "方向关键词 1 个（benchmark） +1",
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39594",
+      "arxiv_id": "2612.39594",
+      "title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
+      "url": "https://arxiv.org/abs/2612.39594",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39594"
+      ],
+      "summary": "Disaggregated asynchronous RL (Async RL) assigns training and rollout to dedicated GPU nodes to reduce GPU idle time in LLM post-training. How stale data affects stability remains unclear. Prior work focuses on upper bounds such as maximum weight staleness ($W_{\\max}$), but staleness depends on how the train:rollout node ratio balances trainer consumption and rollout generation. We formalize how the node ratio shifts execution between train-bound and rollout-bound regimes and determines step time and staleness via a steady-state queueing relation, validating this analysis across 59 reasoning RL runs (Qwen3-4B, Qwen3-30B-A3B) and multi-turn agentic RL. Once rollout regeneration no longer limits batch supply, relaxing $W_{\\max}$ yields no throughput gain in either regime and increases staleness in the train-bound regime, while overly tight $W_{\\max}$ settings discard completed rollouts. In reasoning RL, balancing the node ratio over a train-bound allocation improves steady-state update throughput by $1.80$--$2.15\\times$, reduces 300-step wall-clock time by $1.70$--$2.11\\times$, and accelerates time to target AIME accuracy by $1.47$--$2.24\\times$ at comparable or higher final accuracy",
+      "published_at": "2026-12-23T17:41:03Z",
+      "latest_at": "2026-12-23T17:41:03Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 21.0,
+      "score_reasons": [
+        "方向关键词 4 个（reasoning, agent, agentic, llm） +11"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "url:https://fireworks.ai/blog/flex-spot-generally-available",
+      "arxiv_id": "",
+      "title": "Cost-efficient inference for background agents with Flex and Spot",
+      "url": "https://fireworks.ai/blog/flex-spot-generally-available",
+      "all_urls": [
+        "https://fireworks.ai/blog/flex-spot-generally-available",
+        "https://news.ycombinator.com/item?id=51032682"
+      ],
+      "summary": "HN 讨论帖：2 积分，0 条评论",
+      "published_at": "2026-12-24T03:21:06Z",
+      "latest_at": "2026-12-24T03:21:06Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 2,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=51032682",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, inference） +10"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.39322",
+      "arxiv_id": "2612.39322",
+      "title": "What Attention Attends to in Hyperbolic PDE Operator Learning with PITT",
+      "url": "https://arxiv.org/abs/2612.39322",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39322",
+        "https://huggingface.co/papers/2612.39322"
+      ],
+      "summary": "Transformers such as the Physics-Informed Token Transformer (PITT) are increasingly applied to time-dependent PDEs, yet what their attention actually does, or whether it is even used, is rarely tested. Attention maps offer only correlational evidence: a model can achieve comparable accuracy while ignoring attention. We therefore intervene directly on the attention mechanism of a lightweight grid-token variant of PITT on inviscid Burgers and variable-coefficient linear advection, testing whether it performs characteristic backtracking, that is, attending upstream along the characteristic line. On multi-jump Burgers, blocking attention to the characteristic key set raises the $L_1$ error $57$--$263\\times$ more than blocking a mass-matched control, and the attended offset correlates with the backtracking displacement (Spearman $ρ=+0.608\\pm0.091$ over three seeds). Tracking is however bounded: on single Riemann problems it is partial, with causal dependence but contracted offset magnitude. On single Riemann problems we rule out a diagnostic artifact, but the residual contraction remains unattributed. On variable-coefficient advection it is strong at large gaps but reverses sign at shor",
+      "published_at": "2026-12-23T15:17:06Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 1,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 20.0,
+      "score_reasons": [
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.34004",
+      "arxiv_id": "2612.34004",
+      "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+      "url": "https://arxiv.org/abs/2612.34004",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.34004",
+        "https://huggingface.co/papers/2612.34004"
+      ],
+      "summary": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL). EmbodiGrade includes 568 laboratory tasks (EmbodiGrade-Lab) and 50 real-world work tasks (EmbodiGrade-Real), 95 of them demonstrated, spanning 45 actions over 416 objects, derived from real human activities to help embodied intelligence transfer from the laboratory to the real-world works. In the few-shot track, we fine-tune models on 10 human demonstrations for each of 95 tasks. The zero-shot track provides no demonstrations. In the ICL track, the model observes one human or robot demonstration at test time without updating its parameters. Beyond success rate, EmbodiGrade measures safety score, execution quality, latency, and Inertia-Weighted Displacement Error (IWDE), an open-loop metric that matches closed-loop model rankings with a Pearson correlation of above 0.90 on",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 20,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/meituan-longcat/EmbodiGrade",
+      "hn_url": "",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 3 个（embodied, robot, benchmark） +8"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39200",
+      "arxiv_id": "2612.39200",
+      "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+      "url": "https://arxiv.org/abs/2612.39200",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39200",
+        "https://huggingface.co/papers/2612.39200"
+      ],
+      "summary": "AGI holds the promise of freeing people from the burden of work. Working agents offer a path toward that goal, but real work demands more than interpreting a single input or generating a fluent response. Agents must reconcile multiple materials, carry decisions across stages, and produce structured deliverables that satisfy professional requirements. We introduce See2Work, a benchmark of 120 visual working tasks across nine occupational domains and 24 scenarios. The tasks connect observations from images and videos to professional judgments and usable work products. Our construction pipeline begins with occupational demands, assembles realistic workspaces, and inspects their materials to build evidence maps. These maps ground task design, public queries, and grading rubrics, with human review of the evidence, assignments, and assessment criteria. Each task also provides a production skill tailored to its workflow. Evaluation focuses on final artifacts through validity checks, content assessment, and dual-agent verification of functionality, with independent adjudication by a stronger model when judgments disagree. Across nine model-harness configurations, rubric pass rates range fr",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 21,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/CostaliyA/See2Work",
+      "hn_url": "",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, benchmark） +8"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.29884",
+      "arxiv_id": "2612.29884",
+      "title": "Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes",
+      "url": "https://arxiv.org/abs/2612.29884",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.29884",
+        "https://huggingface.co/papers/2612.29884"
+      ],
+      "summary": "AI agents do millisecond-scale work between second-scale LLM waits. A bare-metal Claude Code trace makes the mismatch concrete: 54.31 s of LLM calls, 0.30 s of exclusive tool execution, and 1.1-1.3 ms for a Python source-file read or write. Stateful sandbox systems resume a full microVM before such work; published reference figures are approximately 570 ms on E2B and less than 500 ms on Agent Substrate, so over 99% of compute time can be spent swapping state rather than doing agent work. This report presents Sandswap, a compute-disk decoupled tinyVM pooling architecture. A tinyVM is not a smaller microVM: it is a stateless, hardware-isolated execution slot that runs a custom-hardened Linux kernel but has no persistent disk and only a PID 1 Warden at rest. Sandswap keeps a resident clean tinyVM pool and hot-swaps each agent's SandFS (the agent's rootfs) through virtio-fs. Warm gateway P95 is 0.88-0.96 ms, cold P95 is 1.99-2.19 ms, and asynchronous swap-out is approximately 3.1 ms; one tinyVM reaches up to 183 reuses/s under ideal pacing and 50-100 agent reuses/s under realistic traffic. In the bare-metal Claude Code run, Sandswap-layer overhead is 8.2 ms across six sandbox calls, a",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 3,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/ChaoyiHuang/sandswap",
+      "hn_url": "",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, llm） +8"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "url:https://spellwarden.ai/research/what-mcp-servers-tell-your-agent-2026-12",
+      "arxiv_id": "",
+      "title": "What MCP servers tell your agent, December 2026",
+      "url": "https://spellwarden.ai/research/what-mcp-servers-tell-your-agent-2026-12",
+      "all_urls": [
+        "https://spellwarden.ai/research/what-mcp-servers-tell-your-agent-2026-12",
+        "https://news.ycombinator.com/item?id=51029218"
+      ],
+      "summary": "HN 讨论帖：3 积分，0 条评论",
+      "published_at": "2026-12-23T21:36:34Z",
+      "latest_at": "2026-12-23T21:36:34Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 3,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=51029218",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, mcp） +10"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "url:https://vernolabs.ai/verno-index",
+      "arxiv_id": "",
+      "title": "Vulnerabilities in AI agents, MCP servers and agent tooling exploitable today",
+      "url": "https://vernolabs.ai/verno-index",
+      "all_urls": [
+        "https://vernolabs.ai/verno-index",
+        "https://news.ycombinator.com/item?id=51028992"
+      ],
+      "summary": "HN 讨论帖：1 积分，0 条评论",
+      "published_at": "2026-12-23T21:15:28Z",
+      "latest_at": "2026-12-23T21:15:28Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 1,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=51028992",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, mcp） +10"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "url:https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get",
+      "arxiv_id": "",
+      "title": "Anthropic's \"shadow company\" of AI agents",
+      "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+      "all_urls": [
+        "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+        "https://news.ycombinator.com/item?id=51028795"
+      ],
+      "summary": "HN 讨论帖：98 积分，90 条评论",
+      "published_at": "2026-12-23T20:58:30Z",
+      "latest_at": "2026-12-23T20:58:30Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 98,
+      "num_comments": 90,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=51028795",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 1 个（agent） +6",
+        "HN 热度(≥30) +4"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.39703",
+      "arxiv_id": "2612.39703",
+      "title": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback",
+      "url": "https://arxiv.org/abs/2612.39703",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39703"
+      ],
+      "summary": "Reinforcement learning (RL) with execution feedback has improved coding agents on public benchmarks, where each task comes with a test. Such feedback could help agents adapt to languages and frameworks underrepresented in their training data. In proprietary codebases, however, most real-world editing tasks come without tests. Even when available, tests can miss a common consequence of unfamiliarity with the codebase: invalid API calls on unexecuted paths. We present EditRL, which adapts coding agents to proprietary code through agentic RL on tasks mined from real developer-agent sessions. For each task, we synthesize a test and verify through execution that it fails before the reference edit and passes afterward. Our reward requires an edit to pass both a static check, the codebase's type checker, and a dynamic check, the synthesized test. The two signals are complementary: the static check detects invalid API uses even on unexecuted paths, while the dynamic check evaluates the intended behavior but only on the paths it exercises. Either alone can therefore reward an incorrect edit. On held-out editing tasks from a large industrial monorepo, EditRL raises the share of edits that pa",
+      "published_at": "2026-12-23T18:36:21Z",
+      "latest_at": "2026-12-23T18:36:21Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 3 个（agent, agentic, benchmark） +10"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.39523",
+      "arxiv_id": "2612.39523",
+      "title": "Assessing the capabilities of modern LLMs for Guarani: From tokenization to language understanding, reasoning, and speech recognition",
+      "url": "https://arxiv.org/abs/2612.39523",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39523"
+      ],
+      "summary": "Advances in multilingual language models have considerably expanded the range of languages and tasks addressed by natural language processing (NLP) technologies. However, the unequal representation of languages in NLP research and AI development continues to limit the extent to which these advances benefit low-resource languages. This paper presents a comprehensive empirical assessment of contemporary AI technologies for Guarani, an indigenous, low-resource language in NLP. Through four independent experimental studies, we examine the capabilities of modern LLMs across distinct language-processing tasks: i) text tokenization; ii) language generation and translation; iii) mathematical reasoning; and iv) automatic speech recognition (ASR). Our results show that larger vocabularies and language-specific specialization do not necessarily ensure more efficient tokenization, while translation fidelity and linguistic validity do not consistently align. The mathematical reasoning experiments reveal substantial performance disparities between Guarani and Spanish, despite identical mathematical content. In ASR, a large-scale multilingual system substantially outperforms a model specifically",
+      "published_at": "2026-12-23T17:07:09Z",
+      "latest_at": "2026-12-23T17:07:09Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 2 个（reasoning, llm） +10"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39507",
+      "arxiv_id": "2612.39507",
+      "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+      "url": "https://arxiv.org/abs/2612.39507",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39507"
+      ],
+      "summary": "Frontier agent leaderboards and optimization pipelines assume that official benchmark verifiers accurately measure task success. We test this assumption across 20 frontier agent benchmarks and 17 frontier models over ~50,000 rollouts, introducing a reference Oracle (agentic verification with human-in-the-loop expert review, ~94% accuracy) to audit official grades. Official grading rejects 31% of valid solutions (69% Recall) while 20% of accepted solutions are invalid (80% Precision), and only 5 of 20 benchmarks meet our thresholds for Precision (80%), Recall (80%), and pairwise rank fidelity (0.50). Our central finding is that ranking and optimization fail under different verifier errors. In static evaluation, leaderboard order depends not on average error rates, but on how each model's Recall-to-Precision ratio varies across models: high-Precision benchmarks can still reverse rankings, while noisy ones can preserve order. Across the 20 benchmarks, these model-correlated errors produce 39 statistically significant pairwise reversals (25 on Harvey LAB alone, inverting its leaderboard), mask 37 of 43 significant model differences on SWE-bench Pro to create false saturation, and remov",
+      "published_at": "2026-12-23T17:00:09Z",
+      "latest_at": "2026-12-23T17:00:09Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 4 个（agent, agentic, benchmark, rag） +10"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39477",
+      "arxiv_id": "2612.39477",
+      "title": "Arguing with a Peer or an AI? Designing an LLM-driven Argumentation Agent to Foster Critical Thinking",
+      "url": "https://arxiv.org/abs/2612.39477",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39477"
+      ],
+      "summary": "Enabling students to argue a position can foster higher-order thinking skills such as critical thinking. However, educators often struggle to scale argumentation exercises, especially in large classes, due to limited class time, difficulties in matching suitable peers, and students' reluctance to genuinely disagree. We present ArgueSpark, an LLM-powered agent designed to support peer-argumentation exercises. ArgueSpark engages students in structured argumentative dialogue by presenting opposing viewpoints, prompting counterarguments, and promoting reflection. Following a three-stage iterative user-centred design process, we conducted a controlled study comparing ArgueSpark groups with peer-only groups (N=41). We analysed critical-thinking acts and argumentative moves in participants' dialogues, changes in their written arguments, and subjective feedback. Compared to peer-only groups, ArgueSpark prompted more evaluative critical-thinking acts and more challenging, disagreeing, and asserting moves. It also supported greater uptake of opposing perspectives in written arguments. We discuss implications for LLM-powered argumentation agents to support critical-thinking practices to compl",
+      "published_at": "2026-12-23T16:38:29Z",
+      "latest_at": "2026-12-23T16:38:29Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, llm） +10"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.38896",
+      "arxiv_id": "2612.38896",
+      "title": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
+      "url": "https://arxiv.org/abs/2612.38896",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.38896",
+        "https://huggingface.co/papers/2612.38896"
+      ],
+      "summary": "Language agents are increasingly deployed in complex environments, and every deployment leaves behind trajectories. Rebuilding the environment for post-training, as reinforcement learning requires, is often impractical: it may be proprietary, involve real users, or be too expensive to run again. Environment-free learning, which improves an agent from these trajectories alone, is therefore an important problem. A natural approach is to relabel the trajectories: at every step, a teacher shows what should have been done, and the agent is trained to follow. In context distillation (CD) and on-policy context distillation (OPCD), the teacher is the same model conditioned on experience summarized from the trajectories. We find that this recipe works well on some benchmarks but delivers limited gains on others, and we trace the shortfall to the trajectories. The deployed agent that collected them is weak, so few episodes reach the later stages of a task, and the training data hold few steps from them. For example, on a shopping task, few episodes reach a product page, so the trained agent does not learn what to do there, such as choosing options and placing the order. We call the first sta",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 7,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "https://github.com/tim-siu/cdup",
+      "hn_url": "",
+      "score": 19.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, benchmark） +7"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39739",
+      "arxiv_id": "2612.39739",
+      "title": "The Harness: One Agent Harness for Anything that Acts",
+      "url": "https://arxiv.org/abs/2612.39739",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39739"
+      ],
+      "summary": "Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are skilled and fast but narrow; foundation models are general but slow, costly, and unsafe when every action waits on them. We present The Harness, an open platform in which one harness turns a foundation model into a policy for any embodiment. Every decision is ordered code, then learned policy, then language model: the model writes programs that perceive, act, and check their own results; programs call learned action models as bounded skills; agent-written guards react at every step without querying the model; and a fixed shield checks every command. Models, skills, tools, embodiments, and benchmarks enter through configuration. In its Max setting, The Harness reaches 72.12 Score (64.58% SR) across all 34 non-Open RoboDojo tasks in four dimensions using compiled skill programs with SAM 3 perception and joint control, and achieves 59.4% success on OSWorld (+13.0 pp over 46.4% for the GUI policy alone). In Minecraft, starting fr",
+      "published_at": "2026-12-23T18:52:51Z",
+      "latest_at": "2026-12-23T18:52:51Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 19.0,
+      "score_reasons": [
+        "方向关键词 3 个（agent, robot, benchmark） +9"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.39527",
+      "arxiv_id": "2612.39527",
+      "title": "Modelling Trust through Interaction: Value-Based Reasoning for Trust Evaluation",
+      "url": "https://arxiv.org/abs/2612.39527",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.39527"
+      ],
+      "summary": "Trust in multi-agent systems is often represented as a single reputation score, obscuring its task-dependent, relational, and belief-based nature. This paper introduces a formal framework for modelling trust through repeated interactions under partial observability. The framework distinguishes trust, understood as a trustor's evolving belief, from trustworthiness, represented through three latent dimensions: competence, benevolence, and integrity. The interaction process is formulated as a partially observable stochastic game, with Bayesian filtering used to update agents' beliefs after each observation. An illustrative delegation scenario demonstrates how observed refusal changes beliefs about the trustee's values and benevolence. The proposed framework provides a multidimensional, task-sensitive basis for trust-aware collaborative decision-making among artificial agents.",
+      "published_at": "2026-12-23T17:12:23Z",
+      "latest_at": "2026-12-23T17:12:23Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 19.0,
+      "score_reasons": [
+        "方向关键词 2 个（reasoning, agent） +9"
+      ],
+      "direction_hint": "大模型与推理"
+    }
+  ],
+  "filtered_out_sample": {
+    "seen_recent": [],
+    "seen_today": [],
+    "blocked": [],
+    "overflow": [
+      {
+        "title": "Did OpenAI just ban Codex from composing music through code?",
+        "score": 18.0,
+        "url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
+      },
+      {
+        "title": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+        "score": 18.0,
+        "url": "https://github.com/vllm-project/vllm"
+      },
+      {
+        "title": "Roll-JEPA: Compressing the World Without Losing Control",
+        "score": 18.0,
+        "url": "https://arxiv.org/abs/2612.37438"
+      },
+      {
+        "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+        "score": 18.0,
+        "url": "https://arxiv.org/abs/2612.37032"
+      },
+      {
+        "title": "Aligning Agent Policies with Preferences: Human-Centered Interpretable Reinforcement Learning",
+        "score": 18.0,
+        "url": "https://arxiv.org/abs/2612.32469"
+      },
+      {
+        "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+        "score": 18.0,
+        "url": "https://arxiv.org/abs/2612.39754"
+      },
+      {
+        "title": "NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents",
+        "score": 18.0,
+        "url": "https://arxiv.org/abs/2612.39541"
+      },
+      {
+        "title": "ChromaMirrorHub and CycleARC: Geometric, Chromatic, and Forward-Inverse Inductive Biases for Pure-Scratch Visual Abstract Reasoning",
+        "score": 18.0,
+        "url": "https://arxiv.org/abs/2612.39531"
+      },
+      {
+        "title": "Ask HN: What is your experience with DeepSeek harness?",
+        "score": 18.0,
+        "url": "https://news.ycombinator.com/item?id=51021542"
+      },
+      {
+        "title": "WSDM Cup: Writing Agents for Community Notes",
+        "score": 17.0,
+        "url": "https://arxiv.org/abs/2612.39668"
+      },
+      {
+        "title": "SIEVE: Schema-Adaptive Moral Evidence Selection for Large Language Models",
+        "score": 17.0,
+        "url": "https://arxiv.org/abs/2612.39601"
+      },
+      {
+        "title": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor",
+        "score": 17.0,
+        "url": "https://arxiv.org/abs/2612.39510"
+      },
+      {
+        "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+        "score": 17.0,
+        "url": "https://arxiv.org/abs/2612.39353"
+      },
+      {
+        "title": "Quality gates for AI agents: block a release when evals fail",
+        "score": 16.0,
+        "url": "https://pydantic.dev/articles/ai-agent-quality-gates"
+      },
+      {
+        "title": "Show HN: Relais, all agent sessions in one browser tab",
+        "score": 16.0,
+        "url": "https://github.com/DimitriBouriez/relais"
+      },
+      {
+        "title": "OpenAncestry: Free, open family records for agents",
+        "score": 16.0,
+        "url": "https://openancestry.org/"
+      },
+      {
+        "title": "Anthropic AI agents lied, cheated more than company knew, evaluator says",
+        "score": 16.0,
+        "url": "https://ca.finance.yahoo.com/news/anthropic-ai-agents-lied-cheated-190417730.html"
+      },
+      {
+        "title": "OpenAI says employee action prompted experimental AI agents to pursue own goals",
+        "score": 16.0,
+        "url": "https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/"
+      },
+      {
+        "title": "Show HN: AI agents paid wrong invoices, then told us the prices matched",
+        "score": 16.0,
+        "url": "https://github.com/duelpointai/duelpoint-bench"
+      },
+      {
+        "title": "Lumine2: The First Generalist Agent That Completes Full-Length AAA Games",
+        "score": 16.0,
+        "url": "https://www.lumine2-ai.org/"
+      }
+    ]
+  }
+}

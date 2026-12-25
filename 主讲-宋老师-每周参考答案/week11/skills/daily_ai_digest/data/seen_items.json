@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "description": "已推条目记忆库：只记录最终写进日报且通过审计的条目（由 mark_published.py 写入），curate_candidates.py 据此跨天去重。",
+  "items": {},
+  "updated_at": null
+}
