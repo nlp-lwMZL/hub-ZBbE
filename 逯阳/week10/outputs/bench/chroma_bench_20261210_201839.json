@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-10 20:18:39",
+  "config": {
+    "n": 1000,
+    "dim": 1024,
+    "k": 10,
+    "nq": 14,
+    "repeat": 5,
+    "chromadb": "1.0.15"
+  },
+  "write_s": 4.2,
+  "query_ms_median": 10.31,
+  "query_ms_p95": 12.4,
+  "disk_mb": 48.37,
+  "note": "嵌入式 PersistentClient，无服务、无 Docker；显式传 embeddings 避开默认 ONNX 模型下载"
+}
