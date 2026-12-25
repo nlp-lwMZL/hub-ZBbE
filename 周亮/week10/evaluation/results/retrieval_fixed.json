@@ -1,0 +1,502 @@
+{
+  "strategy": "fixed",
+  "note": "检索层评测关闭精确通道，测的是纯召回能力；精确通道在 Agent 层单独验证",
+  "vector": {
+    "mode": "vector",
+    "n_questions": 20,
+    "recall@5": 0.55,
+    "mrr": 0.517,
+    "hit_rate": 0.55,
+    "by_category": {
+      "semantic": {
+        "n": 10,
+        "hit@5": 0.7,
+        "mrr": 0.633
+      },
+      "exact_id": {
+        "n": 6,
+        "hit@5": 0.167,
+        "mrr": 0.167
+      },
+      "cross_format": {
+        "n": 4,
+        "hit@5": 0.75,
+        "mrr": 0.75
+      }
+    },
+    "per_question": [
+      {
+        "id": "S01",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_01_text_5_0_f0"
+      },
+      {
+        "id": "S02",
+        "category": "semantic",
+        "hit": true,
+        "rank": 3,
+        "top1": "html_owasp_Cross-Site_Request_Forgery_Prevention_Cheat_Sheet_1_f3"
+      },
+      {
+        "id": "S03",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "md_Cross-Site_Request_Forgery_Prevention_Cheat_Sheet_1_f0"
+      },
+      {
+        "id": "S04",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_05_text_12_2_f0"
+      },
+      {
+        "id": "S05",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_04_table_5_1_f0"
+      },
+      {
+        "id": "S06",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "md_Authentication_Cheat_Sheet_7_f0"
+      },
+      {
+        "id": "S07",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_03_text_5_0_f0"
+      },
+      {
+        "id": "S08",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "md_Cross-Site_Request_Forgery_Prevention_Cheat_Sheet_25_f0"
+      },
+      {
+        "id": "S09",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "pdfdig_nist.sp.800-53r5_p424_text_1702_f0"
+      },
+      {
+        "id": "S10",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "pdfdig_NISTspecialpublication800-115_p13_text_66_f3"
+      },
+      {
+        "id": "E01",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2026-3055_f0"
+      },
+      {
+        "id": "E02",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2023-25914_f0"
+      },
+      {
+        "id": "E03",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2020-5849_f0"
+      },
+      {
+        "id": "E04",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2022-37055_f0"
+      },
+      {
+        "id": "E05",
+        "category": "exact_id",
+        "hit": true,
+        "rank": 1,
+        "top1": "xlsx_enterprise-attack-v20.1_techniques_s191_f3"
+      },
+      {
+        "id": "E06",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2025-49706_f1"
+      },
+      {
+        "id": "C01",
+        "category": "cross_format",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2023-25914_f0"
+      },
+      {
+        "id": "C02",
+        "category": "cross_format",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_02_table_5_1_f0"
+      },
+      {
+        "id": "C03",
+        "category": "cross_format",
+        "hit": true,
+        "rank": 1,
+        "top1": "kev_CVE-2024-21887_f1"
+      },
+      {
+        "id": "C04",
+        "category": "cross_format",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_01_text_5_0_f0"
+      }
+    ]
+  },
+  "bm25": {
+    "mode": "bm25",
+    "n_questions": 20,
+    "recall@5": 0.5,
+    "mrr": 0.302,
+    "hit_rate": 0.5,
+    "by_category": {
+      "semantic": {
+        "n": 10,
+        "hit@5": 0.5,
+        "mrr": 0.358
+      },
+      "exact_id": {
+        "n": 6,
+        "hit@5": 0.5,
+        "mrr": 0.2
+      },
+      "cross_format": {
+        "n": 4,
+        "hit@5": 0.5,
+        "mrr": 0.312
+      }
+    },
+    "per_question": [
+      {
+        "id": "S01",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_01_text_5_0_f0"
+      },
+      {
+        "id": "S02",
+        "category": "semantic",
+        "hit": true,
+        "rank": 4,
+        "top1": "docx_synthetic_report_04_text_5_0_f0"
+      },
+      {
+        "id": "S03",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_03_text_5_0_f0"
+      },
+      {
+        "id": "S04",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2021-22175_f0"
+      },
+      {
+        "id": "S05",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_04_text_5_0_f0"
+      },
+      {
+        "id": "S06",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_04_text_12_2_f0"
+      },
+      {
+        "id": "S07",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_03_text_5_0_f0"
+      },
+      {
+        "id": "S08",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_01_text_5_0_f0"
+      },
+      {
+        "id": "S09",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_03_text_5_0_f0"
+      },
+      {
+        "id": "S10",
+        "category": "semantic",
+        "hit": true,
+        "rank": 3,
+        "top1": "docx_synthetic_report_01_text_5_0_f0"
+      },
+      {
+        "id": "E01",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_02_text_5_0_f0"
+      },
+      {
+        "id": "E02",
+        "category": "exact_id",
+        "hit": true,
+        "rank": 2,
+        "top1": "kev_CVE-2017-5638_f0"
+      },
+      {
+        "id": "E03",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2022-22965_f0"
+      },
+      {
+        "id": "E04",
+        "category": "exact_id",
+        "hit": true,
+        "rank": 5,
+        "top1": "docx_synthetic_report_02_text_12_2_f0"
+      },
+      {
+        "id": "E05",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_03_text_5_0_f0"
+      },
+      {
+        "id": "E06",
+        "category": "exact_id",
+        "hit": true,
+        "rank": 2,
+        "top1": "kev_CVE-2021-45046_f0"
+      },
+      {
+        "id": "C01",
+        "category": "cross_format",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_01_text_5_0_f0"
+      },
+      {
+        "id": "C02",
+        "category": "cross_format",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_03_text_5_0_f0"
+      },
+      {
+        "id": "C03",
+        "category": "cross_format",
+        "hit": true,
+        "rank": 4,
+        "top1": "docx_synthetic_report_02_text_5_0_f0"
+      },
+      {
+        "id": "C04",
+        "category": "cross_format",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_01_text_5_0_f0"
+      }
+    ]
+  },
+  "hybrid": {
+    "mode": "hybrid",
+    "n_questions": 20,
+    "recall@5": 0.7,
+    "mrr": 0.51,
+    "hit_rate": 0.7,
+    "by_category": {
+      "semantic": {
+        "n": 10,
+        "hit@5": 0.8,
+        "mrr": 0.57
+      },
+      "exact_id": {
+        "n": 6,
+        "hit@5": 0.5,
+        "mrr": 0.25
+      },
+      "cross_format": {
+        "n": 4,
+        "hit@5": 0.75,
+        "mrr": 0.75
+      }
+    },
+    "per_question": [
+      {
+        "id": "S01",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_01_text_5_0_f0"
+      },
+      {
+        "id": "S02",
+        "category": "semantic",
+        "hit": true,
+        "rank": 2,
+        "top1": "html_owasp_Cross-Site_Request_Forgery_Prevention_Cheat_Sheet_1_f3"
+      },
+      {
+        "id": "S03",
+        "category": "semantic",
+        "hit": true,
+        "rank": 2,
+        "top1": "html_owasp_Cross-Site_Request_Forgery_Prevention_Cheat_Sheet_26_f0"
+      },
+      {
+        "id": "S04",
+        "category": "semantic",
+        "hit": true,
+        "rank": 5,
+        "top1": "kev_CVE-2021-27103_f0"
+      },
+      {
+        "id": "S05",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_04_table_5_1_f0"
+      },
+      {
+        "id": "S06",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "md_Authentication_Cheat_Sheet_7_f0"
+      },
+      {
+        "id": "S07",
+        "category": "semantic",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_03_text_5_0_f0"
+      },
+      {
+        "id": "S08",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "md_Cross-Site_Request_Forgery_Prevention_Cheat_Sheet_25_f0"
+      },
+      {
+        "id": "S09",
+        "category": "semantic",
+        "hit": false,
+        "rank": null,
+        "top1": "pdfdig_nist.sp.800-53r5_p424_text_1702_f0"
+      },
+      {
+        "id": "S10",
+        "category": "semantic",
+        "hit": true,
+        "rank": 2,
+        "top1": "pdfdig_NISTspecialpublication800-115_p13_text_66_f3"
+      },
+      {
+        "id": "E01",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_02_text_5_0_f0"
+      },
+      {
+        "id": "E02",
+        "category": "exact_id",
+        "hit": true,
+        "rank": 4,
+        "top1": "kev_CVE-2023-25914_f0"
+      },
+      {
+        "id": "E03",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2020-5849_f0"
+      },
+      {
+        "id": "E04",
+        "category": "exact_id",
+        "hit": false,
+        "rank": null,
+        "top1": "docx_synthetic_report_02_text_5_0_f0"
+      },
+      {
+        "id": "E05",
+        "category": "exact_id",
+        "hit": true,
+        "rank": 1,
+        "top1": "xlsx_enterprise-attack-v20.1_techniques_s191_f3"
+      },
+      {
+        "id": "E06",
+        "category": "exact_id",
+        "hit": true,
+        "rank": 4,
+        "top1": "kev_CVE-2025-49706_f1"
+      },
+      {
+        "id": "C01",
+        "category": "cross_format",
+        "hit": false,
+        "rank": null,
+        "top1": "kev_CVE-2023-25914_f0"
+      },
+      {
+        "id": "C02",
+        "category": "cross_format",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_02_text_5_0_f0"
+      },
+      {
+        "id": "C03",
+        "category": "cross_format",
+        "hit": true,
+        "rank": 1,
+        "top1": "kev_CVE-2026-132224_f1"
+      },
+      {
+        "id": "C04",
+        "category": "cross_format",
+        "hit": true,
+        "rank": 1,
+        "top1": "docx_synthetic_report_01_text_5_0_f0"
+      }
+    ]
+  }
+}
