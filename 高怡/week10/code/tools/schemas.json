@@ -1,0 +1,344 @@
+{
+  "version": "1.0",
+  "description": "所有工具的 schema 集中定义。registry 启动时从这里加载。",
+  "tools": [
+    {
+      "name": "fund_recommend",
+      "display_name": "基金检索",
+      "description": "根据用户的投资需求、风险偏好、目标收益等条件，从基金池中检索并返回最合适的基金。当用户想'找基金''推荐基金''筛选基金'时调用此工具。返回基金代码、名称、类型、规模、公司等关键字段，后续查询详细信息需要先拿到基金代码。",
+      "impl_type": "http_service",
+      "service_endpoint": "http://127.0.0.1:8000/api/search_top",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "用户的基金需求描述，例如「推荐一只低风险的债券基金」「我想买新能源主题的基金」"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "按匹配度从高到低排序的基金列表"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_detail",
+      "display_name": "基金详细信息",
+      "description": "查询单只基金的详细基础信息，包括基金名称、类型、成立时间、规模、基金公司、基金经理、托管银行、投资策略、业绩比较基准等，同时返回最新的单位净值、净值日期、日增长率、各周期收益率。需要先知道基金代码（6 位数字）。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_individual_basic_info_xq",
+        "fund_info_index_em"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码，例如 '000001'。可以先通过 fund_recommend 获取基金代码。"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金基础信息（键值对）和净值收益率数据"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_nav_estimate",
+      "display_name": "基金净值估算",
+      "description": "查询单只基金的最新净值估算值（单位净值、净值日期、日增长率）。只覆盖指数型基金，非指数型基金可能查不到。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_info_index_em"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "净值和估算数据"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_achievement",
+      "display_name": "基金业绩",
+      "description": "查询单只基金的历史业绩表现，包括各周期（年度/季度/月度）的区间收益率、最大回撤、同类排名。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_individual_achievement_xq"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金历史业绩数据"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_holding",
+      "display_name": "基金持仓",
+      "description": "查询单只基金在某一年度的持仓明细，包括持仓股票代码、名称、占净值比例、持仓市值、所属季度。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_portfolio_hold_em"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          },
+          "date": {
+            "type": "string",
+            "description": "年份，例如 '2024'。默认当前年份。",
+            "default": "2024"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金持仓明细"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_announcement",
+      "display_name": "基金公告",
+      "description": "查询单只基金的公告历史，包含三类：分红公告（分红日期/金额/方式）、定期报告公告（年报/半年报/季报）、人事变更公告（基金经理/高管任免）。返回结果按公告日期降序排列，并带 category 字段区分公告类型。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_announcement_dividend_em",
+        "fund_announcement_report_em",
+        "fund_announcement_personnel_em"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "合并后的公告列表，带 category 区分类型"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_analysis",
+      "display_name": "基金数据分析",
+      "description": "查询单只基金的综合风险收益分析指标，包括较同类风险收益比、较同类抗风险波动、年化波动率、年化夏普比率、最大回撤。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_individual_analysis_xq"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金风险收益分析指标"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "financial_report_query",
+      "display_name": "财报混合检索",
+      "description": "检索 15 家 A 股上市公司、共 60 份财报（年度/半年度/一季/三季）的原文，返回带页码的段落块与表格块。\n\n【何时用】问到某公司的：营收/净利润/毛利率/现金流等财务指标、分季度数据、主要会计数据、股东结构与前十大股东、研发投入、主营业务与业务进展、风险因素、审计意见、分红方案——这些都在财报里，直接调本工具，不要凭记忆回答。\n\n【何时不用】股价/市盈率/市值/当日涨跌等行情数据、未来业绩预测、买卖建议——这些不在财报里，本工具查不到；也不是用来查基金净值、基金持仓的工具。\n\n【参数】company 传公司简称（如「中国神华」）或 6 位代码（如「601088」），强烈建议填，能大幅提高精度；year 传报告年份。一次查询只覆盖一份报告，跨年对比（2024 与 2025 营收）必须分多次调用，不要指望一次查两家。\n\n【返回值】按 RRF 分数排序的 top_k 个块，每块带 company / year / report_type / page_start / page_end / chunk_type 和原文。回答时请用 page_start 标注页码，例如「中国神华 2025 年报 第87页」。\n\n【空结果】只覆盖这 15 家公司及其已入库报告期。返回 0 条通常意味着该公司或该报告期不在语料内，应如实说明查不到，不要换成别的公司或年份硬凑，也不要改用记忆作答。",
+      "impl_type": "local",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索关键词或自然语言问题，例如\"中国神华2025年营业收入\"、\"宁德时代控股股东\""
+          },
+          "company": {
+            "type": "string",
+            "description": "公司简称（如\"中国神华\"\"宁德时代\"）或6位股票代码（如\"601088\"\"300750\"）。可选，但强烈建议指定以提高精度。"
+          },
+          "year": {
+            "type": "integer",
+            "description": "报告年份，如2025。可选。"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "annual",
+              "semi",
+              "q1",
+              "q3"
+            ],
+            "description": "报告类型：annual=年度报告, semi=半年度报告, q1=第一季度报告, q3=第三季度报告。可选。"
+          },
+          "chunk_type": {
+            "type": "string",
+            "enum": [
+              "title",
+              "paragraph",
+              "table"
+            ],
+            "description": "只检索某类chunk：title=标题, paragraph=正文段落, table=表格。可选，不填则三类都召回。"
+          },
+          "top_k": {
+            "type": "integer",
+            "description": "返回条数，默认10。建议5-10；同一数字常散落在主表、分季度、管理层讨论、附注等多页，一次多取几条比反复重试更省步数。",
+            "default": 10
+          },
+          "search_mode": {
+            "type": "string",
+            "enum": [
+              "hybrid",
+              "vector",
+              "bm25"
+            ],
+            "description": "检索模式：hybrid=向量+BM25双路RRF融合(默认)，vector=仅向量语义检索，bm25=仅BM25关键词匹配。一般用默认hybrid即可，需要精确关键词匹配时选bm25。",
+            "default": "hybrid"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "按RRF融合分数排序的财报chunk列表，每条含内容、来源、页码、分数等。"
+      },
+      "format_content": true,
+      "truncate_records": false,
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "web_search",
+      "display_name": "联网检索",
+      "description": "联网检索公开信息：公司财报与公告、经营数据、行业政策、新闻资讯、市场行情。返回若干条检索结果的摘要片段和来源链接（不含网页正文）。查询里尽量带公司全称或股票代码、报告期。摘要里缺关键数字时，换关键词再检索一次，不要凭记忆补全。",
+      "impl_type": "web_service",
+      "agents": {
+        "web": [
+          "function_call"
+        ]
+      },
+      "format_content": true,
+      "truncate_records": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索语句，一句话，包含主体、指标和时间范围"
+          },
+          "count": {
+            "type": "integer",
+            "description": "希望返回的条数，默认 12",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "检索结果列表：标题、URL、摘要、站点、发布时间"
+      }
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "version": "1.0",
+  "description": "所有工具的 schema 集中定义。registry 启动时从这里加载。",
+  "tools": [
+    {
+      "name": "fund_recommend",
+      "display_name": "基金检索",
+      "description": "根据用户的投资需求、风险偏好、目标收益等条件，从基金池中检索并返回最合适的基金。当用户想'找基金''推荐基金''筛选基金'时调用此工具。返回基金代码、名称、类型、规模、公司等关键字段，后续查询详细信息需要先拿到基金代码。",
+      "impl_type": "http_service",
+      "service_endpoint": "http://127.0.0.1:8000/api/search_top",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "用户的基金需求描述，例如「推荐一只低风险的债券基金」「我想买新能源主题的基金」"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "按匹配度从高到低排序的基金列表"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_detail",
+      "display_name": "基金详细信息",
+      "description": "查询单只基金的详细基础信息，包括基金名称、类型、成立时间、规模、基金公司、基金经理、托管银行、投资策略、业绩比较基准等，同时返回最新的单位净值、净值日期、日增长率、各周期收益率。需要先知道基金代码（6 位数字）。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_individual_basic_info_xq",
+        "fund_info_index_em"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码，例如 '000001'。可以先通过 fund_recommend 获取基金代码。"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金基础信息（键值对）和净值收益率数据"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_nav_estimate",
+      "display_name": "基金净值估算",
+      "description": "查询单只基金的最新净值估算值（单位净值、净值日期、日增长率）。只覆盖指数型基金，非指数型基金可能查不到。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_info_index_em"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "净值和估算数据"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_achievement",
+      "display_name": "基金业绩",
+      "description": "查询单只基金的历史业绩表现，包括各周期（年度/季度/月度）的区间收益率、最大回撤、同类排名。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_individual_achievement_xq"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金历史业绩数据"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_holding",
+      "display_name": "基金持仓",
+      "description": "查询单只基金在某一年度的持仓明细，包括持仓股票代码、名称、占净值比例、持仓市值、所属季度。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_portfolio_hold_em"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          },
+          "date": {
+            "type": "string",
+            "description": "年份，例如 '2024'。默认当前年份。",
+            "default": "2024"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金持仓明细"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_announcement",
+      "display_name": "基金公告",
+      "description": "查询单只基金的公告历史，包含三类：分红公告（分红日期/金额/方式）、定期报告公告（年报/半年报/季报）、人事变更公告（基金经理/高管任免）。返回结果按公告日期降序排列，并带 category 字段区分公告类型。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_announcement_dividend_em",
+        "fund_announcement_report_em",
+        "fund_announcement_personnel_em"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "合并后的公告列表，带 category 区分类型"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "fund_analysis",
+      "display_name": "基金数据分析",
+      "description": "查询单只基金的综合风险收益分析指标，包括较同类风险收益比、较同类抗风险波动、年化波动率、年化夏普比率、最大回撤。需要先知道基金代码。",
+      "impl_type": "akshare",
+      "ak_funcs": [
+        "fund_individual_analysis_xq"
+      ],
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "6 位基金代码"
+          }
+        },
+        "required": [
+          "symbol"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "基金风险收益分析指标"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "financial_report_query",
+      "display_name": "财报混合检索",
+      "description": "检索 15 家 A 股上市公司、共 60 份财报（年度/半年度/一季/三季）的原文，返回带页码的段落块与表格块。\n\n【何时用】问到某公司的：营收/净利润/毛利率/现金流等财务指标、分季度数据、主要会计数据、股东结构与前十大股东、研发投入、主营业务与业务进展、风险因素、审计意见、分红方案——这些都在财报里，直接调本工具，不要凭记忆回答。\n\n【何时不用】股价/市盈率/市值/当日涨跌等行情数据、未来业绩预测、买卖建议——这些不在财报里，本工具查不到；也不是用来查基金净值、基金持仓的工具。\n\n【参数】company 传公司简称（如「中国神华」）或 6 位代码（如「601088」），强烈建议填，能大幅提高精度；year 传报告年份。一次查询只覆盖一份报告，跨年对比（2024 与 2025 营收）必须分多次调用，不要指望一次查两家。\n\n【返回值】按 RRF 分数排序的 top_k 个块，每块带 company / year / report_type / page_start / page_end / chunk_type 和原文。回答时请用 page_start 标注页码，例如「中国神华 2025 年报 第87页」。\n\n【空结果】只覆盖这 15 家公司及其已入库报告期。返回 0 条通常意味着该公司或该报告期不在语料内，应如实说明查不到，不要换成别的公司或年份硬凑，也不要改用记忆作答。",
+      "impl_type": "local",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索关键词或自然语言问题，例如\"中国神华2025年营业收入\"、\"宁德时代控股股东\""
+          },
+          "company": {
+            "type": "string",
+            "description": "公司简称（如\"中国神华\"\"宁德时代\"）或6位股票代码（如\"601088\"\"300750\"）。可选，但强烈建议指定以提高精度。"
+          },
+          "year": {
+            "type": "integer",
+            "description": "报告年份，如2025。可选。"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "annual",
+              "semi",
+              "q1",
+              "q3"
+            ],
+            "description": "报告类型：annual=年度报告, semi=半年度报告, q1=第一季度报告, q3=第三季度报告。可选。"
+          },
+          "chunk_type": {
+            "type": "string",
+            "enum": [
+              "title",
+              "paragraph",
+              "table"
+            ],
+            "description": "只检索某类chunk：title=标题, paragraph=正文段落, table=表格。可选，不填则三类都召回。"
+          },
+          "top_k": {
+            "type": "integer",
+            "description": "返回条数，默认10。建议5-10；同一数字常散落在主表、分季度、管理层讨论、附注等多页，一次多取几条比反复重试更省步数。",
+            "default": 10
+          },
+          "search_mode": {
+            "type": "string",
+            "enum": [
+              "hybrid",
+              "vector",
+              "bm25"
+            ],
+            "description": "检索模式：hybrid=向量+BM25双路RRF融合(默认)，vector=仅向量语义检索，bm25=仅BM25关键词匹配。一般用默认hybrid即可，需要精确关键词匹配时选bm25。",
+            "default": "hybrid"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "按RRF融合分数排序的财报chunk列表，每条含内容、来源、页码、分数等。"
+      },
+      "format_content": true,
+      "truncate_records": false,
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "web_search",
+      "display_name": "联网检索",
+      "description": "联网检索公开信息：公司财报与公告、经营数据、行业政策、新闻资讯、市场行情。返回若干条检索结果的摘要片段和来源链接（不含网页正文）。查询里尽量带公司全称或股票代码、报告期。摘要里缺关键数字时，换关键词再检索一次，不要凭记忆补全。",
+      "impl_type": "web_service",
+      "agents": {
+        "web": [
+          "function_call"
+        ]
+      },
+      "format_content": true,
+      "truncate_records": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索语句，一句话，包含主体、指标和时间范围"
+          },
+          "count": {
+            "type": "integer",
+            "description": "希望返回的条数，默认 12",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "检索结果列表：标题、URL、摘要、站点、发布时间"
+      }
+    },
+    {
+      "name": "fetch_skill_list",
+      "display_name": "技能清单",
+      "description": "列出当前 agent 可用的技能（skill），每条只给 name 和 description。\n\n【何时用】需要领域规范、写作模板、引用格式、操作流程这类「成文指引」时，先调本工具看有哪些技能，再用 read_skill 读全文并按其执行。\n\n【何时不用】查基金数据、查财报原文、查公开信息——这些是数据工具的事，不需要先读技能。\n\n【返回值】name、description、agents；没有技能时返回 count=0，此时直接用工具或已有知识回答，不要编造技能名。",
+      "impl_type": "local",
+      "format_content": true,
+      "truncate_records": false,
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "description": "该 agent 可见的技能列表（name/description/agents）及总数"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ],
+        "web": [
+          "function_call"
+        ]
+      }
+    },
+    {
+      "name": "read_skill",
+      "display_name": "读取技能",
+      "description": "读取某个技能的 SKILL.md 全文（含开头的 name/description）。\n\n【何时用】fetch_skill_list 列出技能后，判断某个技能与本轮任务相关，就读它的全文，再严格按其中的规范执行。\n\n【参数】skill_name 必须是 fetch_skill_list 返回的名字之一；一次只读一个，需要多个技能请分多次调用。\n\n【注意】读到的内容是执行规范，不是数据；技能里的示例数字不能当事实引用。",
+      "impl_type": "local",
+      "format_content": true,
+      "truncate_records": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "skill_name": {
+            "type": "string",
+            "description": "技能名，取自 fetch_skill_list 返回的 name，例如 'fund-report-citation'"
+          }
+        },
+        "required": [
+          "skill_name"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "该技能 SKILL.md 的完整文本"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ],
+        "web": [
+          "function_call"
+        ]
+      }
+    },
+    {
+      "name": "run_skill_script",
+      "display_name": "运行技能脚本",
+      "description": "执行某个技能目录下 scripts/ 里的脚本，把脚本 stdout 原文返回给你。\n\n【何时用】read_skill 读到的 SKILL.md 里写了「运行 scripts/xxx.py」这类步骤时。脚本文件名、参数、口径都只在 SKILL.md 里，照它调用。\n\n【何时不用】没 read_skill 就不要调本工具——你不知道有哪个脚本、该传什么参数，猜出来的调用一般会失败；查基金数据、查财报原文、联网检索都有各自的工具，也不需要绕到技能脚本。\n\n【参数】skill_name 取自 fetch_skill_list；script 只写 scripts/ 下的文件名，不带路径、不带 python 前缀，具体名字见 SKILL.md；args 是命令行参数列表，按 SKILL.md 说明的顺序传，例如 [\"--date\", \"2026-12-21\", \"--limit\", \"10\"]。参数值要取自系统提示词末尾【当前时间】或用户输入，不要自己编日期。\n\n【返回值】脚本的标准输出。失败时返回错误说明：exit_code=2 表示参数不对（按 SKILL.md 改正后重试），其他退出码表示脚本内部/取数失败（重试一次或如实报告没取到）。",
+      "impl_type": "local",
+      "format_content": true,
+      "truncate_records": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "skill_name": {
+            "type": "string",
+            "description": "技能名，取自 fetch_skill_list 返回的 name"
+          },
+          "script": {
+            "type": "string",
+            "description": "scripts/ 下的脚本文件名，只写文件名、不带路径；具体叫什么见该技能 SKILL.md，不要猜。"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "命令行参数列表，按 SKILL.md 说明的顺序传，例如 [\"--date\", \"2026-12-21\", \"--limit\", \"10\"]。没有参数就不传或传空列表。"
+          }
+        },
+        "required": [
+          "skill_name",
+          "script"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "脚本的标准输出文本（失败时是错误说明）"
+      },
+      "agents": {
+        "fund": [
+          "function_call",
+          "cli",
+          "mcp"
+        ]
+      }
+    },
+    {
+      "name": "memory_write",
+      "display_name": "写长期记忆",
+      "description": "写入 / 修改 / 删除本 agent 的跨会话长期记忆（下次对话依然生效，按 agent 各自隔离）。\n\n【何时用】用户明确表达偏好、约束、纠正时记一条 kind=\"preference\"（例如「我不买行业主题基金」）；用户提到以后还会用到的事实、约定、结论时记一条 kind=\"note\"。preference 每轮都会自动进入系统提示词，note 按问题相关度召回。\n\n【何时不用】能从工具查到的数据（净值、持仓、公告、新闻）不要记——下次查得到，记下来反而会过期误导；一次性的寒暄、心情、无关闲聊也不要记。\n\n【写法】一次只记一条事实，用一句完整的话写清楚主体和条件（「用户只买沪深300指数基金，不接受行业主题基金」），不要写成关键词堆砌。\n\n【改和删】先拿到 id（系统提示词里【长期记忆】每条都带 [id]，或用 memory_search 查），再 op=\"update\" 改 text / op=\"delete\" 删除；不要用一条新记忆去「覆盖」旧记忆。\n\n【返回值】被写入或被改动的记忆（含 id、kind、text、created_at、updated_at）和当前记忆总条数。",
+      "impl_type": "local",
+      "truncate_records": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "append",
+              "update",
+              "delete"
+            ],
+            "description": "操作类型：append=新增一条，update=按 id 修改，delete=按 id 删除。默认 append。",
+            "default": "append"
+          },
+          "text": {
+            "type": "string",
+            "description": "记忆正文，一句完整的话。append 时必填；update 时传新正文（不传则保持原文）。delete 时忽略。"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "preference",
+              "note"
+            ],
+            "description": "记忆类型：preference=长期偏好/约束（每轮无条件注入系统提示词），note=一般记录（按本轮问题召回）。默认 note。",
+            "default": "note"
+          },
+          "id": {
+            "type": "string",
+            "description": "记忆 id，update 和 delete 必填。是 8 位短串（如 \"9f3c1a7b\"），原样复制，不要自己编。取自系统提示词【长期记忆】里的 [id]，或 memory_search 的返回。"
+          }
+        },
+        "required": [
+          "op"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "description": "被写入/改动的记忆条目与记忆总条数"
+      },
+      "agents": {
+        "fund": [
+          "function_call"
+        ]
+      }
+    },
+    {
+      "name": "memory_search",
+      "display_name": "检索长期记忆",
+      "description": "在本 agent 的长期记忆里按关键词检索（中文两字一组做 BM25 匹配，查的是记忆正文）。\n\n【何时用】用户说「我之前说过」「上次聊到的」这类指向过去的说法；系统提示词里【长期记忆】只给了摘要性的一行、需要看清楚来龙去脉；要 memory_write 的 update/delete 但不知道 id。\n\n【何时不用】本轮问题与历史无关、只是想查行情/财报/新闻——那些用数据工具；偏好类记忆每轮已经自动注入，不用为它专门搜一次。\n\n【参数】query 传一句短查询（如「红利低波」「招商白酒」），不要整段复制用户原话；top_k 默认 5。query 留空则按最近更新时间返回最新几条。\n\n【返回值】命中的记忆列表（id、kind、created_at、updated_at、text、score），没有命中时 returned=0 并附说明。",
+      "impl_type": "local",
+      "truncate_records": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索关键词，一句短查询即可（如「红利低波」「000001」）。留空则返回最近更新的几条。"
+          },
+          "top_k": {
+            "type": "integer",
+            "description": "返回条数，默认 5，范围 1~20。",
+            "default": 5
+          }
+        },
+        "required": []
+      },
+      "returns": {
+        "type": "object",
+        "description": "命中的记忆条目列表与总数"
+      },
+      "agents": {
+        "fund": [
+          "function_call"
+        ]
+      }
+    },
+    {
+      "name": "session_search",
+      "display_name": "检索历史会话",
+      "description": "在本 agent 与该用户的历史会话里按关键词检索（中文两字一组做 BM25 匹配，查的是每一轮的「你的提问 + 你的回答」）。\n\n【何时用】用户说「上次」「之前聊过」「我上次问的那个」这类指向过去对话的说法，而要回忆的内容不在本轮上下文里；系统提示词【历史会话】只给了摘要或明确说「另有 N 轮与本轮不相关」，需要自己去找；用户要求回看某段对话的结论。\n\n【何时不用】用户偏好这类长期事实用 memory_search；行情、净值、持仓、公告、新闻用各自的数据工具（历史会话里的数字已经过期，不能当数据用）。\n\n【参数】query 传一句短查询（如「红利低波」「上次那只债基」），不要整段复制用户原话；top_k 默认 5；session_id 留空表示跨全部会话检索。query 留空则按时间倒序返回最近几轮。\n\n【工具调用档案】返回的轮次默认只给问答文本，不含工具调用；如果要知道某一轮到底调了哪些工具、带了什么参数（例如想复用上次的筛选条件），把 include_tools 传 true，该轮会附上 tool_calls（工具名、参数、成败）。\n\n【返回值】命中的轮次列表（session_id、turn_index、created_at、query、answer、score，可选 tool_calls）与可召回总轮数；answer 过长会截断标注。",
+      "impl_type": "local",
+      "truncate_records": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "检索关键词，一句短查询即可（如「红利低波」「上次那只债基」）。留空则返回最近几轮。"
+          },
+          "top_k": {
+            "type": "integer",
+            "description": "返回条数，默认 5，范围 1~20。",
+            "default": 5
+          },
+          "session_id": {
+            "type": "string",
+            "description": "只在指定会话内检索（会话 id 见系统提示词【历史会话】或本工具返回）。留空表示跨全部会话。"
+          },
+          "include_tools": {
+            "type": "boolean",
+            "description": "是否附带该轮的工具调用档案（tool_calls：工具名、参数、成败）。默认 false；需要复用上一轮的调用参数时传 true。",
+            "default": false
+          }
+        },
+        "required": []
+      },
+      "returns": {
+        "type": "object",
+        "description": "命中的历史轮次列表与可召回总轮数"
+      },
+      "agents": {
+        "fund": [
+          "function_call"
+        ]
+      }
+    }
+  ]
+}
