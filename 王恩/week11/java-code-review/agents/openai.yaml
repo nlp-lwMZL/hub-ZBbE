@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java 代码审查"
+  short_description: "用中文审查 Java 代码，按严重程度列出问题、修复建议和回归测试"
+  default_prompt: "请用 $java-code-review 审查当前未提交的 Java 变更，说明问题的触发条件、影响、修复建议和验证方法。"
