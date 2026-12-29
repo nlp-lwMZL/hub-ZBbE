@@ -1,0 +1,83 @@
+== ripgrep migration self-check ==
+mode: before
+rg: /d/workspace/nlp_study/徐鹏/week12/task/30_verify/tools/ripgrep-13.0.0/extracted/ripgrep-13.0.0-x86_64-pc-windows-msvc/rg.exe
+version: ripgrep 13.0.0 (rev af6b6c543b)
+
+### B-01 before: -C1 -A2 on 13.0.0
+$ rg --no-config --color never -C1 -A2 alpha context.txt
+[exit] 0
+[stdout]
+line1 alpha A
+line2
+line3
+--
+line5 alpha B
+line6
+line7
+[stderr]
+(empty)
+PASS: B-01 before (exit=0)
+PASS: B-01 before (stderr 为空)
+PASS: B-01 before: -A2 压过 -C1，无 line4 (stdout 精确匹配)
+
+### S-01 before: --no-line-number -p on 13.0.0
+$ rg --no-config --no-line-number -p --color never alpha pretty.txt
+[exit] 0
+[stdout]
+alpha first
+alpha second
+[stderr]
+(empty)
+PASS: S-01 before (exit=0)
+PASS: S-01 before (stderr 为空)
+PASS: S-01 before: -p 未覆盖 --no-line-number，无行号 (stdout 精确匹配)
+
+### I-01 before: --max-depth 1 on 13.0.0
+$ rg --no-config --color never --max-depth 1 alpha depth
+[exit] 0
+[stdout]
+depth\top.txt:alpha top
+[stderr]
+(empty)
+PASS: I-01 before (exit=0)
+PASS: I-01 before (stderr 为空)
+PASS: I-01 before: 只搜直接子文件 (stdout 精确匹配)
+
+### S-02 before: --no-ignore-dot on 13.0.0
+$ rg --no-config --color never --no-ignore-dot --sort path -l alpha dotdemo
+[exit] 0
+[stdout]
+dotdemo\ignored-by-dot.txt
+dotdemo\visible.txt
+[stderr]
+(empty)
+PASS: S-02 before (exit=0)
+PASS: S-02 before (stderr 为空)
+PASS: S-02 before: .rgignore 仍生效，ignored-by-rg 被排除 (stdout 精确匹配)
+
+### S-03 before: --trim -M 10 on 13.0.0
+$ rg --no-config --color never --trim -M 10 alpha long.txt
+[exit] 0
+[stdout]
+[Omitted long matching line]
+[stderr]
+(empty)
+PASS: S-03 before (exit=0)
+PASS: S-03 before (stderr 为空)
+PASS: S-03 before: 先按未 trim 的宽度省略 (stdout 精确匹配)
+
+### S-04 before: --no-ignore --ignore-vcs on 13.0.0
+$ rg --no-config --color never --no-ignore --ignore-vcs --sort path -l alpha gitdemo
+[exit] 0
+[stdout]
+gitdemo\dotignored.txt
+gitdemo\gitignored.txt
+gitdemo\keep.txt
+gitdemo\rgignored.txt
+[stderr]
+(empty)
+PASS: S-04 before (exit=0)
+PASS: S-04 before (stderr 为空)
+PASS: S-04 before: .gitignore 被压住，四文件全出现 (stdout 精确匹配)
+
+== summary: 18 passed, 0 failed (mode=before) ==

@@ -1,0 +1,209 @@
+== ripgrep migration self-check ==
+mode: after
+rg: /d/workspace/nlp_study/徐鹏/week12/task/30_verify/tools/ripgrep-13.0.0/extracted/ripgrep-13.0.0-x86_64-pc-windows-msvc/rg.exe
+version: ripgrep 13.0.0 (rev af6b6c543b)
+
+### A1 after: 显式 -B1 -A2（指南 4.1）
+$ rg --no-config --color never -B1 -A2 alpha context.txt
+[exit] 0
+[stdout]
+line1 alpha A
+line2
+line3
+line4
+line5 alpha B
+line6
+line7
+[stderr]
+(empty)
+PASS: A1 after (exit=0)
+PASS: A1 after (stderr 为空)
+PASS: A1 after: 1 行前文 + 2 行后文 (stdout 精确匹配)
+
+### A1-alt1: 保持旧输出的 -A2
+$ rg --no-config --color never -A2 alpha context.txt
+[exit] 0
+[stdout]
+line1 alpha A
+line2
+line3
+--
+line5 alpha B
+line6
+line7
+[stderr]
+(empty)
+PASS: A1-alt1 (exit=0)
+PASS: A1-alt1: 只要后 2 行 (stdout 精确匹配)
+
+### A1-alt2: 原混写 -C1 -A2 在 14.1.1 的新语义
+$ rg --no-config --color never -C1 -A2 alpha context.txt
+[exit] 0
+[stdout]
+line1 alpha A
+line2
+line3
+--
+line5 alpha B
+line6
+line7
+[stderr]
+(empty)
+PASS: A1-alt2 (exit=0)
+FAIL: A1-alt2: 现在等价于 -B1 -A2 (stdout 不符合预期)
+--- expected ---
+line1 alpha A
+line2
+line3
+line4
+line5 alpha B
+line6
+line7
+--- actual ---
+line1 alpha A
+line2
+line3
+--
+line5 alpha B
+line6
+line7
+
+### A2 after: 仅保留 -p --color never（指南 4.2）
+$ rg --no-config -p --color never alpha pretty.txt
+[exit] 0
+[stdout]
+1:alpha first
+3:alpha second
+[stderr]
+(empty)
+PASS: A2 after (exit=0)
+PASS: A2 after (stderr 为空)
+PASS: A2 after: 有行号且无 ANSI 颜色 (stdout 精确匹配)
+
+### A2-alt1: -p 后显式关行号
+$ rg --no-config -p --color never --no-line-number alpha pretty.txt
+[exit] 0
+[stdout]
+alpha first
+alpha second
+[stderr]
+(empty)
+PASS: A2-alt1 (exit=0)
+PASS: A2-alt1: 要无行号就把 --no-line-number 放 -p 后 (stdout 精确匹配)
+
+### A2-alt2: 原顺序 --no-line-number -p 在 14.1.1 的结果
+$ rg --no-config --no-line-number -p --color never alpha pretty.txt
+[exit] 0
+[stdout]
+alpha first
+alpha second
+[stderr]
+(empty)
+PASS: A2-alt2 (exit=0)
+FAIL: A2-alt2: 后出现的 -p 生效，现在有行号 (stdout 不符合预期)
+--- expected ---
+1:alpha first
+3:alpha second
+--- actual ---
+alpha first
+alpha second
+
+### A3 after: -d 1（指南 4.3）
+$ rg --no-config --color never -d 1 alpha depth
+[exit] 2
+[stdout]
+(empty)
+[stderr]
+error: Found argument '-d' which wasn't expected, or isn't valid in this context
+
+USAGE:
+    
+    rg [OPTIONS] PATTERN [PATH ...]
+    rg [OPTIONS] -e PATTERN ... [PATH ...]
+    rg [OPTIONS] -f PATTERNFILE ... [PATH ...]
+    rg [OPTIONS] --files [PATH ...]
+    rg [OPTIONS] --type-list
+    command | rg [OPTIONS] PATTERN
+    rg [OPTIONS] --help
+    rg [OPTIONS] --version
+
+For more information try --help
+FAIL: A3 after (exit=2, expected 0)
+FAIL: A3 after (stderr 非空)
+FAIL: A3 after: 输出与旧版 --max-depth 1 相同 (stdout 不符合预期)
+--- expected ---
+depth/top.txt:alpha top
+--- actual ---
+
+
+### A4 after: --no-ignore-dot（指南 4.4）
+$ rg --no-config --color never --no-ignore-dot --sort path -l alpha dotdemo
+[exit] 0
+[stdout]
+dotdemo\ignored-by-dot.txt
+dotdemo\visible.txt
+[stderr]
+(empty)
+PASS: A4 after (exit=0)
+PASS: A4 after (stderr 为空)
+FAIL: A4 after: .ignore 与 .rgignore 都不再生效 (stdout 不符合预期)
+--- expected ---
+dotdemo/ignored-by-dot.txt
+dotdemo/ignored-by-rg.txt
+dotdemo/visible.txt
+--- actual ---
+dotdemo/ignored-by-dot.txt
+dotdemo/visible.txt
+
+### A5 after: --trim -M 10（指南 4.5）
+$ rg --no-config --color never --trim -M 10 alpha long.txt
+[exit] 0
+[stdout]
+[Omitted long matching line]
+[stderr]
+(empty)
+PASS: A5 after (exit=0)
+PASS: A5 after (stderr 为空)
+FAIL: A5 after: trim 后只有 5 列，不再省略 (stdout 不符合预期)
+--- expected ---
+alpha
+--- actual ---
+[Omitted long matching line]
+
+### A6 after: --no-ignore --ignore-vcs（指南 4.6）
+$ rg --no-config --color never --no-ignore --ignore-vcs --sort path -l alpha gitdemo
+[exit] 0
+[stdout]
+gitdemo\dotignored.txt
+gitdemo\gitignored.txt
+gitdemo\keep.txt
+gitdemo\rgignored.txt
+[stderr]
+(empty)
+PASS: A6 after (exit=0)
+PASS: A6 after (stderr 为空)
+FAIL: A6 after: .gitignore 生效，.ignore/.rgignore 仍停用 (stdout 不符合预期)
+--- expected ---
+gitdemo/dotignored.txt
+gitdemo/keep.txt
+gitdemo/rgignored.txt
+--- actual ---
+gitdemo/dotignored.txt
+gitdemo/gitignored.txt
+gitdemo/keep.txt
+gitdemo/rgignored.txt
+
+### A6-alt: 只写 --no-ignore，所有 ignore 规则都停用
+$ rg --no-config --color never --no-ignore --sort path -l alpha gitdemo
+[exit] 0
+[stdout]
+gitdemo\dotignored.txt
+gitdemo\gitignored.txt
+gitdemo\keep.txt
+gitdemo\rgignored.txt
+[stderr]
+(empty)
+PASS: A6-alt (exit=0)
+PASS: A6-alt: 四个文件都出现 (stdout 精确匹配)
+
+== summary: 20 passed, 8 failed (mode=after) ==
