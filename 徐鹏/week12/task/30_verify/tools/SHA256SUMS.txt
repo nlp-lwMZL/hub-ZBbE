@@ -1,0 +1,18 @@
+# ripgrep 官方 Windows x86_64 MSVC 二进制，验证实际使用版本
+# 校验命令（项目根目录）：sha256sum task/30_verify/tools/...（Git Bash）
+# 本次运行环境：Windows 10/11，Git Bash；os.name=nt
+
+# v13.0.0：来自官方 release 资产
+# https://github.com/BurntSushi/ripgrep/releases/download/13.0.0/ripgrep-13.0.0-x86_64-pc-windows-msvc.zip
+a47ace6f654c5ffa236792fc3ee3fefd9c7e88e026928b44da801acb72124aa8  ripgrep-13.0.0/ripgrep-13.0.0-x86_64-pc-windows-msvc.zip
+ab5595a4f7a6b918cece0e7e22ebc883ead6163948571419a1dd5cd3c7f37972  ripgrep-13.0.0/extracted/ripgrep-13.0.0-x86_64-pc-windows-msvc/rg.exe
+
+# v14.1.1：本机 Scoop 缓存中的官方 zip（下载后未修改）
+# https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-x86_64-pc-windows-msvc.zip
+# 缓存文件名为 Scoop 规范化后的 ripgrep#14.1.1#0efe08a.zip；其大小 2,058,893 与 release API 一致
+d0f534024c42afd6cb4d38907c25cd2b249b79bbe6cc1dbee8e3e37c2b6e25a1  ripgrep-14.1.1/ripgrep-14.1.1-x86_64-pc-windows-msvc.zip
+f162b54de2adfc72d78adb1dbada2dedda111ae0a5e2f6e9500f4f909664c5d2  ripgrep-14.1.1/rg.exe
+
+# 版本首行（实际执行 --version 得到）
+# ripgrep 13.0.0 (rev af6b6c543b)
+# ripgrep 14.1.1 (rev 4649aa9700)
