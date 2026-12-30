@@ -1,0 +1,77 @@
+
+======================================================================
+Q1 单事实: account_id 70388657 最近 10 场打得怎么样
+======================================================================
+WARNING opendota: 总预算用尽，放弃 /players/70388657/recentMatches（已试 3 次）
+ERROR react_loop: 工具 player_overview 执行失败
+Traceback (most recent call last):
+  File "D:\project\week15 graph与LLM\dota2_qa\src\react_loop.py", line 224, in _exec_tool
+    return str(fn(action_input, shared_state=shared_state))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\tools.py", line 219, in player_overview
+    rm = od.recent_matches(aid, 10)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 559, in recent_matches
+    raw = api_get(f"/players/{account_id}/recentMatches") or []
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 193, in api_get
+    data, attempts = _request(path, params, timeout, tries, deadline)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 165, in _request
+    raise last
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 125, in _request
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1361, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1264, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1116, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+动作序列: ['player_overview', 'player_heroes', 'player_overview', 'Final Answer']
+派发 0 次 / 子 agent 0 个 / 用时 102.9s / 报告 1258 字
+报告开头: ## hoho（account_id 70388657）近 10 场战绩
+
+**结论：6 胜 4 负，胜率 60%**，整体状态不错，但输赢分化明显——赢的局多是高参团、高 GPM 的碾压局，输的局里有两场是明显崩盘（Sven 0/7/1、Earthshaker 4/4/3）。
+
+### 近 10 场明细（来源：player_overview）
+
+| 英雄 ...
+
+======================================================================
+汇总
+======================================================================
+问题          派发    期望    子agent  字数     秒      动作
+Q1 单事实      False False 0       1258   102.9  OK player_overview|player_heroes|player_overview|Final Answer
+
+不一致: 0 / 1

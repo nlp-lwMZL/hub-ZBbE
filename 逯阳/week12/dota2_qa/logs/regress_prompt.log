@@ -1,0 +1,220 @@
+
+======================================================================
+Q1 单事实: account_id 70388657 最近 10 场打得怎么样
+======================================================================
+WARNING opendota: 总预算用尽，放弃 /players/70388657/heroes（已试 4 次）
+ERROR react_loop: 工具 player_overview 执行失败
+Traceback (most recent call last):
+  File "D:\project\week15 graph与LLM\dota2_qa\src\react_loop.py", line 224, in _exec_tool
+    return str(fn(action_input, shared_state=shared_state))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\tools.py", line 202, in player_overview
+    pool = [h for h in od.player_heroes(aid) if h["games"] > 0]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 540, in player_heroes
+    raw = api_get(f"/players/{account_id}/heroes") or []
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 193, in api_get
+    data, attempts = _request(path, params, timeout, tries, deadline)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 165, in _request
+    raise last
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 126, in _request
+    raw = resp.read()
+          ^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 488, in read
+    return self._read_chunked(amt)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 627, in _read_chunked
+    value.append(self._safe_read(chunk_left))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 667, in _safe_read
+    data = self.fp.read(cursize)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1264, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1116, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+WARNING opendota: 总预算用尽，放弃 /players/70388657/heroes（已试 4 次）
+ERROR react_loop: 工具 player_overview 执行失败
+Traceback (most recent call last):
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1141, in _send_output
+    self.send(msg)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1085, in send
+    self.connect()
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1527, in connect
+    self.sock = self._context.wrap_socket(self.sock,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1054, in _create
+    self.do_handshake()
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1332, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:993: The handshake operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\project\week15 graph与LLM\dota2_qa\src\react_loop.py", line 224, in _exec_tool
+    return str(fn(action_input, shared_state=shared_state))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\tools.py", line 202, in player_overview
+    pool = [h for h in od.player_heroes(aid) if h["games"] > 0]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 540, in player_heroes
+    raw = api_get(f"/players/{account_id}/heroes") or []
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 193, in api_get
+    data, attempts = _request(path, params, timeout, tries, deadline)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 165, in _request
+    raise last
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 125, in _request
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error _ssl.c:993: The handshake operation timed out>
+WARNING opendota: 总预算用尽，放弃 /players/70388657/recentMatches（已试 4 次）
+ERROR react_loop: 工具 player_overview 执行失败
+Traceback (most recent call last):
+  File "D:\project\week15 graph与LLM\dota2_qa\src\react_loop.py", line 224, in _exec_tool
+    return str(fn(action_input, shared_state=shared_state))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\tools.py", line 219, in player_overview
+    rm = od.recent_matches(aid, 10)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 559, in recent_matches
+    raw = api_get(f"/players/{account_id}/recentMatches") or []
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 193, in api_get
+    data, attempts = _request(path, params, timeout, tries, deadline)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 165, in _request
+    raise last
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 125, in _request
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1361, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1264, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1116, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+动作序列: ['player_overview', 'player_overview', 'player_overview', 'Final Answer']
+派发 0 次 / 子 agent 0 个 / 用时 206.3s / 报告 617 字
+报告开头: 抱歉，这次没能查到数据。
+
+**查询失败说明**
+- 目标：account_id `70388657` 的近 10 场战绩
+- 工具：`player_overview`
+- 结果：连续 3 次调用全部失败，错误分别为
+  1. `TimeoutError: The read operation timed out`
+  2. `URLError: <urlo...
+
+======================================================================
+Q2 推荐: 帮我看看 account_id 70388657 适合玩什么英雄，推荐几个
+======================================================================
+动作序列: ['recommend_heroes', 'dispatch_subagents', 'Final Answer']
+派发 1 次 / 子 agent 4 个 / 用时 23.7s / 报告 1345 字
+并行统计: [{'n_subagents': 4, 'wall_clock': 17.79, 'serial_sum': 34.31, 'speedup': 1.93}]
+报告开头: ## 推荐结论（account_id 70388657）
+
+综合个人胜率、版本胜率与对位关系，优先练这 3 个：
+
+| 优先级 | 英雄 | 场次 | 个人胜率 | 版本胜率 | 综合分 | 相对版本 |
+|---|---|---|---|---|---|---|
+| ⭐⭐⭐ | **Wraith King** | 31 | 67.74% | 55.21% ...
+
+======================================================================
+Q3 多玩家: AME 和 m1cke 最近在玩什么英雄，版本热门是谁
+======================================================================
+动作序列: ['resolve_player', 'resolve_player', 'dispatch_subagents', 'Final Answer']
+派发 1 次 / 子 agent 3 个 / 用时 91.9s / 报告 2092 字
+并行统计: [{'n_subagents': 3, 'wall_clock': 33.27, 'serial_sum': 51.92, 'speedup': 1.56}]
+报告开头: ## 结论先行
+
+- **Ame（Xtreme Gaming，account_id 898754153）**：核心是敏捷大核，Morphling、Monkey King、Terrorblade 场次最多，且 Morphling（71.33%）、Monkey King（76.61%）个人胜率极高。
+- **m1CKe（Team Liquid，account_i...
+
+======================================================================
+Q4 换说法: Dendi 和 SumaiL 谁的英雄池更深，顺手看下当前版本什么英雄强势
+======================================================================
+动作序列: ['resolve_player', 'resolve_player', 'dispatch_subagents', 'Final Answer']
+派发 1 次 / 子 agent 3 个 / 用时 71.9s / 报告 2557 字
+并行统计: [{'n_subagents': 3, 'wall_clock': 20.88, 'serial_sum': 32.56, 'speedup': 1.56}]
+报告开头: ## 结论先行
+
+**英雄池深度：两人几乎打平，但"深"的方式不同。** Dendi 用过的英雄数 123 个、总场次 22,257 场；SumaiL 用过 124 个、总场次 9,568 场（均来自 `player_heroes`）。**广度上 SumaiL 多 1 个英雄，基本无差别；但 Dendi 的样本量是 SumaiL 的 2.3 倍，头部英雄的场...
+
+======================================================================
+汇总
+======================================================================
+问题          派发    期望    子agent  字数     秒      动作
+Q1 单事实      False False 0       617    206.3  OK player_overview|player_overview|player_overview|Final Answer
+Q2 推荐       True  True  4       1345   23.7   OK recommend_heroes|dispatch_subagents|Final Answer
+Q3 多玩家      True  True  3       2092   91.9   OK resolve_player|resolve_player|dispatch_subagents|Final Answer
+Q4 换说法      True  True  3       2557   71.9   OK resolve_player|resolve_player|dispatch_subagents|Final Answer
+
+不一致: 0 / 4

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Dota2 问答 · Subagent 并行分析</title>
+<style>
+  :root {
+    --bg:#060912; --panel:rgba(20,30,55,0.55); --panel-solid:#0e1530;
+    --border:rgba(0,212,255,0.18); --cyan:#00d4ff; --blue:#4f8cff;
+    --orange:#ffb020; --green:#2ee6a0; --red:#ff5c7a; --purple:#b4a0ff;
+    --text:#d6e2f5; --muted:#7a8db5;
+  }
+  * { box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei",Calibri,sans-serif; margin:0; color:var(--text);
+         background:linear-gradient(135deg,#060912 0%,#0a1228 50%,#060912 100%);
+         min-height:100vh; }
+  .wrap { max-width:1320px; margin:0 auto; padding:16px; }
+  h1 { margin:0 0 2px; font-size:22px; font-weight:700;
+       background:linear-gradient(90deg,#00d4ff,#4f8cff,#b4a0ff);
+       -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:.5px; }
+  .sub { color:var(--muted); font-size:12px; margin-bottom:12px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px;
+          padding:14px; margin-bottom:12px; backdrop-filter:blur(6px);
+          box-shadow:0 0 24px rgba(0,120,200,0.05) inset, 0 4px 18px rgba(0,0,0,.35); }
+  textarea { width:100%; border:1px solid var(--border); border-radius:7px; padding:10px;
+            font-size:14px; background:rgba(8,14,30,0.7); color:var(--text);
+            font-family:inherit; resize:vertical; }
+  textarea:focus { outline:none; border-color:var(--cyan); box-shadow:0 0 0 2px rgba(0,212,255,.15); }
+  .ctrl { display:flex; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  button { background:linear-gradient(135deg,#1b3a7a,#2a5cd6); color:#fff; border:none;
+           border-radius:6px; padding:7px 15px; cursor:pointer; font-size:13px;
+           box-shadow:0 0 12px rgba(79,140,255,.25); transition:.2s; }
+  button:hover { box-shadow:0 0 18px rgba(0,212,255,.5); transform:translateY(-1px); }
+  button:disabled { background:#2a3354; box-shadow:none; cursor:default; opacity:.6; transform:none; }
+  .ex { background:rgba(20,40,80,.6); border:1px solid var(--border); color:var(--cyan);
+        box-shadow:none; font-size:12px; padding:5px 11px; }
+  .ex:hover { background:rgba(0,90,140,.4); }
+  .spinner { width:14px; height:14px; border:2px solid rgba(0,212,255,.2);
+             border-top:var(--cyan); border-radius:50%; animation:spin .8s linear infinite; display:none; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .grid { display:grid; grid-template-columns: 420px 1fr; gap:12px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns:1fr; } }
+  .nodesel { font-size:11px; color:var(--muted); margin-bottom:8px;
+             display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+  .nodebtn { font-size:11px; padding:3px 9px; margin:2px; border-radius:10px;
+             background:rgba(30,50,90,.5); color:var(--text); border:1px solid transparent;
+             cursor:pointer; box-shadow:none; }
+  .nodebtn.on { background:linear-gradient(135deg,#00d4ff,#4f8cff); color:#06122a;
+                font-weight:700; box-shadow:0 0 10px rgba(0,212,255,.5); }
+  .feed { max-height:600px; overflow-y:auto; padding-right:4px; }
+  .feed::-webkit-scrollbar { width:6px; }
+  .feed::-webkit-scrollbar-thumb { background:rgba(0,212,255,.3); border-radius:3px; }
+  .step { border-left:3px solid var(--blue); background:rgba(10,18,40,.6);
+          margin:6px 0; padding:7px 11px; border-radius:4px; font-size:12px; }
+  .step.main { border-left-color:var(--cyan); }
+  .step.err { border-left-color:var(--red); background:rgba(60,12,24,.5); }
+  .step .nbadge { display:inline-block; font-size:9px; padding:1px 7px; border-radius:8px;
+                  background:rgba(0,212,255,.15); color:var(--cyan); margin-right:6px; }
+  .step.sub .nbadge { background:rgba(79,140,255,.18); color:var(--blue); }
+  .step .thought { color:#9fb4e0; font-style:italic; margin:2px 0; }
+  .step .act { color:var(--orange); font-weight:700; margin:2px 0; }
+  .step .obs { color:#aab8d8; white-space:pre-wrap; word-break:break-word;
+               max-height:150px; overflow-y:auto; background:rgba(4,8,20,.5);
+               padding:4px 6px; border-radius:3px; margin-top:3px;
+               font-family:Consolas,monospace; font-size:11px; }
+  .step .fa { color:var(--green); font-weight:700; }
+  .stats { font-size:12px; color:var(--green); margin-top:8px; padding:6px 10px;
+           background:rgba(46,230,160,.08); border-radius:5px;
+           border:1px solid rgba(46,230,160,.2); line-height:1.7; }
+  .status-tag { font-size:10px; padding:1px 7px; border-radius:8px; margin-left:6px; }
+  .status-running { background:rgba(255,176,32,.18); color:var(--orange); }
+  .status-done { background:rgba(46,230,160,.18); color:var(--green); }
+  .status-failed { background:rgba(255,92,122,.18); color:var(--red); }
+  .errbar { display:none; margin-top:10px; padding:9px 12px; border-radius:6px;
+            background:rgba(255,92,122,.12); border:1px solid rgba(255,92,122,.4);
+            color:#ffc2ce; font-size:12.5px; line-height:1.6; }
+  .warn { display:none; margin-top:8px; padding:7px 11px; border-radius:6px;
+          background:rgba(255,176,32,.1); border:1px solid rgba(255,176,32,.35);
+          color:#ffd68a; font-size:12px; }
+  .ans { font-size:14px; line-height:1.75; }
+  .ans table.md { border-collapse:collapse; width:100%; margin:10px 0; font-size:12.5px; }
+  .ans table.md th { background:rgba(0,120,200,.18); color:var(--cyan);
+                     padding:6px 9px; border:1px solid rgba(0,212,255,.2);
+                     text-align:left; font-weight:600; }
+  .ans table.md td { padding:5px 9px; border:1px solid rgba(120,150,200,.15); }
+  .ans table.md tr:nth-child(even) td { background:rgba(255,255,255,.02); }
+  .ans h1,.ans h2,.ans h3,.ans h4 { color:var(--cyan); margin:14px 0 6px;
+                                    font-size:15px; font-weight:700; }
+  .ans h1 { font-size:17px; }
+  .ans pre.code { background:rgba(4,8,20,.7); border:1px solid var(--border);
+                  border-radius:5px; padding:9px 11px; overflow-x:auto;
+                  font-family:Consolas,monospace; font-size:11.5px; color:#a8c8ff; }
+  .ans code { background:rgba(0,120,200,.15); padding:1px 5px; border-radius:3px;
+              font-family:Consolas,monospace; font-size:12px; color:#8fd0ff; }
+  .ans strong { color:#eaf2ff; }
+  .ans ul { margin:6px 0; padding-left:22px; }
+  .ans li { margin:3px 0; }
+  .ans hr { border:none; border-top:1px solid rgba(120,150,200,.2); margin:14px 0; }
+  .chk { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:5px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>▮ Dota2 问答 · Subagent 并行分析</h1>
+  <div class="sub">战绩查询 · 常玩英雄统计 · 全英雄胜率比对与推荐 · 主 agent 自主决定是否派发子调研员</div>
+
+  <div class="card">
+    <textarea id="q" rows="2">帮我看看 account_id 70388657 适合玩什么英雄，推荐几个</textarea>
+    <div class="ctrl">
+      <button id="ask" onclick="ask()">▶ 开始分析</button>
+      <div id="spin" class="spinner"></div>
+      <label class="chk" title="串行执行子 agent，用于对照并行的加速比">
+        <input type="checkbox" id="serial"> 串行对照
+      </label>
+      <span style="font-size:12px;color:var(--muted);margin-left:6px">示例：</span>
+      <span id="examples"></span>
+    </div>
+    <div id="errbar" class="errbar"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:14px;color:var(--cyan)">◆ 分析拓扑</h3>
+      <div id="topo"></div>
+      <div class="stats" id="stats" style="display:none"></div>
+    </div>
+    <div class="card">
+      <div class="nodesel" id="nodesel"></div>
+      <div class="feed" id="feed"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px;font-size:14px;color:var(--cyan)">◆ 分析报告</h3>
+    <div id="warn" class="warn"></div>
+    <div id="ans" class="ans" style="color:var(--muted)">（执行后显示）</div>
+  </div>
+</div>
+
+<script src="/static/viz/topology.js"></script>
+<script>
+let topo = null;
+let allSteps = [];          // 全局有序步骤流
+let traces = {};            // {nodeId: [step]}
+let nodeMeta = {};          // {id: {topic, status}}
+let currentNode = 'all';
+let autoFollow = true;
+let subTopics = {};
+let gotFinal = false;        // 出错时不会收到 final，用它区分「还没到」和「不会到了」
+
+function fill(q) { document.getElementById('q').value = q; }
+
+/* ── 极简 Markdown 渲染：**先转义，再套格式** ────────────────────────────────
+ * 顺序很重要：先把 < > & 转成实体，后面所有替换都只产生我们自己的标签，
+ * 所以模型输出里即使带 <script> 也只会显示成文字。
+ * 不支持完整 Markdown 语法，只覆盖模型实际会用的几种（标题/表格/粗体/列表/代码）。 */
+function mdToHtml(src) {
+  if (!src) return '';
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let text = esc(src);
+
+  // 1) 代码块先摘出来，避免里面的内容被后续规则误伤
+  const blocks = [];
+  text = text.replace(/```[a-zA-Z]*\n([\s\S]*?)```/g, (m, code) => {
+    blocks.push('<pre class="code">' + code.replace(/\n$/, '') + '</pre>');
+    return '\u0000B' + (blocks.length - 1) + '\u0000';
+  });
+
+  // 2) 表格：连续的以 | 开头的行
+  text = text.replace(/(?:^\|.*\|[ \t]*$\n?)+/gm, blk => {
+    const lines = blk.trim().split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines.length < 2) return blk;
+    const cells = l => l.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+    const isSep = l => /^\|[\s:|-]+\|$/.test(l) && l.indexOf('-') >= 0;
+    const head = cells(lines[0]);
+    const body = lines.slice(isSep(lines[1]) ? 2 : 1).map(cells);
+    let h = '<table class="md"><thead><tr>' +
+            head.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>';
+    body.forEach(r => {
+      h += '<tr>' + head.map((_, i) => '<td>' + (r[i] || '') + '</td>').join('') + '</tr>';
+    });
+    return h + '</tbody></table>\n';
+  });
+
+  // 3) 标题
+  text = text.replace(/^######\s+(.*)$/gm, '<h4>$1</h4>')
+             .replace(/^#####\s+(.*)$/gm, '<h4>$1</h4>')
+             .replace(/^####\s+(.*)$/gm, '<h4>$1</h4>')
+             .replace(/^###\s+(.*)$/gm, '<h3>$1</h3>')
+             .replace(/^##\s+(.*)$/gm, '<h3>$1</h3>')
+             .replace(/^#\s+(.*)$/gm, '<h1>$1</h1>');
+
+  // 4) 分隔线
+  text = text.replace(/^---+$/gm, '<hr>');
+
+  // 5) 列表（连续的 - 或 * 开头行）
+  text = text.replace(/(?:^[ \t]*[-*]\s+.*$\n?)+/gm, blk => {
+    const items = blk.trim().split('\n')
+      .map(l => l.replace(/^[ \t]*[-*]\s+/, '').trim()).filter(Boolean);
+    return '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul>\n';
+  });
+
+  // 6) 粗体 / 行内代码
+  text = text.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+             .replace(/`([^`\n]+)`/g, '<code>$1</code>');
+
+  // 7) 剩余空行分段
+  text = text.replace(/\n{2,}/g, '</p><p>');
+  text = '<p>' + text + '</p>';
+  // 块级标签不能待在 <p> 里：把紧贴块级标签的 <p> / </p> 摘掉。
+  // 之前用一条大正则匹配「<p>块</p>」，但分段后实际是 `</p><hr></p>` 这种形状，
+  // 匹配不上，于是留下 `</p><hr></p>` 的残渣。分两步按边界清更可靠。
+  text = text.replace(/<p>\s*(?=<(?:table|pre|ul|h1|h3|h4|hr)\b)/g, '');
+  text = text.replace(/(<\/(?:table|pre|ul|h1|h3|h4)>|<hr\s*\/?>)\s*<\/p>/g, '$1');
+  text = text.replace(/<p>\s*<\/p>/g, '');
+
+  // 8) 代码块放回
+  text = text.replace(/\u0000B(\d+)\u0000/g, (m, i) => blocks[+i] || '');
+  return text;
+}
+
+/* ── 健康检查 + 示例加载 ─────────────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const h = await (await fetch('/health')).json();
+    if (!h.llm) showError('后端未检测到 DEEPSEEK_API_KEY，调用会失败。请在 .env 里配置后重启服务。');
+  } catch (e) { /* 服务没起来，点按钮时再报 */ }
+  try {
+    const d = await (await fetch('/examples')).json();
+    document.getElementById('examples').innerHTML = d.examples.map(ex =>
+      `<button class="ex" onclick="fill(${JSON.stringify(ex.q).replace(/"/g, '&quot;')})">${ex.label}</button>`
+    ).join('');
+  } catch (e) { /* 忽略 */ }
+});
+
+function showError(msg) {
+  const el = document.getElementById('errbar');
+  el.textContent = '⚠ ' + msg;
+  el.style.display = 'block';
+}
+function clearError() {
+  const el = document.getElementById('errbar');
+  el.style.display = 'none';
+  el.textContent = '';
+}
+
+/* ── 主流程 ──────────────────────────────────────────────────────────── */
+async function ask() {
+  const q = document.getElementById('q').value.trim();
+  if (!q) return;
+  const btn = document.getElementById('ask'), spin = document.getElementById('spin');
+  btn.disabled = true; spin.style.display = 'inline-block';
+  clearError();
+
+  const ans = document.getElementById('ans');
+  ans.style.color = 'var(--muted)';
+  ans.textContent = '（分析中…）';
+  document.getElementById('stats').style.display = 'none';
+  document.getElementById('warn').style.display = 'none';
+
+  allSteps = []; traces = {}; nodeMeta = {}; subTopics = {};
+  currentNode = 'all'; autoFollow = true; gotFinal = false;
+  topo = new TopoViz(document.getElementById('topo'));
+  topo.setMain();
+  topo.onClick(id => selectNode(id));
+  nodeMeta['main'] = { topic: '主 agent', status: 'idle' };
+  traces['main'] = [];
+  refreshNodeSel();
+  document.getElementById('feed').innerHTML = '';
+
+  try {
+    const resp = await fetch('/query', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q, serial: document.getElementById('serial').checked }),
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status + ' ' + resp.statusText);
+
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const parts = buf.split('\n\n');
+      buf = parts.pop();
+      for (const ln of parts) {
+        if (!ln.startsWith('data:')) continue;
+        let ev;
+        try { ev = JSON.parse(ln.slice(5).trim()); } catch (e) { continue; }
+        handleEvent(ev);
+      }
+    }
+  } catch (e) {
+    showError('请求失败：' + e.message + '（确认服务是否在运行、网络是否可达 api.opendota.com）');
+    ans.style.color = 'var(--red)';
+    ans.textContent = '（未获得结果）';
+  } finally {
+    btn.disabled = false; spin.style.display = 'none';
+  }
+}
+
+function handleEvent(ev) {
+  if (ev.type === 'main_step') {
+    pushStep('main', 'main', ev);
+    if (ev.action === 'error') {
+      topo.markFailed('main');
+      nodeMeta['main'].status = 'failed';
+      showError('执行出错：' + (ev.observation || '未知错误'));
+    } else {
+      topo.markRunning('main');
+      if (ev.action && ev.action !== 'Final Answer') topo.setTool('main', ev.action);
+      nodeMeta['main'].status = ev.final ? 'done' : 'running';
+    }
+    refreshNodeSel();
+
+  } else if (ev.type === 'dispatch') {
+    ev.subagent_ids.forEach((id, i) => {
+      subTopics[id] = ev.subtopics[i] || id;
+      traces[id] = [];
+      nodeMeta[id] = { topic: subTopics[id], status: 'running' };
+      topo.addSubagent(id, subTopics[id]);
+      topo.markRunning(id);
+    });
+    refreshNodeSel();
+
+  } else if (ev.type === 'subagent_step') {
+    pushStep(ev.subagent_id, 'sub', ev);
+    topo.markRunning(ev.subagent_id);
+    if (ev.action && ev.action !== 'Final Answer') topo.setTool(ev.subagent_id, ev.action);
+
+  } else if (ev.type === 'subagent_done') {
+    topo.markDone(ev.subagent_id);
+    if (nodeMeta[ev.subagent_id]) nodeMeta[ev.subagent_id].status = 'done';
+    refreshNodeSel();
+
+  } else if (ev.type === 'final') {
+    gotFinal = true;
+    const ans = document.getElementById('ans');
+    ans.style.color = 'var(--text)';
+    ans.innerHTML = mdToHtml(ev.answer || '（无内容）');
+
+    if (ev.parallel_stats && ev.parallel_stats.length) {
+      const s = ev.parallel_stats[ev.parallel_stats.length - 1];
+      const el = document.getElementById('stats');
+      el.innerHTML = `⚡ 派发 ${s.n_subagents} 个子 agent · wall-clock `
+        + `<b style="color:var(--cyan)">${s.wall_clock}s</b> vs 串行 ${s.serial_sum}s · `
+        + `加速 <b style="color:var(--green)">${s.speedup}×</b>`
+        + `<br><span style="color:var(--muted)">主 agent 步数 ${ev.main_trace_len} · `
+        + `子 agent 总数 ${ev.subagent_count}</span>`;
+      el.style.display = 'block';
+    } else {
+      const el = document.getElementById('stats');
+      el.innerHTML = `<span style="color:var(--muted)">本次未派发子 agent（单一事实问题，直接调工具更快）· `
+        + `主 agent 步数 ${ev.main_trace_len}</span>`;
+      el.style.display = 'block';
+    }
+
+    if (ev.truncated) {
+      const w = document.getElementById('warn');
+      w.textContent = '⚠ 输出曾触及长度上限并已自动续写，个别段落可能不完整。';
+      w.style.display = 'block';
+    }
+
+    topo.markDone('main');
+    if (nodeMeta['main']) nodeMeta['main'].status = 'done';
+    refreshNodeSel();
+
+  } else if (ev.type === 'error') {
+    showError(ev.message || '未知错误');
+    // 出错不会有 final 事件，报告区不能一直停在「（分析中…）」——
+    // 参考项目就是这里没处理，页面看起来像卡死了。
+    if (!gotFinal) {
+      const ans = document.getElementById('ans');
+      ans.style.color = 'var(--red)';
+      ans.textContent = '（未获得结果，原因见上方错误提示）';
+    }
+  }
+}
+
+function pushStep(node, nodeType, step) {
+  if (!traces[node]) {
+    traces[node] = [];
+    nodeMeta[node] = { topic: subTopics[node] || node, status: 'running' };
+  }
+  // pre-step(observation=null) 与 post-step(带 observation) 共享 idx，原地更新不重复
+  const tIdx = traces[node].findIndex(s => s.idx === step.idx);
+  if (tIdx >= 0) traces[node][tIdx] = step; else traces[node].push(step);
+  const aIdx = allSteps.findIndex(s => s.node === node && s.step.idx === step.idx);
+  if (aIdx >= 0) allSteps[aIdx] = { node, nodeType, step };
+  else allSteps.push({ node, nodeType, step });
+  renderFeed();
+}
+
+function selectNode(id) {
+  currentNode = id;
+  autoFollow = (id === 'all');
+  refreshNodeSel();
+  renderFeed();
+}
+
+function refreshNodeSel() {
+  const sel = document.getElementById('nodesel');
+  let html = '<span style="opacity:.6">节点：</span>';
+  html += `<button class="nodebtn${currentNode === 'all' ? ' on' : ''}" onclick="selectNode('all')">全部实时流</button>`;
+  const ids = ['main', ...Object.keys(subTopics)];
+  ids.forEach(id => {
+    const m = nodeMeta[id] || {};
+    const tag = m.status === 'done' ? '<span class="status-tag status-done">done</span>'
+              : m.status === 'failed' ? '<span class="status-tag status-failed">fail</span>'
+              : m.status === 'running' ? '<span class="status-tag status-running">run</span>' : '';
+    const lbl = id === 'main' ? '主agent' : (m.topic || id).slice(0, 10);
+    html += `<button class="nodebtn${currentNode === id ? ' on' : ''}" onclick="selectNode('${id}')">${lbl}${tag}</button>`;
+  });
+  sel.innerHTML = html;
+}
+
+function renderFeed() {
+  const box = document.getElementById('feed');
+  const steps = currentNode === 'all'
+    ? allSteps
+    : (traces[currentNode] || []).map(s => ({
+        node: currentNode, nodeType: currentNode === 'main' ? 'main' : 'sub', step: s,
+      }));
+
+  let html = '';
+  steps.forEach(({ node, nodeType, step: s }) => {
+    const isMain = nodeType === 'main';
+    const lbl = isMain ? '主agent' : (nodeMeta[node] ? nodeMeta[node].topic : node);
+    const cls = 'step ' + (isMain ? 'main' : 'sub') + (s.action === 'error' ? ' err' : '');
+
+    const t = s.thought ? `<div class="thought">💭 ${escapeHtml(s.thought)}</div>` : '';
+    const a = s.action
+      ? `<div class="act">🔧 ${escapeHtml(s.action)}${s.action_input ? '(' + escapeHtml(String(s.action_input).slice(0, 60)) + ')' : ''}</div>`
+      : '';
+    // observation 是外部数据（OpenDota 返回的昵称/英雄名），必须走 textContent 语义
+    const o = s.observation
+      ? `<div class="obs">${escapeHtml(s.observation)}</div>`
+      : (!s.final ? '<div class="obs" style="color:var(--orange)">⏳ 执行中…</div>' : '');
+    const fa = s.final ? `<div class="fa">✓ ${s.action === 'error' ? '出错终止' : 'Final Answer'}</div>` : '';
+
+    html += `<div class="${cls}"><span class="nbadge">${escapeHtml(lbl)}</span>${t}${a}${o}${fa}</div>`;
+  });
+
+  if (!steps.length) {
+    html = '<div style="color:var(--muted);font-size:12px;padding:8px">'
+         + '等待步骤流…（点左侧节点可只看该节点）</div>';
+  }
+  box.innerHTML = html;
+  if (autoFollow) box.scrollTop = box.scrollHeight;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+</script>
+</body>
+</html>
