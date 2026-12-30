@@ -1,0 +1,36 @@
+2026-11-25 21:06:20,202 [INFO] 预热 /heroes 成功（127 条，0.0s）
+2026-11-25 21:06:20,209 [INFO] 预热 /heroStats 成功（127 条，0.0s）
+2026-11-25 21:06:25,117 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 401 Authorization Required"
+2026-11-25 21:06:26,119 [WARNING] LLM 重试(1): Error code: 401 - Authentication Fails, Your api key: ****test is invalid (reque
+2026-11-25 21:06:26,176 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 401 Authorization Required"
+2026-11-25 21:06:28,180 [WARNING] LLM 重试(2): Error code: 401 - Authentication Fails, Your api key: ****test is invalid (reque
+2026-11-25 21:06:28,295 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 401 Authorization Required"
+2026-11-25 21:06:28,306 [ERROR] 调研失败
+Traceback (most recent call last):
+  File "D:\project\week15 graph与LLM\dota2_qa\src\serve.py", line 135, in run
+    r = agents.run_research(
+        ^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\agents.py", line 212, in run_research
+    result = main.run(question, on_step=on_main_step, shared_state=shared_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\react_loop.py", line 87, in run
+    llm_out, hit_limit = self._complete(system, history)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\react_loop.py", line 137, in _complete
+    r = llm_chat(system, history, temperature=0.0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\llm_client.py", line 46, in llm_chat
+    resp = get_client().chat.completions.create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\site-packages\openai\_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\site-packages\openai\_base_client.py", line 1248, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****test is invalid (request_id: 733fba91-c762-47d7-885e-08227c3fb61e)

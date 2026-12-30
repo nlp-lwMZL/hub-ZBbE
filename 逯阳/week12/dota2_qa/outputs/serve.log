@@ -1,0 +1,211 @@
+2026-11-25 22:25:54,120 [INFO] 预热 /heroes 成功（127 条，0.0s，第 1 轮）
+2026-11-25 22:25:54,123 [INFO] 预热 /heroStats 成功（127 条，0.0s，第 1 轮）
+2026-11-25 22:25:54,196 [INFO] 预热 /proPlayers 成功（5790 条，0.1s，第 1 轮）
+2026-11-25 22:26:06,394 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:26:07,123 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:26:08,107 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:26:09,089 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:26:09,172 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:26:09,221 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:26:09,739 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:26:09,884 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:26:10,015 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:26:14,616 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:34:09,360 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:34:14,659 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:34:18,230 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:34:18,284 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:34:18,952 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:35:21,686 [WARNING] 总预算用尽，放弃 /players/898754153/heroes（已试 4 次）
+2026-11-25 22:35:21,686 [ERROR] 工具 player_heroes 执行失败
+Traceback (most recent call last):
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1141, in _send_output
+    self.send(msg)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1085, in send
+    self.connect()
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1527, in connect
+    self.sock = self._context.wrap_socket(self.sock,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1054, in _create
+    self.do_handshake()
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1332, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:993: The handshake operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\project\week15 graph与LLM\dota2_qa\src\react_loop.py", line 224, in _exec_tool
+    return str(fn(action_input, shared_state=shared_state))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\tools.py", line 252, in player_heroes
+    pool = [h for h in od.player_heroes(aid) if h["games"] > 0]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 540, in player_heroes
+    raw = api_get(f"/players/{account_id}/heroes") or []
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 193, in api_get
+    data, attempts = _request(path, params, timeout, tries, deadline)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 165, in _request
+    raise last
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 125, in _request
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error _ssl.c:993: The handshake operation timed out>
+2026-11-25 22:35:22,041 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:36:17,193 [WARNING] 总预算用尽，放弃 /heroStats（已试 3 次）
+2026-11-25 22:36:17,193 [ERROR] 工具 player_heroes 执行失败
+Traceback (most recent call last):
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1141, in _send_output
+    self.send(msg)
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1085, in send
+    self.connect()
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 1527, in connect
+    self.sock = self._context.wrap_socket(self.sock,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1054, in _create
+    self.do_handshake()
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1332, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:993: The handshake operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\project\week15 graph与LLM\dota2_qa\src\react_loop.py", line 224, in _exec_tool
+    return str(fn(action_input, shared_state=shared_state))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\tools.py", line 251, in player_heroes
+    hs = _heroes()
+         ^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\tools.py", line 27, in _heroes
+    return od.hero_stats()
+           ^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 292, in hero_stats
+    raw = api_get("/heroStats")
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 193, in api_get
+    data, attempts = _request(path, params, timeout, tries, deadline)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 165, in _request
+    raise last
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 125, in _request
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\urllib\request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error _ssl.c:993: The handshake operation timed out>
+2026-11-25 22:36:17,361 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:37:17,081 [WARNING] 总预算用尽，放弃 /heroStats（已试 3 次）
+2026-11-25 22:37:17,081 [ERROR] 工具 player_heroes 执行失败
+Traceback (most recent call last):
+  File "D:\project\week15 graph与LLM\dota2_qa\src\react_loop.py", line 224, in _exec_tool
+    return str(fn(action_input, shared_state=shared_state))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\tools.py", line 251, in player_heroes
+    hs = _heroes()
+         ^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\tools.py", line 27, in _heroes
+    return od.hero_stats()
+           ^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 292, in hero_stats
+    raw = api_get("/heroStats")
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 193, in api_get
+    data, attempts = _request(path, params, timeout, tries, deadline)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 165, in _request
+    raise last
+  File "D:\project\week15 graph与LLM\dota2_qa\src\opendota.py", line 126, in _request
+    raw = resp.read()
+          ^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 488, in read
+    return self._read_chunked(amt)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 627, in _read_chunked
+    value.append(self._safe_read(chunk_left))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\http\client.py", line 667, in _safe_read
+    data = self.fp.read(cursize)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1264, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\87467\.conda\envs\py312\Lib\ssl.py", line 1116, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+2026-11-25 22:37:17,465 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:38:10,548 [INFO] /heroStats 第 3 次才成功
+2026-11-25 22:38:56,347 [INFO] /players/898754153/heroes 第 4 次才成功
+2026-11-25 22:38:56,597 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:00,167 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:01,875 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:01,952 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:02,279 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:02,569 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:03,132 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:04,716 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:27,070 [INFO] /heroes/18/matchups 第 2 次才成功
+2026-11-25 22:39:27,242 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:34,755 [INFO] /heroes/44/matchups 第 3 次才成功
+2026-11-25 22:39:35,126 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-25 22:39:37,556 [INFO] HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"

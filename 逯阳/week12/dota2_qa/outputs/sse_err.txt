@@ -1,0 +1,8 @@
+data: {"type": "start", "question": "account_id 70388657 最近10场打得怎么样"}
+
+data: {"type": "main_step", "idx": -1, "agent": "main", "thought": "执行出错", "action": "error", "action_input": "", "observation": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****test is invalid (request_id: 733fba91-c762-47d7-885e-08227c3fb61e)", "final": true}
+
+data: {"type": "error", "message": "AuthenticationError: Error code: 401 - Authentication Fails, Your api key: ****test is invalid (request_id: 733fba91-c762-47d7-885e-08227c3fb61e)"}
+
+data: {"type": "done"}
+

@@ -1,0 +1,17 @@
+问题：Dendi 和 SumaiL 谁的英雄池更深，顺手看下当前版本什么英雄强势
+
+A = 关键词判据（950 字符）
+  [A1] 派发=True  动作=['resolve_player', 'resolve_player', 'dispatch_subagents', 'player_heroes', 'player_heroes', 'global_hero_winrates', 'global_hero_winrates', 'Final Answer']
+  [A2] 派发=True  动作=['resolve_player', 'resolve_player', 'dispatch_subagents', 'player_heroes', 'player_heroes', 'global_hero_winrates', 'Final Answer']
+  → 派发 2/2
+
+B = 删掉示例（612 字符）
+  [B1] 派发=True  动作=['dispatch_subagents', 'resolve_player', 'resolve_player', 'dispatch_subagents', 'player_heroes', 'player_heroes', 'global_hero_winrates', 'Final Answer']
+  [B2] 派发=True  动作=['dispatch_subagents', 'resolve_player', 'resolve_player', 'dispatch_subagents', 'player_heroes', 'player_heroes', 'global_hero_winrates', 'Final Answer']
+  → 派发 2/2
+
+C = 基线（线上）（1051 字符）
+  [C1] 派发=True  动作=['resolve_player', 'resolve_player', 'dispatch_subagents', 'player_heroes', 'player_heroes', 'global_hero_winrates', 'Final Answer']
+  [C2] 派发=True  动作=['resolve_player', 'resolve_player', 'dispatch_subagents', 'player_heroes', 'player_heroes', 'global_hero_winrates', 'Final Answer']
+  → 派发 2/2
+
