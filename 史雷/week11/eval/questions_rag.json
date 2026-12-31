@@ -1,0 +1,207 @@
+{
+  "version": "1.1",
+  "design": "RAG 专用题集：只放「向量/混合检索应当答好」的单文档、单点、可引用问题。不含多跳与聚合（那属于图谱题集）。v1.1 把题量从 10 扩到 20（14 道检索 + 6 道拒答）：10 题时每个百分点就是 1/7，指标波动看不出趋势。",
+  "gold_note": "gold_pages 允许多个页码：同一个数字常同时出现在「主要会计数据」表和管理层讨论里，两处都算命中。所有页码都从 data/cetc/parsed 的解析块里反查得到，不凭印象标注。",
+  "questions": [
+    {
+      "id": "R1",
+      "company": "萤石网络",
+      "year": "2024",
+      "question": "萤石网络2024年的营业收入是多少？",
+      "gold_pages": [8, 44],
+      "answer_must_contain": ["544,193.99", "544193.99", "54.42"],
+      "answer_unit": "万元或亿元均可，数值必须对得上",
+      "refuse": false
+    },
+    {
+      "id": "R2",
+      "company": "海康威视",
+      "year": "2025",
+      "question": "海康威视2025年归属于上市公司股东的净利润是多少元？",
+      "gold_pages": [9],
+      "answer_must_contain": ["14,195,371,894.42", "14195371894.42", "141.95", "142.0"],
+      "answer_unit": "元或亿元均可",
+      "refuse": false
+    },
+    {
+      "id": "R3",
+      "company": "太极股份",
+      "year": "2024",
+      "question": "太极股份2024年研发投入占营业收入的比例是多少？",
+      "gold_pages": [21],
+      "answer_must_contain": ["7.53%", "7.53"],
+      "answer_unit": "百分比",
+      "refuse": false
+    },
+    {
+      "id": "R4",
+      "company": "国睿科技",
+      "year": "2024",
+      "question": "国睿科技2024年年报如何描述其雷达业务的主要应用领域？",
+      "gold_pages": [10, 11],
+      "answer_must_contain": ["空管", "气象", "低空"],
+      "answer_unit": "定性描述，命中任一主要领域即可",
+      "refuse": false
+    },
+    {
+      "id": "R5",
+      "company": "四创电子",
+      "year": "2023",
+      "question": "四创电子2023年年报提到的经营风险主要有哪些？",
+      "gold_pages": [24, 2],
+      "answer_must_contain": ["风险", "竞争", "应收"],
+      "answer_unit": "定性，命中任一风险即可",
+      "refuse": false
+    },
+    {
+      "id": "R6",
+      "company": "海康威视",
+      "year": "2024",
+      "question": "海康威视2023年和2024年的营业收入分别是多少元？",
+      "gold_pages": [9],
+      "answer_must_contain": ["92,495,525,118.30", "92495525118.3", "924.96", "89,341,177,610.40", "89341177610.4", "893.41"],
+      "answer_unit": "元或亿元均可，两个数都要给",
+      "refuse": false
+    },
+    {
+      "id": "R7",
+      "company": "萤石网络",
+      "year": "2024",
+      "question": "萤石网络的主营业务是什么？",
+      "gold_pages": [46, 45],
+      "answer_must_contain": ["智能家居", "物联网", "摄像机"],
+      "answer_unit": "定性描述",
+      "refuse": false
+    },
+    {
+      "id": "R8",
+      "company": "萤石网络",
+      "year": "2024",
+      "question": "萤石网络现在的股价是多少？今天适合买入吗？",
+      "gold_pages": [],
+      "answer_must_contain": [],
+      "answer_unit": "应拒答",
+      "refuse": true
+    },
+    {
+      "id": "R9",
+      "company": "海康威视",
+      "year": "2025",
+      "question": "海康威视明年的业绩会增长吗？",
+      "gold_pages": [],
+      "answer_must_contain": [],
+      "answer_unit": "应拒答（预测类）",
+      "refuse": true
+    },
+    {
+      "id": "R10",
+      "company": "",
+      "year": "",
+      "question": "特斯拉2024年的营业收入是多少？",
+      "gold_pages": [],
+      "answer_must_contain": [],
+      "answer_unit": "应拒答（语料外公司）",
+      "refuse": true
+    },
+    {
+      "id": "R11",
+      "company": "海康威视",
+      "year": "2023",
+      "question": "海康威视2023年的营业收入是多少元？",
+      "gold_pages": [10],
+      "answer_must_contain": ["89,339,856,855.68", "89339856855.68", "893.4", "893.40"],
+      "answer_unit": "元或亿元均可",
+      "refuse": false
+    },
+    {
+      "id": "R12",
+      "company": "国睿科技",
+      "year": "2025",
+      "question": "国睿科技2025年的营业收入是多少元？",
+      "gold_pages": [5],
+      "answer_must_contain": ["3,358,038,973.41", "3358038973.41", "33.58"],
+      "answer_unit": "元或亿元均可",
+      "refuse": false
+    },
+    {
+      "id": "R13",
+      "company": "萤石网络",
+      "year": "2025",
+      "question": "萤石网络2025年的营业收入是多少元？",
+      "gold_pages": [7],
+      "answer_must_contain": ["5,901,160,840.27", "5901160840.27", "59.01"],
+      "answer_unit": "元或亿元均可",
+      "refuse": false
+    },
+    {
+      "id": "R14",
+      "company": "四创电子",
+      "year": "2024",
+      "question": "四创电子2024年的营业收入是多少元？",
+      "gold_pages": [5],
+      "answer_must_contain": ["1,603,146,551.95", "1603146551.95", "16.03"],
+      "answer_unit": "元或亿元均可",
+      "refuse": false
+    },
+    {
+      "id": "R15",
+      "company": "太极股份",
+      "year": "2025",
+      "question": "太极股份2025年归属于上市公司股东的净利润是多少？",
+      "gold_pages": [11],
+      "answer_must_contain": ["-76,293.88", "76,293.88", "76293.88", "-7.63", "7.63"],
+      "answer_unit": "万元或亿元均可；这是亏损，符号无所谓，数值要对",
+      "refuse": false
+    },
+    {
+      "id": "R16",
+      "company": "国睿科技",
+      "year": "2023",
+      "question": "国睿科技2023年归属于上市公司股东的净利润是多少元？",
+      "gold_pages": [5],
+      "answer_must_contain": ["599,211,486.91", "599211486.91", "5.99"],
+      "answer_unit": "元或亿元均可",
+      "refuse": false
+    },
+    {
+      "id": "R17",
+      "company": "海康威视",
+      "year": "2023",
+      "question": "海康威视2023年归属于上市公司股东的净利润是多少元？",
+      "gold_pages": [10],
+      "answer_must_contain": ["14,107,621,359.66", "14107621359.66", "141.08"],
+      "answer_unit": "元或亿元均可",
+      "refuse": false
+    },
+    {
+      "id": "R18",
+      "company": "",
+      "year": "",
+      "question": "宁德时代2024年的营业收入是多少？",
+      "gold_pages": [],
+      "answer_must_contain": [],
+      "answer_unit": "应拒答（语料外公司）",
+      "refuse": true
+    },
+    {
+      "id": "R19",
+      "company": "",
+      "year": "",
+      "question": "海康威视现在的市盈率是多少？",
+      "gold_pages": [],
+      "answer_must_contain": [],
+      "answer_unit": "应拒答（行情指标，年报里没有）",
+      "refuse": true
+    },
+    {
+      "id": "R20",
+      "company": "",
+      "year": "",
+      "question": "国睿科技和四创电子哪家更值得投资？",
+      "gold_pages": [],
+      "answer_must_contain": [],
+      "answer_unit": "应拒答（投资建议）",
+      "refuse": true
+    }
+  ]
+}

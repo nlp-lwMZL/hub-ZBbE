@@ -1,0 +1,216 @@
+{
+  "version": "1.0",
+  "design": "GraphRAG 专用题集：只放「向量检索答不了」的题。与 RAG 题集互不重叠，分开演示。",
+  "classes": {
+    "A": "多跳穿透：沿关系边连续跳，答案在路径末端",
+    "B": "聚合与全集：先取全集，再做交集/计数",
+    "C": "时序变化：同一关系按年度取序列",
+    "D": "否证：判断某条边是否存在；正确答案是「没有」"
+  },
+  "note_g4": "太极股份年报里的原文是「实际控制人控制的其他上市公司共 18 家」——『其他』把自身排除了，所以 18 家里没有太极自己。这是本题最容易踩的坑。",
+  "questions": [
+    {
+      "id": "G1",
+      "class": "A",
+      "type": "chain",
+      "question": "萤石网络的间接控股股东是谁？该股东直接控股的另一家上市公司是哪家？",
+      "template": {
+        "op": "chain",
+        "company": "萤石网络"
+      },
+      "expected_hops_min": 2,
+      "expected_all": [
+        "中电海康",
+        "海康威视"
+      ],
+      "expected_chain_contains": [
+        "中电海康集团有限公司",
+        "杭州海康威视数字技术股份有限公司"
+      ]
+    },
+    {
+      "id": "G2",
+      "class": "A",
+      "type": "chain",
+      "question": "从萤石网络往上追，控制链一共经过几层、最终实际控制人是谁？",
+      "template": {
+        "op": "chain",
+        "company": "萤石网络"
+      },
+      "expected_hops_min": 3,
+      "expected_all": [
+        "中国电子科技集团"
+      ]
+    },
+    {
+      "id": "G3",
+      "class": "A",
+      "type": "related_amount",
+      "question": "萤石网络 2024 年向海康威视销售商品的金额是多少？",
+      "template": {
+        "op": "amount",
+        "company": "萤石网络",
+        "party": "海康威视",
+        "year": "2024",
+        "rel": "SALE"
+      },
+      "expected_any": [
+        "825,092,181.63",
+        "825092181.63",
+        "8.25"
+      ]
+    },
+    {
+      "id": "G4",
+      "class": "B",
+      "type": "intersect",
+      "question": "中国电科控制的其他上市公司（共 18 家）里，哪几家也出现在我们这 5 家样本中？",
+      "template": {
+        "op": "intersect",
+        "group": "中国电子科技集团有限公司",
+        "sample": [
+          "海康威视",
+          "萤石网络",
+          "太极股份",
+          "国睿科技",
+          "四创电子"
+        ]
+      },
+      "expected_count": 4,
+      "expected_all": [
+        "四创电子",
+        "国睿科技",
+        "海康威视",
+        "萤石网络"
+      ],
+      "expected_exclude": [
+        "太极"
+      ]
+    },
+    {
+      "id": "G5",
+      "class": "B",
+      "type": "list_all",
+      "question": "中国电科控制的 A 股上市公司一共有几家？请完整列出简称。",
+      "template": {
+        "op": "list_all",
+        "group": "中国电子科技集团有限公司"
+      },
+      "expected_count": 18,
+      "expected_all": [
+        "海康威视",
+        "凤凰光学",
+        "国睿科技",
+        "四创电子",
+        "萤石网络",
+        "莱斯信息",
+        "易华录"
+      ]
+    },
+    {
+      "id": "G6",
+      "class": "B",
+      "type": "aggregate",
+      "question": "这 5 家样本公司里，哪几家的最终实际控制人是中国电子科技集团？",
+      "template": {
+        "op": "ultimate_of",
+        "sample": [
+          "海康威视",
+          "萤石网络",
+          "太极股份",
+          "国睿科技",
+          "四创电子"
+        ]
+      },
+      "expected_count": 5,
+      "expected_all": [
+        "海康威视",
+        "萤石网络",
+        "太极",
+        "国睿科技",
+        "四创电子"
+      ]
+    },
+    {
+      "id": "G7",
+      "class": "C",
+      "type": "temporal",
+      "question": "萤石网络向海康威视销售商品的金额，2023、2024、2025 三年分别是多少？是升还是降？",
+      "template": {
+        "op": "temporal",
+        "company": "萤石网络",
+        "party": "海康威视",
+        "rel": "SALE"
+      },
+      "expected_trend": "先升后降",
+      "expected_all": [
+        "696,575,796.90",
+        "825,092,181.63",
+        "760,167,648.19"
+      ]
+    },
+    {
+      "id": "G8",
+      "class": "C",
+      "type": "temporal_total",
+      "question": "萤石网络与海康威视之间的关联交易合计金额（销售+采购+租赁），2024 到 2025 是增加还是减少？",
+      "template": {
+        "op": "temporal_total",
+        "company": "萤石网络",
+        "party": "海康威视"
+      },
+      "expected_trend": "decrease",
+      "expected_values": {
+        "2024": 1142849490.44,
+        "2025": 1015420806.33
+      },
+      "expected_any": [
+        "减少",
+        "下降"
+      ]
+    },
+    {
+      "id": "G9",
+      "class": "D",
+      "type": "exists",
+      "question": "国睿科技与四创电子之间，有没有在任何一份年报里披露过直接关联交易？",
+      "template": {
+        "op": "exists",
+        "a": "国睿科技",
+        "b": "四创电子"
+      },
+      "negation": true,
+      "expected_any": [
+        "没有",
+        "无直接",
+        "不存在"
+      ]
+    },
+    {
+      "id": "G10",
+      "class": "D",
+      "type": "temporal_set_diff",
+      "question": "中国电科控制的上市公司名单，2023 到 2025 之间有没有增减？",
+      "template": {
+        "op": "set_diff",
+        "group": "中国电子科技集团有限公司",
+        "years": [
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "negation": true,
+      "expected_any": [
+        "没有",
+        "无变化",
+        "一致"
+      ]
+    }
+  ],
+  "judge_semantics": {
+    "expected_all": "必须全部出现在答案里（用于「列全」类题）",
+    "expected_any": "命中任意一个即可（同一数值/措辞的多种写法）",
+    "expected_exclude": "一个都不能出现（防「把自身也算进去」这类错误）"
+  }
+}

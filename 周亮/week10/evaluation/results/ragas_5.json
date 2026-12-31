@@ -1,0 +1,253 @@
+{
+  "note": "手算版 Faithfulness = 被上下文支持的原子陈述数 / 总陈述数；LLM judge 用 DeepSeek，temperature=0",
+  "judge_mode": "deepseek-chat",
+  "n_questions": 5,
+  "avg_faithfulness": 0.931,
+  "rows": [
+    {
+      "id": "S01",
+      "question": "SQL 注入的防御措施有哪些？",
+      "faithfulness": 1.0,
+      "n_claims": 13,
+      "supported_claims": 13,
+      "details": [
+        {
+          "claim": "该报告由安全运营部发布。",
+          "supported": true,
+          "reason": "上下文多处标注来源为“安全运营部 · SQL 注入应急响应报告”，可推出报告由安全运营部发布。"
+        },
+        {
+          "claim": "该报告是SQL注入应急响应报告。",
+          "supported": true,
+          "reason": "上下文标题和表格均明确标注为“SQL 注入应急响应报告”。"
+        },
+        {
+          "claim": "该报告属于内部资料。",
+          "supported": true,
+          "reason": "上下文标题明确标注“内部资料”。"
+        },
+        {
+          "claim": "事件发生在2026年3月。",
+          "supported": true,
+          "reason": "上下文明确写明“2026 年 3 月，某 Web 应用登录接口被发现存在 SQL 注入漏洞”，可直接推出事件发生在该时间。"
+        },
+        {
+          "claim": "某Web应用的登录接口被发现存在SQL注入漏洞。",
+          "supported": true,
+          "reason": "上下文事件概述明确写明2026年3月某Web应用登录接口被发现存在SQL注入漏洞。"
+        },
+        {
+          "claim": "攻击者通过构造特殊的用户名字段绕过了身份校验。",
+          "supported": true,
+          "reason": "上下文事件概述中明确写明攻击者通过构造特殊的用户名字段绕过了身份校验。"
+        },
+        {
+          "claim": "报告中包含“合成数据 — 非真实资产”的标注。",
+          "supported": true,
+          "reason": "上下文两处明确出现“合成数据 — 非真实资产”的标注。"
+        },
+        {
+          "claim": "复测使用同一批PoC payload进行验证。",
+          "supported": true,
+          "reason": "上下文明确写明“复测结果：使用同一批 PoC payload 验证，无法再绕过校验”。"
+        },
+        {
+          "claim": "复测中无法再绕过校验。",
+          "supported": true,
+          "reason": "上下文明确写明复测结果：使用同一批 PoC payload 验证，无法再绕过校验。"
+        },
+        {
+          "claim": "经验总结指出任何来自客户端的身份标识都不可信。",
+          "supported": true,
+          "reason": "上下文第四部分经验总结的文本框内容明确写道“任何来自客户端的身份标识都不可信”。"
+        },
+        {
+          "claim": "处置措施包括立即下线受影响接口。",
+          "supported": true,
+          "reason": "上下文明确写明处置措施包括“立即下线受影响接口”。"
+        },
+        {
+          "claim": "处置措施包括参数化重写查询逻辑。",
+          "supported": true,
+          "reason": "上下文明确列出处置措施包括“参数化重写查询逻辑”。"
+        },
+        {
+          "claim": "处置措施包括对数据库账号降权。",
+          "supported": true,
+          "reason": "上下文明确写明处置措施包括“对数据库账号降权”。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "question": "XSS 跨站脚本攻击怎么防御？",
+      "faithfulness": 0.857,
+      "n_claims": 7,
+      "supported_claims": 6,
+      "details": [
+        {
+          "claim": "检索到的资料提到“lowed to defend against CSRF”。",
+          "supported": true,
+          "reason": "上下文第一段开头确实包含文本片段“lowed to defend against CSRF”。"
+        },
+        {
+          "claim": "资料强调跨站脚本（XSS）可以击败所有 CSRF 缓解技术。",
+          "supported": true,
+          "reason": "上下文明确写道“Cross-Site Scripting (XSS) can defeat all CSRF mitigation techniques!”"
+        },
+        {
+          "claim": "资料指出 XSS 漏洞可以绕过 CSRF 防护。",
+          "supported": true,
+          "reason": "上下文明确写道“Cross-Site Scripting (XSS) vulnerabilities can bypass CSRF protections”。"
+        },
+        {
+          "claim": "该速查表帮助开发者防止 XSS 漏洞。",
+          "supported": true,
+          "reason": "上下文明确写道“This cheat sheet helps developers prevent XSS vulnerabilities.”，与陈述完全一致。"
+        },
+        {
+          "claim": "跨站脚本（XSS）是一个用词不当的名称。",
+          "supported": true,
+          "reason": "上下文明确写道“Cross-Site Scripting (XSS) is a misnomer.”，即XSS是一个用词不当的名称。"
+        },
+        {
+          "claim": "XSS 这一术语最初源自早期版本的攻击。",
+          "supported": true,
+          "reason": "上下文明确说明该术语最初源自早期主要聚焦于跨站窃取数据的攻击版本。"
+        },
+        {
+          "claim": "早期版本的攻击主要聚焦于某一方向（原文在此处截断）。",
+          "supported": false,
+          "reason": "上下文明确说早期攻击主要聚焦于跨站窃取数据，并未在“某一方向”处截断，陈述与原文不符。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "question": "CSRF 的原理和防御方法是什么？",
+      "faithfulness": 1.0,
+      "n_claims": 5,
+      "supported_claims": 5,
+      "details": [
+        {
+          "claim": "检索到的资料中包含标题“Possible CSRF Vulnerabilities in Login Forms”。",
+          "supported": true,
+          "reason": "上下文中明确出现了标题“Possible CSRF Vulnerabilities in Login Forms”。"
+        },
+        {
+          "claim": "大多数开发者倾向于忽略登录表单上的 CSRF 漏洞。",
+          "supported": true,
+          "reason": "上下文明确写道“Most developers tend to ignore CSRF vulnerabilities on login forms”，与陈述完全一致。"
+        },
+        {
+          "claim": "大多数开发者认为 CSRF 不适用于登录表单。",
+          "supported": true,
+          "reason": "上下文明确指出大多数开发者认为登录表单不适用 CSRF，因为用户在该阶段未认证。"
+        },
+        {
+          "claim": "大多数开发者认为 CSRF 不适用于登录表单的理由是用户在该阶段尚未通过身份验证。",
+          "supported": true,
+          "reason": "上下文明确说明大多数开发者忽略登录表单的 CSRF 漏洞，是因为他们假设用户在该阶段尚未通过身份验证，因此 CSRF 不适用。"
+        },
+        {
+          "claim": "资料指出大多数开发者的这一假设存在问题。",
+          "supported": true,
+          "reason": "上下文明确指出大多数开发者认为登录表单不适用CSRF的假设并不总是成立，即该假设存在问题。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "question": "SSRF 漏洞如何修复？",
+      "faithfulness": 0.8,
+      "n_claims": 5,
+      "supported_claims": 4,
+      "details": [
+        {
+          "claim": "CVE-2021-27103 是 Accellion FTA 的服务器端请求伪造（SSRF）漏洞。",
+          "supported": true,
+          "reason": "上下文明确说明 CVE-2021-27103 是 Accellion FTA 的服务器端请求伪造（SSRF）漏洞。"
+        },
+        {
+          "claim": "CVE-2021-27103 通过向 wmProgre 发送特制的 POST 请求被利用。",
+          "supported": false,
+          "reason": "上下文写的是向 wmProgressstat.html 发送特制 POST 请求，而非 wmProgre。"
+        },
+        {
+          "claim": "CVE-2016-3718 是 ImageMagick 的服务器端请求伪造（SSRF）漏洞。",
+          "supported": true,
+          "reason": "上下文明确列出 CVE-2016-3718 为 ImageMagick 的服务器端请求伪造（SSRF）漏洞。"
+        },
+        {
+          "claim": "CVE-2016-3718 是一个未明确说明的漏洞。",
+          "supported": true,
+          "reason": "上下文明确说明 ImageMagick 包含一个未明确说明的漏洞（unspecified vulnerability）。"
+        },
+        {
+          "claim": "CVE-2016-3718 允许攻击者执行服务器端请求伪造（SSRF）。",
+          "supported": true,
+          "reason": "上下文明确说明 CVE-2016-3718 是 ImageMagick 的 SSRF 漏洞，允许攻击者执行服务器端请求伪造。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "question": "文件上传漏洞的注意事项有哪些？",
+      "faithfulness": 1.0,
+      "n_claims": 10,
+      "supported_claims": 10,
+      "details": [
+        {
+          "claim": "资料中包含一张标题为“文件上传漏洞处置”的表格。",
+          "supported": true,
+          "reason": "上下文明确显示来源 synthetic_report_04.docx 中有一张标题为“文件上传漏洞处置”的表格。"
+        },
+        {
+          "claim": "表格的列包括阶段、动作和负责人。",
+          "supported": true,
+          "reason": "上下文中的表格明确列出了“阶段”“动作”“负责人”三列。"
+        },
+        {
+          "claim": "表格中有一条记录：应急阶段、下线受影响接口、安全组。",
+          "supported": true,
+          "reason": "上下文表格第一行明确列出阶段为应急阶段、动作为下线受影响接口、负责人为安全组。"
+        },
+        {
+          "claim": "表格中有一条记录：应急阶段、代码修复、研发组。",
+          "supported": true,
+          "reason": "上下文表格中明确列出了“应急阶段 | 代码修复 | 研发组”这一行记录。"
+        },
+        {
+          "claim": "表格中有一条记录：复测、PoC 验证通过，无法再绕过，负责人为空。",
+          "supported": true,
+          "reason": "表格复测行明确列出动作“PoC 验证通过，无法再绕过”，负责人单元格为空。"
+        },
+        {
+          "claim": "资料标注为“安全运营部 · 文件上传漏洞处置 · 内部资料”。",
+          "supported": true,
+          "reason": "上下文第二段明确标注“安全运营部 · 文件上传漏洞处置 · 内部资料”。"
+        },
+        {
+          "claim": "事件概述指出上传接口只校验了 Content-Type。",
+          "supported": true,
+          "reason": "上下文的事件概述明确写道“上传接口只校验了 Content-Type”。"
+        },
+        {
+          "claim": "事件概述指出攻击者伪造类型上传了脚本文件。",
+          "supported": true,
+          "reason": "上下文的事件概述明确写道“攻击者伪造类型上传了脚本文件”。"
+        },
+        {
+          "claim": "临时措施是在网关层拦截 .jsp / .php 扩展名的请求。",
+          "supported": true,
+          "reason": "上下文的事件概述中明确写明临时措施是在网关层拦截 .jsp / .php 扩展名的请求。"
+        },
+        {
+          "claim": "资料中标注了“合成数据 — 非真实资产”。",
+          "supported": true,
+          "reason": "上下文中的处置措施部分明确写有“合成数据 — 非真实资产”。"
+        }
+      ]
+    }
+  ]
+}

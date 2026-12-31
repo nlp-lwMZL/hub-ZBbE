@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "description": "已推条目记忆库",
+  "items": {
+    "arxiv:2612.39625": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2612.39625",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.39766": {
+      "last_pushed_date": "2026-12-24",
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.37536": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "url": "https://arxiv.org/abs/2612.37536",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "url:https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.38446": {
+      "last_pushed_date": "2026-12-24",
+      "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+      "url": "https://arxiv.org/abs/2612.38446",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.39690": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+      "url": "https://arxiv.org/abs/2612.39690",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.32044": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+      "url": "https://arxiv.org/abs/2612.32044",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.39676": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Learning Efficient Linguistic Protocols for Agent Communication",
+      "url": "https://arxiv.org/abs/2612.39676",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.38306": {
+      "last_pushed_date": "2026-12-24",
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "url": "https://arxiv.org/abs/2612.38306",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "url:https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Anthropic's \"shadow company\" of AI agents",
+      "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.39734": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Code2Object : Benchmarking and Harnessing Agentic 3D Code Generation",
+      "url": "https://arxiv.org/abs/2612.39734",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.39633": {
+      "last_pushed_date": "2026-12-24",
+      "title": "The Geometry of Action-Induced Change in World Models",
+      "url": "https://arxiv.org/abs/2612.39633",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.39740": {
+      "last_pushed_date": "2026-12-24",
+      "title": "ALBUM: Asset Localization By Unified Matching",
+      "url": "https://arxiv.org/abs/2612.39740",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.39703": {
+      "last_pushed_date": "2026-12-24",
+      "title": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback",
+      "url": "https://arxiv.org/abs/2612.39703",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.37079": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "url": "https://arxiv.org/abs/2612.37079",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.39604": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+      "url": "https://arxiv.org/abs/2612.39604",
+      "marked_at": "2026-12-24T12:09:06Z"
+    },
+    "arxiv:2612.39366": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Benchmarking Tool-Grounded Intent Classification of Multimodal Agents with Everyday Requests and Twin Tools",
+      "url": "https://arxiv.org/abs/2612.39366",
+      "marked_at": "2026-12-24T12:09:06Z"
+    }
+  },
+  "updated_at": "2026-12-24T12:10:20Z",
+  "last_digest": "D:\\badou\\课后作业\\week11_ai_digest_skill\\sample_output\\real_live_digest\\digest_2026-12-24.md"
+}

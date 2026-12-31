@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>上下文窗口观察台 · 八斗投研工作台</title>
+<style>
+  :root{
+    --bg:#F4F6F9; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B; --faint:#94A3B8;
+    --line:#E2E8F0; --line2:#CBD5E1;
+    --navy:#1E3A5F; --teal:#2E86AB; --skills:#7FB3D5; --memory:#C2761B; --hist:#217B45;
+    --warn:#B45309; --danger:#B91C1C;
+    --mono:Consolas,"Cascadia Mono","Courier New",monospace;
+    --sans:"Segoe UI","Microsoft YaHei",-apple-system,sans-serif;
+    --serif:Cambria,Georgia,"Songti SC",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;
+    -webkit-font-smoothing:antialiased}
+  button{font-family:inherit;font-size:13px;cursor:pointer;border-radius:6px;border:1px solid var(--line2);
+    background:#fff;color:var(--ink);padding:6px 12px;transition:border-color .15s,color .15s}
+  button:hover{border-color:var(--teal);color:var(--teal)}
+  button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  button.primary:hover{background:#16304f;color:#fff;border-color:#16304f}
+  button.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+  button.danger:hover{background:#991b1b;color:#fff;border-color:#991b1b}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  select,input,textarea{font-family:inherit;font-size:13px;border:1px solid var(--line2);border-radius:6px;
+    padding:6px 9px;color:var(--ink);background:#fff}
+  select:focus,textarea:focus,input:focus{outline:2px solid #cfe4f0;outline-offset:-1px;border-color:var(--teal)}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* 顶栏 */
+  .top{display:flex;align-items:center;gap:14px;padding:16px 28px 10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .mark{font-size:11px;letter-spacing:.18em;color:var(--teal);border:1px solid #cfe4f0;background:#eef7fc;
+    border-radius:3px;padding:2px 6px;font-weight:600}
+  h1{font-size:19px;margin:0;font-weight:600;letter-spacing:.2px;color:var(--ink)}
+  h1 em{font-style:normal;color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+  .top .sp{flex:1}
+  .pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:20px;
+    padding:3px 10px;display:inline-flex;align-items:center;gap:6px}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--hist)}
+  .pill.warn .dot{background:var(--memory)}
+
+  /* 控制条 */
+  .controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 28px 14px}
+  .ctl{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .ctl b{color:var(--ink);font-weight:600}
+  .toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:20px;
+    padding:4px 11px;font-size:12.5px;color:var(--muted);background:#fff;cursor:pointer;user-select:none}
+  .toggle input{display:none}
+  .toggle.on{border-color:var(--teal);color:var(--teal);background:#eef7fc}
+  .toggle i{width:6px;height:6px;border-radius:50%;background:var(--line2)}
+  .toggle.on i{background:var(--teal)}
+
+  /* 提问 */
+  .ask{padding:0 28px 14px}
+  .askbox{display:flex;gap:10px;align-items:stretch}
+  .askbox textarea{flex:1;min-height:52px;max-height:132px;resize:vertical;line-height:1.55;
+    box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .askbox .side{display:flex;flex-direction:column;gap:8px;width:112px}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .chip{font-size:12px;color:var(--teal);border:1px solid #cfe4f0;border-radius:20px;padding:4px 12px;
+    background:#fff;cursor:pointer}
+  .chip:hover{background:#eef7fc}
+
+  /* 轨迹 */
+  .track{margin:0 28px 28px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden}
+  .trackhead{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line)}
+  .trackhead h2{font-size:13px;margin:0;letter-spacing:.04em;color:var(--ink);font-weight:600}
+  .trackhead .sub{font-size:11.5px;color:var(--faint)}
+  .trackhead .sp{flex:1}
+  .curve{display:block;width:100%;height:118px;border-bottom:1px solid var(--line);
+    background:linear-gradient(#fbfcfe,#fff)}
+  .rows{padding:18px 18px 24px;max-height:calc(100vh - 300px);overflow:auto}
+  .tl{position:relative}
+  .tl::before{content:"";position:absolute;left:16px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .row{display:grid;grid-template-columns:34px 1fr;gap:0;margin-bottom:9px}
+  .row .rail{position:relative}
+  .row .dot{position:absolute;left:50%;transform:translateX(-50%);top:15px;width:9px;height:9px;
+    border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2)}
+  .dot.q{background:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+  .dot.l{background:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+  .dot.t{background:#fff;box-shadow:0 0 0 1px var(--line2)}
+  .dot.a{background:var(--hist);box-shadow:0 0 0 1px var(--hist)}
+  .dot.m{background:var(--memory);box-shadow:0 0 0 1px var(--memory)}
+  .dot.s{background:#fff;box-shadow:0 0 0 1px var(--line2)}
+  /* 「上一段对话已经写入」的提示条：开新会话后出现在轨迹区顶部，看一眼就可以关掉 */
+  .notice{display:flex;align-items:flex-start;gap:10px;margin:10px 6px 4px;padding:10px 12px;
+    border:1px solid #cfe0ec;background:#f6fafd;border-radius:8px;color:#334155;font-size:12.5px;line-height:1.7}
+  .notice b{color:var(--teal)}
+  .notice.warn{border-color:#f0dcc2;background:#fffdf7}
+  .notice .sp{flex:1}
+  .notice button{flex:0 0 auto;padding:2px 10px;font-size:11.5px}
+
+  .card{border:1px solid var(--line);border-radius:10px;background:#fff;transition:box-shadow .18s,border-color .18s}
+  .card.open{box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);border-color:var(--line2)}
+  .card.q{background:#fbfcfe;border-color:var(--line)}
+
+  .head{display:flex;align-items:center;gap:10px;padding:10px 13px;width:100%;text-align:left;
+    border:none;background:transparent;border-radius:10px;cursor:pointer;font-size:13px;color:var(--ink)}
+  .head:hover{background:#fafbfd}
+  .head:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+  .badge{flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:600;border-radius:4px;
+    padding:2px 7px;letter-spacing:.04em}
+  .badge.q{background:var(--navy);color:#fff}
+  .badge.l{color:var(--teal);border:1px solid #cfe4f0;background:#f2f9fd}
+  .badge.t{color:#475569;border:1px solid var(--line2);background:#f8fafc}
+  .badge.a{color:var(--hist);border:1px solid #cfe6d8;background:#f3faf5}
+  .badge.m{color:var(--memory);border:1px solid #f0dcc2;background:#fffaf2}
+  .title{color:var(--ink);font-weight:600;white-space:nowrap}
+  .sub{color:var(--faint);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .head .sp{flex:1}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+  .pct{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .pct.hot{color:var(--danger);font-weight:600}
+  .caret{color:var(--faint);font-size:10px;transition:transform .18s;width:12px;text-align:center}
+  .card.open .caret{transform:rotate(180deg)}
+  .flag{font-size:10.5px;color:var(--warn);border:1px solid #f0dcc2;background:#fffaf2;border-radius:3px;
+    padding:1px 5px;white-space:nowrap}
+
+  /* 折叠行里的窗口构成条 */
+  .mini{flex:0 0 132px;height:8px;border-radius:2px;background:#f1f5f9;display:flex;overflow:hidden}
+  .mini i{display:block;height:100%}
+  .level{flex:0 0 132px;height:2px;border-radius:1px;background:#eef2f7;margin-left:0;overflow:hidden;display:none}
+
+  /* 展开体 */
+  .body{padding:2px 16px 16px 16px;border-top:1px solid var(--line)}
+  .body .sect{margin-top:12px}
+  .sectlabel{font-size:11px;color:var(--faint);letter-spacing:.08em;margin-bottom:7px}
+  .ledgerline{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin:10px 0 4px;
+    font-size:12px;color:var(--muted)}
+  .ledgerline b{color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px}
+  .ledgerline .warn{color:var(--warn);font-weight:600}
+
+  .blocks{display:flex;flex-direction:column;gap:2px}
+  .blk{display:grid;grid-template-columns:104px 1fr 78px 56px;gap:10px;align-items:center;
+    padding:4px 6px;border-radius:5px;font-size:12.5px}
+  .blk:hover{background:#fafbfd}
+  .blk .k{display:flex;align-items:center;gap:7px;color:#334155}
+  .blk .sw{width:8px;height:8px;border-radius:2px;flex:0 0 8px}
+  .blk .bar{height:6px;border-radius:3px;background:#f1f5f9;overflow:hidden}
+  .blk .bar i{display:block;height:100%;border-radius:3px}
+  .blk .v{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .blk .s{font-family:var(--mono);text-align:right;color:var(--faint);font-size:11.5px}
+
+  .msgs{display:flex;flex-direction:column;gap:1px}
+  .m{display:grid;grid-template-columns:66px 1fr 92px;gap:10px;padding:7px 8px;border-radius:6px;
+    align-items:start}
+  .m:hover{background:#fafbfd}
+  .m .rk{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:2px}
+  .m .text{font-size:12.5px;line-height:1.55;color:#334155;white-space:pre-wrap;word-break:break-word;
+    max-height:52px;overflow:hidden;cursor:pointer}
+  .m.open .text{max-height:none}
+  .m .meta{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--ink);
+    font-variant-numeric:tabular-nums}
+  .m .meta .sh{display:block;color:var(--faint);font-size:10.5px}
+  .m .meta .hot{color:var(--warn)}
+  .handle{display:inline-block;margin-left:6px;font-size:11px;color:var(--memory);border:1px solid #f0dcc2;
+    background:#fffaf2;border-radius:10px;padding:1px 8px;cursor:pointer}
+  .handle:hover{background:#fff3e6}
+
+  .notebox{border:1px solid #f0dcc2;background:#fffdf7;border-radius:6px;padding:9px 11px;
+    font-size:12px;line-height:1.6;color:#8a5a1a;margin-top:10px}
+  .notebox b{color:var(--warn)}
+
+  /* 工具体 */
+  .args{font-family:var(--mono);font-size:11.5px;color:#475569;background:#f8fafc;border:1px solid var(--line);
+    border-radius:6px;padding:8px 10px;white-space:pre-wrap;word-break:break-all}
+  .obs{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:#334155;background:#f8fafc;
+    border:1px solid var(--line);border-radius:6px;padding:9px 11px;max-height:240px;overflow:auto;
+    white-space:pre-wrap;word-break:break-word}
+  .ok{color:var(--hist);font-size:11.5px}
+  .bad{color:var(--danger);font-size:11.5px}
+
+  /* 回答 */
+  .answer{font-family:var(--serif);font-size:14.5px;line-height:1.78;color:#1c2536;
+    padding:12px 16px 4px}
+  .answer p{margin:0 0 .55em}
+  .answer h4{font-family:var(--sans);font-size:13.5px;color:var(--navy);margin:1em 0 .35em;
+    letter-spacing:.01em}
+  .answer ol,.answer ul{margin:.2em 0 .7em;padding-left:1.5em}
+  .answer li{margin:.15em 0}
+  .answer b{font-weight:600;color:#111827}
+  .answer code{font-family:var(--mono);font-size:12.5px;background:#f1f5f9;border-radius:3px;
+    padding:0 4px}
+  .answer table{border-collapse:collapse;margin:.4em 0 .9em;font-family:var(--sans);font-size:12.5px}
+  .answer th,.answer td{border:1px solid var(--line);padding:5px 11px;text-align:left;vertical-align:top;
+    line-height:1.6}
+  .answer th{background:#f6f9fc;color:var(--navy);font-weight:600}
+  .answer tr:nth-child(even) td{background:#fbfcfe}
+  .facts{display:flex;gap:18px;flex-wrap:wrap;padding:6px 16px 14px;font-size:11.5px;color:var(--muted);
+    border-top:1px dashed var(--line);margin-top:8px}
+  .facts b{font-family:var(--mono);color:var(--ink)}
+
+  .empty{padding:26px 18px 30px;color:var(--muted);font-size:13px;line-height:2}
+  .empty b{color:var(--ink)}
+
+  /* 记忆条目与写入记录 */
+  .mentry{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:7px 8px;border-radius:6px;
+    font-size:12.5px;align-items:start}
+  .mentry:hover{background:#fafbfd}
+  .mkind{font-family:var(--mono);font-size:10.5px;border-radius:3px;padding:1px 6px;display:inline-block;
+    white-space:nowrap}
+  .k-fact{background:#eef4fb;color:#1E3A5F}
+  .k-preference{background:#fff4e6;color:#B45309}
+  .k-decision{background:#eefaf2;color:#217B45}
+  .k-task{background:#f3f0fb;color:#5B4B9A}
+  .mtext{color:#334155;line-height:1.55}
+  .mmeta{color:#94A3B8;font-size:11px;margin-top:3px;display:flex;gap:10px;flex-wrap:wrap}
+  .mmeta code{font-family:var(--mono);font-size:10.5px;color:#64748B}
+  .verdict{font-family:var(--mono);font-size:10.5px;border-radius:3px;padding:1px 6px;white-space:nowrap}
+  .v-ok{background:#eefaf2;color:var(--hist)}
+  .v-no{background:#fdecec;color:var(--danger)}
+  .v-sup{background:#fff4e6;color:var(--warn)}
+
+  /* 记忆库抽屉 */
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:466px;background:#fff;border-left:1px solid var(--line);
+    box-shadow:-14px 0 44px rgba(15,23,42,.14);transform:translateX(103%);transition:transform .22s ease;
+    z-index:25;display:flex;flex-direction:column}
+  .drawer.show{transform:none}
+  .drawerhd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .drawerhd .sp{flex:1}
+  .dtab{font-size:12.5px;padding:5px 11px;border-radius:16px;border:1px solid transparent;background:transparent;
+    color:var(--muted)}
+  .dtab:hover{color:var(--teal);border-color:var(--line)}
+  .dtab.on{background:#eef7fc;border-color:#cfe4f0;color:var(--navy);font-weight:600}
+  .drawerbd{overflow:auto;padding:14px 16px 28px}
+
+  /* 工具清单 */
+  .toolcard{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;
+    background:#fcfdfe}
+  .thd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .thd code{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--navy)}
+  .ttok{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .tdesc{font-size:12px;line-height:1.75;color:#334155;white-space:pre-wrap}
+  .tdesc b{color:var(--ink);font-weight:600}
+  .tparams{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .tp{display:grid;grid-template-columns:104px 1fr;gap:10px;font-size:11.5px;padding:5px 0;
+    align-items:start;border-bottom:1px solid #f4f7fa}
+  .tp:last-child{border-bottom:none}
+  .tpn{display:flex;flex-direction:column;gap:2px}
+  .tp code{font-family:var(--mono);color:var(--ink);font-size:11.5px}
+  .tp code i{color:var(--danger);font-style:normal;margin-left:1px}
+  .ttype{font-family:var(--mono);color:var(--faint);font-size:10.5px}
+  .tdesc2{color:#64748B;line-height:1.6}
+  .tenum{display:block;margin-top:3px;font-family:var(--mono);font-size:10.5px;color:var(--teal)}
+
+  /* 会话列表 */
+  .sess{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fcfdfe;overflow:hidden}
+  .sess .sh{display:flex;align-items:center;gap:8px;padding:8px 11px;cursor:pointer;font-size:12.5px}
+  .sess .sh:hover{background:#f6fafc}
+  .sess .sh .idx{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .sess .sh .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+  .sess .sh .mt{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap}
+  .sess .msgs{display:none;border-top:1px solid var(--line);max-height:420px;overflow:auto;padding:6px 10px 10px}
+  .sess.open .msgs{display:block}
+  .smsg{padding:6px 0;border-bottom:1px dashed #eef2f7;font-size:11.5px;line-height:1.6}
+  .smsg:last-child{border-bottom:none}
+  .smsg .sm{display:flex;gap:8px;font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-bottom:2px}
+  .smsg .sm .r{color:var(--navy)}
+  .smsg .sm .r.tool{color:var(--teal)}
+  .smsg .sc{color:#3a3a3a;white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:hidden;cursor:pointer}
+  .smsg.open .sc{max-height:none}
+  .smsg .scall{font-family:var(--mono);font-size:10.5px;color:var(--teal);background:#f4fafd;
+    border:1px solid #d9edf7;border-radius:4px;padding:4px 7px;margin-top:4px;
+    word-break:break-all;line-height:1.5}
+  .ssearch{display:flex;gap:6px;margin-bottom:10px}
+  .ssearch input{flex:1;font-size:12px;padding:5px 9px}
+  .ssearch button{font-size:12px;padding:5px 10px}
+  .shit{border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin-bottom:8px;background:#fff}
+  .shit .shm{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-bottom:4px;
+    display:flex;gap:8px;flex-wrap:wrap}
+  .shit .sht{font-size:11.5px;color:#334155;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+  .dstats{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:12px}
+  .dstats b{color:var(--ink);font-family:var(--mono)}
+  .dlabel{font-size:11px;color:var(--faint);letter-spacing:.08em;margin:16px 0 6px;
+    padding-top:10px;border-top:1px dashed var(--line)}
+  .mact{display:flex;align-items:center;gap:10px;padding:8px 0 10px;border-bottom:1px dashed var(--line);
+    margin-bottom:10px}
+  .mact button{white-space:nowrap;flex:0 0 auto}
+  .mact .sub{flex:1;min-width:0;font-size:11px;color:var(--faint);white-space:normal;line-height:1.5}
+  .spin{display:inline-block;width:10px;height:10px;border:2px solid #d7e3ec;border-top-color:var(--teal);
+    border-radius:50%;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .running{font-size:11px;color:var(--teal);display:inline-flex;align-items:center;gap:5px}
+
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.38);display:none;align-items:center;
+    justify-content:center;padding:28px;z-index:30}
+  .modal.show{display:flex}
+  .modal .box{background:#fff;border-radius:10px;max-width:900px;width:100%;max-height:84vh;
+    display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(15,23,42,.22)}
+  .modal .hd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);
+    font-size:12.5px;color:var(--ink);font-weight:600}
+  .modal .hd .sp{flex:1}
+  .modal .bd{overflow:auto;padding:13px 16px;font-family:var(--mono);font-size:12px;white-space:pre-wrap;
+    line-height:1.6}
+  @media (max-width:860px){
+    .row{grid-template-columns:26px 1fr}
+    .mini{flex-basis:70px}
+    .m{grid-template-columns:58px 1fr}
+    .m .meta{grid-column:2;text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">八斗投研</span>
+    <h1>上下文窗口观察台<em>模型每一轮看到的，就是窗口里的这些</em></h1>
+  </div>
+  <span class="sp"></span>
+  <span class="pill" id="counterPill"><span class="dot"></span><span id="counterText">计数方式…</span></span>
+  <span class="pill" id="sessionPill"><span class="dot"></span><span id="sessionText">会话 —</span></span>
+</header>
+
+<section class="controls">
+  <span class="ctl">预算
+    <select id="budgetPreset">
+      <option value="64000">64k</option>
+      <option value="32000">32k</option>
+      <option value="8000">8k</option>
+      <option value="custom">自定义</option>
+    </select>
+    <input id="budget" type="number" value="64000" step="1000" min="2000" class="mono" style="width:88px" />
+  </span>
+  <span class="ctl">策略
+    <select id="strategy">
+      <option value="none">不压缩</option>
+      <option value="window">滑动窗口</option>
+      <option value="truncate">硬截断</option>
+      <option value="summary">摘要</option>
+      <option value="externalize">外置 + 句柄</option>
+    </select>
+  </span>
+  <span class="toggle on" id="tgMemory" title="关掉只是不再每轮自动注入；模型仍可自己调 memory_search / memory_write"><i></i>自动注入记忆</span>
+  <span class="toggle on" id="tgSkills"><i></i>带技能索引</span>
+  <span class="toggle" id="tgSkillBody"><i></i>命中后加载技能正文</span>
+  <button id="newSession" title="把当前这段对话写入会话记录，然后清空上下文，开始一段新对话">写入并开新会话</button>
+  <span class="toggle on" id="tgCloseFlush"
+    title="开着：开新会话之前，自动把上一段对话提炼成长期记忆（要调一次模型）；关掉：只写入会话记录"><i></i>开新会话前提炼记忆</span>
+  <button id="memBtn">记忆库 <b class="mono" id="memCount" style="color:var(--memory)">—</b></button>
+  <button id="sessBtn">会话 <b class="mono" id="sessCount" style="color:var(--hist)">—</b></button>
+  <button id="toolsBtn">工具 <b class="mono" id="toolCount" style="color:var(--teal)">—</b></button>
+  <button id="flushBtn" disabled>提炼记忆</button>
+  <span class="sp"></span>
+  <span class="ctl" id="cfgHint" style="color:#94A3B8">改配置立即对下一轮生效</span>
+</section>
+
+<section class="ask">
+  <div class="askbox">
+    <textarea id="question" placeholder="问一个问题。需要整章通读的题会把窗口撑起来。"></textarea>
+    <div class="side">
+      <button id="go" class="primary">跑一轮</button>
+      <button id="clear">清空轨迹</button>
+    </div>
+  </div>
+  <div class="examples" id="examples"></div>
+</section>
+
+<section class="track">
+  <div class="trackhead">
+    <h2>执行轨迹</h2>
+    <span class="sub" id="trackSub">一次提问 = 你的一轮 + 模型若干轮 + 每次工具调用</span>
+    <span class="sp"></span>
+    <span class="sub" id="legendText">窗口占用：<b class="mono" id="headTotal">—</b> / <b class="mono" id="headBudget">64,000</b></span>
+  </div>
+  <svg class="curve" id="curve" viewBox="0 0 1000 118" preserveAspectRatio="none"></svg>
+  <div class="rows" id="rows">
+    <div class="empty">
+      <b>还没有轨迹。</b>左边写一个问题，按「跑一轮」——<br />
+      这里会按时间顺序长出：你的一轮、模型的每一轮（折叠着，点开看那一轮的窗口构成）、每一次工具调用。<br />
+      模型那一行右边的小条，就是它这一轮窗口里五块的占比；点开看具体是哪几条消息、各占多少。
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <div class="hd"><span id="modalTitle">原文</span><span class="sp"></span>
+      <button id="modalClose">关闭</button></div>
+    <div class="bd" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="confirm">
+  <div class="box" style="max-width:440px">
+    <div class="hd"><span id="cfTitle">确认</span><span class="sp"></span></div>
+    <div class="bd" id="cfBody" style="font-family:var(--sans);font-size:13px;line-height:1.8;color:#334155"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line)">
+      <button id="cfCancel">取消</button>
+      <button id="cfOk" class="danger">确定</button>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawerhd">
+    <button class="dtab on" id="tabMem">记忆库</button>
+    <button class="dtab" id="tabSess">会话</button>
+    <button class="dtab" id="tabTools">工具</button>
+    <span class="sp"></span>
+    <button id="drawerClose">关闭</button>
+  </div>
+  <div class="drawerbd" id="drawerBody"></div>
+</aside>
+
+<script>
+// ------------------------------------------------------------------ 常量
+const COLOR = {
+  system:"#1E3A5F", tools:"#2E86AB", skills:"#7FB3D5", memory:"#C2761B", history:"#217B45",
+};
+const NAME = {system:"system 提示", tools:"工具 schema", skills:"技能索引", memory:"记忆块", history:"历史"};
+// 策略在界面上的叫法（账本里存的是 none / window 这类内部名）
+const STRAT_NAME = {none:"不压缩", window:"滑动窗口", truncate:"硬截断", summary:"摘要", externalize:"外置 + 句柄"};
+// 压缩从哪里开始 = (预算 - 预留) × 阈值。两个参数取自 /meta，和后端 ContextManager 用的是同一份数；
+// 前端自己另写一个式子，图上的线就会画在后端根本不会触发的位置。
+function triggerOf(budget){
+  const d = (S.meta && S.meta.defaults) || {};
+  return Math.round((budget - (d.reserve || 0)) * (d.threshold || 0.8));
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => (
+  {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => (n == null || isNaN(n)) ? "—" : Number(n).toLocaleString("en-US");
+const pct = (a, b) => b ? (a / b * 100) : 0;
+
+const S = {
+  meta:null, session:null,
+  turns:[],                 // [{no, question, items:[], answer, usage, error, running}]
+  open:new Set(),           // 展开的行： "l:{turn}:{round}" / "t:{turn}:{step}" / "m:{turn}:{round}:{i}"
+  running:false,
+  pinned:false,             // 轨迹区是否贴底（用户手动滚到底才跟）
+  memory:null,              // 记忆库快照（GET /memory）
+  sessions:null,            // 会话库快照（GET /sessions）
+  sessionSearch:null,       // 最近一次会话检索结果
+  openSessions:new Set(),   // 展开了哪几个会话的消息
+  sessionMsgs:{},           // {session_id: [消息]}；缓存已读过的，重画时不用再拉一次
+  drawerOpen:false,
+  drawerTab:"memory",       // memory | sessions | tools
+  flushing:false,
+  closing:false,            // 正在结束当前会话（等上一轮跑完、写入、提炼）
+  notice:null,              // 开新会话后的提示条：{text, warn}
+};
+
+// ------------------------------------------------------------------ 接口
+async function api(path, body){
+  const r = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(body || {})});
+  if (!r.ok){
+    let m = r.status + " " + r.statusText; try{ m = (await r.json()).detail || m; }catch(e){}
+    const err = new Error(m); err.status = r.status; throw err;
+  }
+  return r.json();
+}
+
+async function boot(){
+  try { S.meta = await fetch("/meta").then(r => r.json()); }
+  catch(e){ $("counterText").textContent = "服务不可用"; $("sessionText").textContent = e.message; return; }
+
+  $("counterText").textContent = S.meta.exact_counter
+    ? "精确计数 · " + (S.meta.tokenizer || "Qwen3-0.6B") + " tokenizer" : "估算计数 · 按字数";
+  $("counterPill").className = "pill" + (S.meta.exact_counter ? "" : " warn");
+  $("toolCount").textContent = (S.meta.tools || []).length;
+  $("budget").value = S.meta.defaults.budget;
+  $("strategy").value = S.meta.defaults.strategy;
+  $("headBudget").textContent = fmt(S.meta.defaults.budget);
+
+  $("examples").innerHTML = (S.meta.examples || []).map((e, i) =>
+    `<span class="chip" data-ex="${i}" title="${esc(e.note)}">${esc(e.q.length > 40 ? e.q.slice(0,40) + "…" : e.q)}</span>`
+  ).join("");
+  $("examples").querySelectorAll(".chip").forEach(el => {
+    el.onclick = () => {
+      $("question").value = S.meta.examples[+el.dataset.ex].q;
+      $("question").focus();
+    };
+  });
+  await newSession();
+  await loadMemory();
+}
+
+// 「写入并开新会话」：先把当前这段对话完整写好，再清空上下文开始新对话。
+//
+// 分两步，顺序不能反：
+//   ① 结束旧会话（POST /session/close）：服务端等这一轮跑完，把还没写进会话记录的消息补上，
+//      按开关决定要不要把整段对话提炼成长期记忆，然后把这个会话从内存里清掉；
+//   ② 清空页面上的轨迹，开一个新的空会话。
+// 旧对话不会丢：它已经躺在右上「会话」抽屉里；提炼出来的条目在「记忆库」抽屉里。
+// 想换预算或策略又不想结束对话，直接改顶栏的设置就行（下一轮生效），不必点这个按钮。
+async function newSession(){
+  const cfg = {budget: parseInt($("budget").value,10) || 64000, strategy: $("strategy").value,
+    memory: tg("tgMemory"), skills: tg("tgSkills"), skills_body: tg("tgSkillBody")};
+  const old = S.session;
+  if (S.closing) return;
+  S.closing = true;
+  $("newSession").disabled = true;
+  try{
+    let note = null;
+    if (old && old.session_id){
+      const wantFlush = tg("tgCloseFlush");
+      $("newSession").innerHTML = '<span class="spin"></span> 写入中';
+      $("cfgHint").textContent = "正在结束当前会话：等这一轮跑完，把对话写进会话记录"
+        + (wantFlush ? "，并提炼成长期记忆…" : "…");
+      try {
+        const c = await api("/session/close", {session_id: old.session_id, flush: wantFlush});
+        note = closeNote(c, wantFlush);
+      } catch (e) {
+        if (e.status !== 404){
+          // 旧会话没结束成（比如上一轮还在跑），就保持现状，不另开新会话
+          $("cfgHint").textContent = "没能结束当前会话：" + e.message;
+          return;
+        }
+        // 404：这个会话在服务端已经不存在了（比如服务重启过），没有东西可写，直接开新的
+      }
+    }
+    // 上下文清空：页面上的轨迹、展开状态、轮次编号都从零开始；服务端的新会话本身没有历史
+    S.turns = []; S.open = new Set(); S.turnSeq = 0; S.notice = note;
+    const r = await api("/session", cfg);
+    S.session = r;
+    $("sessionText").textContent = "会话 " + r.session_id + " · " + fmt(cfg.budget);
+    $("headBudget").textContent = fmt(cfg.budget);
+    $("cfgHint").textContent = cfgHintText();
+    if (note) await Promise.all([loadSessions(), loadMemory()]);
+  }catch(e){ $("sessionText").textContent = "开会话失败：" + e.message; }
+  finally {
+    S.closing = false;
+    $("newSession").disabled = false;
+    $("newSession").textContent = "写入并开新会话";
+    render();
+  }
+}
+// 把 /session/close 的返回拼成一句给看页面的人读的话
+function closeNote(c, wantFlush){
+  const parts = [];
+  const n = c.messages || 0;
+  parts.push(n ? `上一段对话（${n} 条消息）已完整写入「会话」记录` : "上一段对话没有内容，无需写入");
+  if (wantFlush){
+    if (c.flush_error) return {text:`${parts[0]}；但提炼记忆没有成功：${esc(c.flush_error)}`, warn:true};
+    if (c.flush){
+      const a = c.flush.accepted || 0, rj = c.flush.rejected || 0;
+      parts.push(`提炼成长期记忆：写入 <b>${a}</b> 条${rj ? `，被闸拦下 ${rj} 条` : ""}（见右上「记忆库」的写入记录）`);
+    }
+  }
+  return {text: parts.join("；") + "。", warn:false};
+}
+const tg = id => $(id).classList.contains("on");
+
+// 改预算 / 策略 / 开关：直接更新当前会话，下一轮生效，不动历史。
+// 每轮组装时 worker 现建 ContextManager 并读 sess.budget / sess.strategy，所以不必重建会话。
+let cfgTimer = null;
+function syncConfig(){
+  if (!S.session) return;
+  const cfg = {session_id: S.session.session_id,
+    budget: parseInt($("budget").value,10) || 64000,
+    strategy: $("strategy").value,
+    memory: tg("tgMemory"), skills: tg("tgSkills"), skills_body: tg("tgSkillBody")};
+  $("cfgHint").textContent = "已更新 · 下一轮生效（预算 " + fmt(cfg.budget) + "）";
+  clearTimeout(cfgTimer);
+  cfgTimer = setTimeout(async () => {
+    try{
+      const r = await api("/session/config", cfg);
+      S.session = {...S.session, ...r};
+      $("sessionText").textContent = "会话 " + r.session_id + " · " + fmt(r.budget);
+      $("headBudget").textContent = fmt(r.budget);
+      $("cfgHint").textContent = cfgHintText();
+      render();
+    }catch(e){
+      $("cfgHint").textContent = "配置失败：" + e.message;
+    }
+  }, 250);
+  // 立刻把本地显示改过去，别等请求回来
+  S.session = {...S.session, budget: cfg.budget, strategy: cfg.strategy};
+  $("headBudget").textContent = fmt(cfg.budget);
+  render();
+}
+
+function cfgHintText(){
+  if (!S.session) return "";
+  return "当前：" + S.session.strategy + " · 预算 " + fmt(S.session.budget)
+    + (S.session.memory ? " · 记忆" : "") + (S.session.skills ? " · 技能" : "");
+}
+
+// ------------------------------------------------------------------ 一轮
+async function runTurn(){
+  const q = $("question").value.trim();
+  if (!q || S.running || S.closing) return;
+  if (!S.session) await newSession();
+  if (!S.session) return;
+
+  const turn = {no:(S.turnSeq = (S.turnSeq || 0) + 1), question:q, items:[], answer:"", usage:{}, error:"", running:true};
+  S.turns.push(turn);
+  S.running = true;
+  $("go").disabled = true; $("go").innerHTML = '<span class="spin"></span> 运行中';
+  render();
+
+  try{
+    const resp = await fetch("/turn", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({session_id:S.session.session_id, question:q})});
+    // 非 2xx 时把后端写在 detail 里的原因带出来（例如「这个会话上一轮还没跑完」），
+    // 只显示状态码的话，看页面的人不知道该做什么。
+    if (!resp.ok){
+      let m = resp.status + " " + resp.statusText;
+      try{ m = (await resp.json()).detail || m; }catch(e){}
+      throw new Error(m);
+    }
+    const reader = resp.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    while (true){
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream:true});
+      const parts = buf.split("\n\n"); buf = parts.pop();
+      for (const p of parts){
+        if (!p.startsWith("data: ")) continue;
+        let ev; try{ ev = JSON.parse(p.slice(6)); }catch(e){ continue; }
+        handle(ev, turn); render();
+      }
+    }
+  }catch(e){ turn.error = e.message; }
+  finally{
+    turn.running = false; S.running = false;
+    $("go").disabled = false; $("go").textContent = "跑一轮";
+    render();
+    loadMemory();          // 这一轮里模型可能调了 memory_write / session_search
+    loadSessions();        // 每轮结束都会落盘，会话数与消息数要跟着变
+  }
+}
+
+function handle(ev, turn){
+  switch(ev.type){
+    case "prep": turn.prep = ev; break;
+    case "context":
+      turn.items.push({type:"llm", round:ev.round, ledger:ev.ledger, window:ev.window || []});
+      break;
+    case "compaction": {
+      const arr = Array.isArray(ev.actions) ? ev.actions : [ev.actions];
+      const llm = [...turn.items].reverse().find(x => x.type === "llm");
+      if (llm) llm.compactions = arr;
+      break;
+    }
+    case "tool_start":
+      turn.items.push({type:"tool", step:ev.step, tool:ev.tool, args:ev.args, obs:null, ok:null, tokens:null});
+      break;
+    case "step": {
+      const st = ev.step || {};
+      const cur = [...turn.items].reverse().find(x => x.type === "tool" && x.step === st.step);
+      const item = cur || {type:"tool", step:st.step};
+      item.tool = st.tool || item.tool;
+      item.args = st.args || item.args;
+      item.obs = st.observation || "";
+      item.ok = st.ok; item.latency = st.latency_ms;
+      item.tokens = ev.obs_tokens != null ? ev.obs_tokens : null;
+      if (!cur) turn.items.push(item);
+      break;
+    }
+    case "final": turn.answer = ev.answer || ""; turn.usage = ev.usage || {}; break;
+    case "summary": turn.elapsed = ev.elapsed_ms; break;
+    case "error": turn.error = ev.message || "未知错误"; break;
+  }
+}
+
+// ------------------------------------------------------------------ 渲染
+function render(){
+  renderHead(); renderCurve(); renderRows();
+  const canFlush = !!S.session && S.turns.length > 0 && !S.running && !S.flushing;
+  $("flushBtn").disabled = !canFlush;
+}
+
+function allLlm(){
+  const out = [];
+  // 新会话的分隔线没有 items，遍历时跳过
+  S.turns.forEach(t => (t.items || []).forEach((it, i) => { if (it.type === "llm") out.push({t, it, i}); }));
+  return out;
+}
+
+function renderHead(){
+  const llm = allLlm();
+  const last = llm.length ? llm[llm.length-1] : null;
+  $("headTotal").textContent = last ? fmt(last.it.ledger.total) : "—";
+  $("headBudget").textContent = fmt((S.session && S.session.budget) || 64000);
+  const rounds = llm.length;
+  const nTurns = S.turns.length;
+  $("trackSub").textContent = rounds
+    ? `${nTurns} 轮提问 · ${rounds} 次组装 · ${S.turnCount()} 次工具调用`
+    : "一次提问 = 你的一轮 + 模型若干轮 + 每次工具调用";
+}
+S.turnCount = () => S.turns.reduce((a,t) => a + (t.items || []).filter(i => i.type === "tool").length, 0);
+
+function renderCurve(){
+  const svg = $("curve");
+  const pts = allLlm();
+  const budget = (S.session && S.session.budget) || 64000;
+  const W = 1000, H = 118, padL = 26, padR = 104, padT = 16, padB = 16;
+  if (!pts.length){
+    svg.innerHTML = `<text x="${W/2}" y="52" text-anchor="middle" fill="#94A3B8" font-size="11">窗口占用随组装次数上升，会画在这里</text>`;
+    return;
+  }
+  const vals = pts.map(p => p.it.ledger.total || 0);
+  const maxY = Math.max(budget, ...vals) * 1.03;
+  const x = i => padL + (W - padL - padR) * (pts.length === 1 ? 0.5 : i/(pts.length-1));
+  const y = v => padT + (H - padT - padB) * (1 - v/maxY);
+  const thr = triggerOf(budget);
+  const line = vals.map((v,i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  let s = "";
+  s += `<polygon points="${padL},${H-padB} ${line} ${(W-padR)},${H-padB}" fill="#2E86AB" opacity=".06"/>`;
+  s += `<line x1="${padL}" x2="${W-padR}" y1="${y(budget)}" y2="${y(budget)}" stroke="#B91C1C" stroke-width="1" stroke-dasharray="4 3" opacity=".65"/>`;
+  s += `<line x1="${padL}" x2="${W-padR}" y1="${y(thr)}" y2="${y(thr)}" stroke="#B45309" stroke-width="1" stroke-dasharray="2 3" opacity=".65"/>`;
+  s += `<text x="${W-padR+7}" y="${y(budget)+3}" fill="#B91C1C" font-size="10" font-family="Consolas">预算 ${fmt(budget)}</text>`;
+  s += `<text x="${W-padR+7}" y="${y(thr)+13}" fill="#B45309" font-size="10" font-family="Consolas">压缩起点 ${fmt(thr)}</text>`;
+  s += `<polyline points="${line}" fill="none" stroke="#2E86AB" stroke-width="1.6"/>`;
+  pts.forEach((p,i) => {
+    const over = vals[i] > budget;
+    s += `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="2.8"
+      fill="${over ? "#B91C1C" : "#2E86AB"}"><title>第 ${p.t.no} 轮 · 第 ${p.it.round} 次组装 · ${fmt(vals[i])} tokens</title></circle>`;
+  });
+  // 末点数值直接标在线尾，省得回头对刻度
+  const lastI = vals.length - 1;
+  s += `<text x="${x(lastI)-4}" y="${y(vals[lastI])-8}" text-anchor="end" fill="#1E3A5F" font-size="10.5"
+        font-family="Consolas" font-weight="600">${fmt(vals[lastI])}</text>`;
+  s += `<text x="${padL}" y="${H-3}" fill="#94A3B8" font-size="9.5" font-family="Consolas">组装 1 … ${pts.length}</text>`;
+  svg.innerHTML = s;
+}
+
+function renderRows(){
+  const box = $("rows");
+  const keepScroll = box.scrollTop;
+  const notice = S.notice
+    ? `<div class="notice${S.notice.warn ? " warn" : ""}"><span>${S.notice.text}</span><span class="sp"></span>
+         <button data-dismiss="1">知道了</button></div>`
+    : "";
+  if (!S.turns.length){
+    box.innerHTML = notice + `<div class="empty"><b>还没有轨迹。</b>左边写一个问题，按「跑一轮」——<br />
+      这里会按时间顺序长出：你的一轮、模型的每一轮（折叠着，点开看那一轮的窗口构成）、每一次工具调用、记忆注入与写入。<br />
+      模型那一行右边的小条，就是它这一轮窗口里五块的占比；点开看具体是哪几条消息、各占多少。<br />
+      这一栏是<b>本次会话</b>的轨迹；点「写入并开新会话」会把它清空并开始新对话，已经写入的历史在右上「会话」抽屉里。</div>`;
+    if (S.notice) box.querySelector('[data-dismiss]').onclick = () => { S.notice = null; renderRows(); };
+    return;
+  }
+  let html = notice + `<div class="tl">`;
+  S.turns.forEach(t => {
+    html += qRow(t);
+    html += memRow(t);
+    (t.items || []).forEach((it, idx) => {
+      html += it.type === "llm" ? llmRow(t, it, idx) : toolRow(t, it);
+    });
+    html += answerRow(t);
+    html += flushRow(t);
+  });
+  html += `</div>`;
+  box.innerHTML = html;
+  if (S.notice) box.querySelector('.notice [data-dismiss]').onclick = () => { S.notice = null; renderRows(); };
+  // 重画会重置滚动位置：用户手动停在底部时才继续贴底，否则保持原位（跑的时候看轨迹头部）
+  box.scrollTop = S.pinned ? box.scrollHeight : keepScroll;
+
+  box.querySelectorAll("[data-toggle]").forEach(el => {
+    el.onclick = e => {
+      if (e.target.classList && e.target.classList.contains("handle")) return;
+      toggleKey(el.dataset.toggle);
+    };
+  });
+  box.querySelectorAll(".handle").forEach(el => {
+    el.onclick = async e => {
+      e.stopPropagation();
+      try{
+        const r = await api("/recall", {session_id:S.session.session_id, handle:el.dataset.h});
+        modal(`句柄 ${el.dataset.h} · ${r.tool} · ${fmt(r.tokens)} tokens`, r.ok ? r.content : ("取不到：" + r.content));
+      }catch(err){ modal("取不到", err.message); }
+    };
+  });
+  box.querySelectorAll("[data-msg]").forEach(el => {
+    el.onclick = e => { e.stopPropagation(); toggleKey(el.dataset.msg); };
+  });
+}
+
+function toggleKey(k){
+  if (S.open.has(k)) S.open.delete(k); else S.open.add(k);
+  renderRows();
+}
+
+function qRow(t){
+  return `<div class="row">
+    <div class="rail"><i class="dot q"></i></div>
+    <div class="card q">
+      <div class="head" style="cursor:default">
+        <span class="badge q">Q</span>
+        <span class="title">第 ${t.no} 轮提问</span>
+        <span class="sub">${esc(t.question)}</span>
+        ${t.running ? `<span class="sp"></span><span class="running"><span class="spin"></span> 运行中</span>` : ""}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ── 记忆节点 ──────────────────────────────────────────────────────────────
+// 轨迹里放两个：M（这一轮注入了哪几条）和 M+（一次提炼写了什么、被哪道闸拦了什么）。
+// 记忆不是「设置里的一个列表」，它是每一轮窗口里实打实占着 token 的那几条。
+function entryRow(e){
+  return `<div class="mentry">
+    <span><span class="mkind k-${esc(e.kind)}">${esc(e.kind)}</span></span>
+    <span>
+      <span class="mtext">${esc(e.text)}</span>
+      <div class="mmeta">
+        ${e.key ? `<code>${esc(e.key)}</code>` : ""}
+        ${e.source ? `<span>来源 ${esc(e.source)}</span>` : ""}
+        ${e.created_at ? `<span>记于 ${esc(String(e.created_at).slice(0, 10))}</span>` : ""}
+        ${e.confidence != null && e.confidence !== "" ? `<span>置信 ${esc(e.confidence)}</span>` : ""}
+      </div>
+    </span>
+  </div>`;
+}
+
+function verdictChip(v){
+  if (v === "accepted") return `<span class="verdict v-ok">通过</span>`;
+  if (v === "superseded") return `<span class="verdict v-sup">取代</span>`;
+  if (v === "rejected") return `<span class="verdict v-no">拦下</span>`;
+  return `<span class="verdict">${esc(v || "")}</span>`;
+}
+
+function memRow(t){
+  const p = t.prep;
+  if (!p) return "";
+  if (!p.memory_on) {
+    return `<div class="row"><div class="rail"><i class="dot m"></i></div>
+      <div class="card"><div class="head" style="cursor:default">
+        <span class="badge m">M</span><span class="title">记忆关闭</span>
+        <span class="sub">这一轮 system 里没有记忆块</span></div></div></div>`;
+  }
+  const ents = p.memory_entries || [];
+  const key = `mm:${t.no}`;
+  const open = S.open.has(key);
+  const kinds = {};
+  ents.forEach(e => { kinds[e.kind] = (kinds[e.kind] || 0) + 1; });
+  const kindText = Object.entries(kinds).map(([k, v]) => `${k}×${v}`).join(" · ") || "预算内没有条目";
+  return `<div class="row">
+    <div class="rail"><i class="dot m"></i></div>
+    <div class="card ${open ? "open" : ""}">
+      <button class="head" data-toggle="${key}" aria-expanded="${open}">
+        <span class="badge m">M</span>
+        <span class="title">注入记忆 ${ents.length} 条</span>
+        <span class="sub">${esc(kindText)}</span>
+        <span class="sp"></span>
+        <span class="num">${fmt(p.memory_tokens)}</span><span class="pct">tokens</span>
+        <span class="caret">▼</span>
+      </button>
+      ${open ? `<div class="body">
+        <div class="sectlabel" style="margin-top:12px">这一轮拼在 system 末尾的记忆块（${fmt(p.memory_tokens)} tokens，上限 800）</div>
+        ${ents.map(entryRow).join("") || `<div class="sub">这一轮没有条目进预算</div>`}
+        <div class="sub" style="margin-top:9px;font-size:11.5px;color:#94A3B8;white-space:normal;line-height:1.7">
+          偏好是无条件带的——它不参与关键词召回，因为「金额用万元」和「五家年报的营业收入是多少」字面上不相关。
+          其余条目按「命中分 × 时效衰减（半衰期 30 天）× 类型权重」排序，再按 800 token 裁；
+          800 是上限不是目标，一条都放不下时会报错让人调，而不是静默变空。
+          <br />这里是<b>自动注入</b>的那部分；模型也能自己调 <code>memory_search</code> 按需翻仓库，
+          那条会以工具轮（T）的形式出现在轨迹里。
+        </div>
+      </div>` : ""}
+    </div></div>`;
+}
+
+function flushRow(t){
+  if (!t.flush) return "";
+  const key = `f:${t.no}`;
+  const open = S.open.has(key);
+  const rs = t.flush.results || [];
+  const ok = rs.filter(x => x.verdict !== "rejected").length;
+  const no = rs.filter(x => x.verdict === "rejected").length;
+  return `<div class="row">
+    <div class="rail"><i class="dot m"></i></div>
+    <div class="card ${open ? "open" : ""}">
+      <button class="head" data-toggle="${key}" aria-expanded="${open}">
+        <span class="badge m">M+</span>
+        <span class="title">写入记忆</span>
+        <span class="sub">通过 ${ok} · 拦下 ${no}（候选 ${t.flush.candidates} 条）</span>
+        <span class="sp"></span>
+        <span class="pct">库内 ${t.flush.entries} 条</span>
+        <span class="caret">▼</span>
+      </button>
+      ${open ? `<div class="body">
+        <div class="sectlabel" style="margin-top:12px">候选条目与四道闸的判定</div>
+        ${rs.map(x => `<div class="mentry">
+          <span><span class="mkind k-${esc(x.kind)}">${esc(x.kind)}</span></span>
+          <span>${verdictChip(x.verdict)} <span class="mtext">${esc(x.text)}</span>
+            <div class="mmeta">
+              ${x.key ? `<code>${esc(x.key)}</code>` : ""}
+              <span>闸：${esc(x.gate || "—")}</span>
+              ${x.source ? `<span>来源 ${esc(x.source)}</span>` : ""}
+              <span>置信 ${esc(x.confidence)}</span>
+              ${x.reason ? `<span style="color:#B45309">${esc(x.reason)}</span>` : ""}
+            </div></span>
+        </div>`).join("") || `<div class="sub">没有提取到候选条目</div>`}
+        <div class="sub" style="margin-top:9px;font-size:11.5px;color:#94A3B8;white-space:normal;line-height:1.7">
+          闸的顺序是刻意的：来源（指不回某一轮的直接拒）→ 置信（< 0.6 只进审计）→ 敏感信息 → 冲突（同 key 不拒，改成 supersede 并留旧行）。
+          被拦下的条目只出现在记忆库的「写入记录」里——不写进去，但要能查为什么。
+        </div>
+      </div>` : ""}
+    </div></div>`;
+}
+
+// ── 记忆库抽屉 ────────────────────────────────────────────────────────────
+async function loadMemory(){
+  try { S.memory = await fetch("/memory").then(r => r.json()); }
+  catch (e) { S.memory = null; }
+  if (S.memory) $("memCount").textContent = S.memory.entries.length;
+  if (S.drawerOpen && S.drawerTab === "memory") renderMemory();
+}
+
+// ── 工具清单：模型每轮看到的 schema 原文 ────────────────────────────────────
+// 这一页讲的是「窗口里有什么」，工具描述是常驻块里最大的那一块——所以它值得单独一个视图：
+// 名字、描述、每个参数的类型与是否有枚举，以及它自己占多少 token。
+function renderTools(){
+  const m = S.meta;
+  const box = $("drawerBody");
+  if (!m || !m.tools){ box.innerHTML = `<div class="empty">读不到工具清单。先确认服务在跑。</div>`; return; }
+  // 工具描述本来就带 markdown 粗体（给模型看的强调），展示时也按粗体画，别把 ** 露出来
+  const inlineMd = t => esc(t)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/`(.+?)`/g, "<code>$1</code>");
+  let html = `<div class="dstats">
+      <span>工具 <b>${m.tools.length}</b> 个</span>
+      <span>schema 合计 <b>${fmt(m.tool_schema_tokens)}</b> tokens</span>
+      <span>每轮都付</span>
+    </div>
+    <div class="sub" style="font-size:11.5px;color:#94A3B8;line-height:1.75;white-space:normal;margin-bottom:10px">
+      下面是模型每轮都能看到的原文。描述是<b>给模型看的路由信号</b>，不是给人看的说明——
+      每个描述都写了「什么时候别用我、去用另一个」；参数里的 enum 则是把「选工具」降级成「选参数」。
+    </div>`;
+  m.tools.forEach(t => {
+    const req = t.required || [];
+    html += `<div class="toolcard">
+      <div class="thd"><code>${esc(t.name)}</code><span class="sp"></span>
+        <span class="ttok">${fmt(t.tokens)} tok</span></div>
+      <div class="tdesc">${inlineMd(t.description)}</div>
+      <div class="tparams">
+        ${(t.params || []).map(p => `<div class="tp">
+          <span class="tpn">
+            <code>${esc(p.name)}${req.includes(p.name) ? "<i>*</i>" : ""}</code>
+            <span class="ttype">${esc(p.type || "any")}</span>
+          </span>
+          <span class="tdesc2">${inlineMd(p.description || "")}${(p.enum && p.enum.length)
+            ? `<span class="tenum">可选值：${esc(p.enum.join(" / "))}</span>` : ""}</span>
+        </div>`).join("")}
+      </div>
+    </div>`;
+  });
+  html += `<div class="sub" style="font-size:11px;color:#94A3B8;line-height:1.7;white-space:normal">
+      带 * 的是必填。schema 是<b>每轮都付</b>的固定成本：${m.tools.length} 个工具 ${fmt(m.tool_schema_tokens)} tokens，
+      比一次检索返回的片段还重——所以工具不是越多越好。</div>`;
+  box.innerHTML = html;
+}
+
+function openDrawer(tab){
+  if (tab) S.drawerTab = tab;
+  S.drawerOpen = true;
+  $("drawer").classList.add("show");
+  $("tabMem").classList.toggle("on", S.drawerTab === "memory");
+  $("tabSess").classList.toggle("on", S.drawerTab === "sessions");
+  $("tabTools").classList.toggle("on", S.drawerTab === "tools");
+  renderDrawer();
+  if (S.drawerTab === "memory") loadMemory();
+  if (S.drawerTab === "sessions") loadSessions();
+}
+
+function closeDrawer(){
+  S.drawerOpen = false;
+  $("drawer").classList.remove("show");
+}
+
+function renderDrawer(){
+  if (S.drawerTab === "tools") renderTools();
+  else if (S.drawerTab === "sessions") renderSessions();
+  else renderMemory();
+}
+
+// ── 会话抽屉：DB 里到底存了什么 ────────────────────────────────────────────
+// 这是「短期记忆的落盘」那一层：和记忆条目是两份数据。会话是可以被 session_search
+// 翻的原始历史，条目是策展过的结论——页面上分开摆，才不会把两件事混成一件事。
+async function loadSessions(){
+  try{
+    const r = await fetch("/sessions").then(x => x.json());
+    S.sessions = r;
+    $("sessCount").textContent = r.stats.sessions;
+  }catch(e){ S.sessions = null; }
+  if (S.drawerOpen && S.drawerTab === "sessions") renderSessions();
+}
+
+function renderSessions(){
+  const box = $("drawerBody");
+  const d = S.sessions;
+  if (!d){ box.innerHTML = `<div class="empty">读不到会话库。先确认服务在跑。</div>`; return; }
+  const st = d.stats || {};
+  let html = `<div class="dstats">
+      <span>会话 <b>${st.sessions || 0}</b></span>
+      <span>消息 <b>${fmt(st.messages || 0)}</b> 条</span>
+      <span>原文 <b>${fmt(st.chars || 0)}</b> 字</span>
+    </div>
+    <div class="mact">
+      <button id="clearSessBtn" class="danger">清空会话</button>
+      <span class="sub">只清会话与消息，<b>不动记忆条目</b>；不可撤销</span>
+    </div>
+    <div class="ssearch">
+      <input id="sessQ" placeholder="按词检索历史消息，如「毛利率」「国睿 关联交易」" />
+      <button id="sessGo">检索</button>
+    </div>`;
+
+  // 检索结果（和模型调 session_search 走同一套匹配）
+  if (S.sessionSearch){
+    const r = S.sessionSearch;
+    if (!r.ok){
+      html += `<div class="warnbox" style="font-size:12px">${esc(r.reason || "检索失败")}</div>`;
+    } else if (!r.hits.length){
+      html += `<div class="sub" style="font-size:11.5px;color:#94A3B8;line-height:1.7;margin-bottom:10px">
+        没有命中。<b>没命中不等于没讨论过</b>——换个说法再试。切词：${(r.terms || []).map(esc).join(" / ")}</div>`;
+    } else {
+      html += `<div class="dlabel">检索命中 ${r.hits.length} 条（切词：${(r.terms || []).slice(0, 8).map(esc).join(" / ")}）</div>`;
+      r.hits.forEach(h => {
+        html += `<div class="shit">
+          <div class="shm"><span>会话#${h.session_id} ${esc(h.session_title || "")}</span>
+            <span>${esc(String(h.created_at).slice(0, 16).replace("T", " "))}</span>
+            <span>${esc(h.role)}${h.tool_name ? "(" + esc(h.tool_name) + ")" : ""}</span>
+            <span>全文 ${fmt(h.chars)} 字</span></div>
+          <div class="sht">${esc(h.content)}</div>
+        </div>`;
+      });
+    }
+  }
+
+  if (!(d.sessions || []).length){
+    html += `<div class="empty">还没有落盘的会话。跑一轮问答就会写进来。</div>`;
+  } else {
+    html += `<div class="dlabel">会话列表（新 → 旧，点开看消息）</div>`;
+    d.sessions.forEach(s => {
+      const open = S.openSessions.has(s.id);
+      html += `<div class="sess ${open ? "open" : ""}" data-sess="${s.id}">
+        <div class="sh" data-toggle="${s.id}">
+          <span class="idx">#${s.id}</span>
+          <span class="ttl">${esc(s.title || "（无标题）")}</span>
+          <span class="mt">${s.msg_count} 条</span>
+          <span class="mt">${esc(String(s.started_at).slice(5, 16).replace("T", " "))}</span>
+        </div>
+        <div class="msgs" id="msgs${s.id}">${open ? renderSessionMsgs(s.id) : ""}</div>
+      </div>`;
+    });
+  }
+  html += `<div class="dlabel">库文件</div>
+    <div class="mono" style="font-size:11px;color:#64748B;word-break:break-all">${esc(d.db_path || "")}</div>
+    <div class="sub" style="font-size:11px;margin-top:6px;white-space:normal;line-height:1.7">
+      路径相对项目根。会话与消息存在这个库的 <code>sessions</code> / <code>messages</code> 两张表里，
+      与记忆条目同库不同表。模型可以用 <code>session_search</code> 按词翻这里的原始历史（不走向量、不建 FTS）。</div>`;
+  box.innerHTML = html;
+
+  const cb = $("clearSessBtn");
+  if (cb){ cb.onclick = askClearSessions; cb.disabled = !(st.messages || 0); }
+  const go = $("sessGo");
+  if (go) go.onclick = () => runSessionSearch($("sessQ").value);
+  const q = $("sessQ");
+  if (q) q.addEventListener("keydown", e => { if (e.key === "Enter") runSessionSearch(q.value); });
+
+  box.querySelectorAll("[data-toggle]").forEach(el => {
+    el.onclick = () => toggleSession(+el.dataset.toggle);
+  });
+  // 消息正文点一下展开/收起（长工具原文默认截断）
+  box.querySelectorAll(".smsg .sc").forEach(el => {
+    el.onclick = () => el.classList.toggle("open");
+  });
+}
+
+function renderSessionMsgs(id){
+  const msgs = S.sessionMsgs[id];
+  if (!msgs) return '<div class="sub">读取中…</div>';
+  if (!msgs.length) return '<div class="sub">（没有消息）</div>';
+  return msgs.map(m => {
+    // 工具调用参数在 tool_calls 列（function calling 里正文常为空），要单独画出来，
+    // 否则历史里只剩「调了哪个工具」，看不到「传了什么参数」。
+    let calls = "";
+    if (m.tool_calls){
+      try{
+        const arr = JSON.parse(m.tool_calls);
+        calls = arr.map(c => `<div class="scall">→ ${esc(c.name)}(${esc(c.arguments)})</div>`).join("");
+      }catch(e){ calls = ""; }
+    }
+    const body = (m.content || "").trim();
+    return `<div class="smsg">
+      <div class="sm"><span class="r ${esc(m.role)}">${esc(m.role)}${m.tool_name ? " · " + esc(m.tool_name) : ""}</span>
+        <span>${fmt(m.tokens)} tok</span>
+        <span>${esc(String(m.created_at).slice(11, 19))}</span></div>
+      ${body ? `<div class="sc">${esc(body)}</div>` : (calls ? "" : '<div class="sc" style="color:#94A3B8">（空）</div>')}
+      ${calls}</div>`;
+  }).join("");
+}
+
+async function toggleSession(id){
+  if (S.openSessions.has(id)){ S.openSessions.delete(id); renderSessions(); return; }
+  S.openSessions.add(id);
+  renderSessions();                       // 先显示「读取中…」，避免点了没反应
+  if (S.sessionMsgs[id]) return;          // 读过的直接用缓存
+  try{
+    const r = await fetch(`/sessions/${id}/messages`).then(x => x.json());
+    S.sessionMsgs[id] = r.messages || [];
+  }catch(e){
+    S.sessionMsgs[id] = [];
+  }
+  renderSessions();
+}
+
+async function runSessionSearch(query){
+  const q = (query || "").trim();
+  if (!q) return;
+  try{
+    const r = await api("/sessions/search", {query: q, limit: 8});
+    S.sessionSearch = r;
+  }catch(e){
+    S.sessionSearch = {ok: false, reason: e.message, hits: [], terms: []};
+  }
+  renderSessions();
+}
+
+function askClearSessions(){
+  const st = (S.sessions && S.sessions.stats) || {};
+  confirmBox("清空会话历史？",
+    `将删除 ${st.sessions || 0} 个会话、${fmt(st.messages || 0)} 条消息。` +
+    `记忆条目**不受影响**。删掉之后 session_search 再也翻不到这些历史，不可撤销。`,
+    "清空", doClearSessions);
+}
+
+async function doClearSessions(){
+  try{
+    await api("/sessions/clear", {});
+    S.openSessions = new Set();
+    S.sessionSearch = null;
+    await loadSessions();
+    openDrawer("sessions");
+  }catch(e){ modal("清空失败", e.message); }
+}
+
+function renderMemory(){
+  const m = S.memory;
+  const box = $("drawerBody");
+  if (!m){ box.innerHTML = `<div class="empty">读不到记忆库。先确认服务在跑。</div>`; return; }
+  const kinds = {};
+  m.entries.forEach(e => { kinds[e.kind] = (kinds[e.kind] || 0) + 1; });
+  let html = `<div class="dstats">
+      <span>条目 <b>${m.entries.length}</b></span>
+      <span>全量注入成本 <b>${fmt(m.tokens_total)}</b> tokens</span>
+      <span>单轮预算 <b>800</b></span>
+    </div>
+    <div class="mact">
+      <button id="clearMemBtn" class="danger">清空记忆</button>
+      ${m.entries.length ? "" : `<button id="seedMemBtn">播种示例条目</button>`}
+      <span class="sub">清空会连 <code>entries.md</code> 与审计日志一起清，不可撤销</span>
+    </div>`;
+  if (m.entries.length){
+    html += `<div class="dstats">${Object.entries(kinds).map(([k, v]) =>
+      `<span><span class="mkind k-${esc(k)}">${esc(k)}</span> <b>${v}</b></span>`).join("")}</div>`;
+    m.entries.forEach(e => { html += entryRow(e); });
+  } else {
+    html += `<div class="empty">还没有条目。跑一轮对话，再点「提炼记忆」。</div>`;
+  }
+  if (m.audit && m.audit.length){
+    html += `<div class="dlabel">写入记录（最近 ${m.audit.length} 条，含被拦下的）</div>`;
+    m.audit.forEach(a => {
+      html += `<div class="mentry">
+        <span>${verdictChip(a.verdict)}</span>
+        <span><span class="mtext">${esc(a.text || "")}</span>
+          <div class="mmeta">
+            <code>${esc(a.kind || "")} ${esc(a.key || "")}</code>
+            <span>闸 ${esc(a.gate || "—")}</span>
+            <span>置信 ${a.confidence != null ? a.confidence : "—"}</span>
+            ${a.reason ? `<span style="color:#B45309">${esc(a.reason)}</span>` : ""}
+          </div></span>
+      </div>`;
+    });
+  }
+  html += `<div class="dlabel">真相源</div>
+    <div class="mono" style="font-size:11px;color:#64748B;word-break:break-all">${esc(m.md_path || "")}</div>
+    <div class="sub" style="font-size:11px;margin-top:6px;white-space:normal;line-height:1.7">
+      路径相对项目根。md 是追加式流水账（人可读可改），SQLite 是重放它得到的视图——库坏了能重建，md 丢了不能。</div>`;
+   box.innerHTML = html;
+  const cb = $("clearMemBtn");
+  if (cb){ cb.onclick = askClearMemory; cb.disabled = !m.entries.length; }
+  const sb = $("seedMemBtn");
+  if (sb) sb.onclick = doSeedMemory;
+}
+
+// ── 清空记忆：不可撤销，先问一次 ──────────────────────────────────────────
+function confirmBox(title, body, okText, onOk){
+  $("cfTitle").textContent = title;
+  $("cfBody").textContent = body;
+  $("cfOk").textContent = okText;
+  $("confirm").classList.add("show");
+  $("cfOk").onclick = async () => {
+    $("confirm").classList.remove("show");
+    await onOk();
+  };
+}
+
+function askClearMemory(){
+  const n = (S.memory && S.memory.entries) ? S.memory.entries.length : 0;
+  confirmBox("清空记忆？",
+    `将删除当前 ${n} 条记忆，连同 entries.md 与写入记录一起清空。` +
+    `模型之后不会记得任何事，这个动作不可撤销。`,
+    "清空", doClearMemory);
+}
+
+async function doClearMemory(){
+  try{
+    await api("/memory/clear", {});
+    await loadMemory();
+    openDrawer("memory");       // 重画记忆页签：清空后列表为空，并出现「播种示例条目」
+  }catch(e){
+    modal("清空失败", e.message);
+  }
+}
+
+async function doSeedMemory(){
+  try{
+    await api("/memory/seed", {});
+    await loadMemory();
+    renderDrawer();
+  }catch(e){
+    modal("播种失败", e.message);
+  }
+}
+
+async function doFlush(){
+  if (!S.session || S.running || S.flushing) return;
+  const last = S.turns[S.turns.length - 1];
+  if (!last){ modal("先跑一轮", "没有对话可以提炼。记忆从对话里来，不从空气里来。"); return; }
+  S.flushing = true;
+  $("flushBtn").disabled = true;
+  $("flushBtn").innerHTML = '<span class="spin"></span> 提炼中';
+  try {
+    const r = await api("/flush", {session_id: S.session.session_id});
+    last.flush = r;
+    S.open.add(`f:${last.no}`);
+    await loadMemory();
+  } catch (e) {
+    modal("提炼失败", e.message);
+  } finally {
+    S.flushing = false;
+    $("flushBtn").disabled = false;
+    $("flushBtn").textContent = "提炼记忆";
+    renderRows();
+    // 滚动要放在最后一次重画之后，否则会被重画冲掉
+    if (last.flush){
+      const node = document.querySelector('.head[data-toggle^="f:"]');
+      if (node) node.scrollIntoView({block: "center", behavior: "smooth"});
+    }
+  }
+}
+
+function miniBar(ledger){
+  const blocks = (ledger.blocks || []).filter(b => b.tokens > 0);
+  const total = blocks.reduce((a,b) => a + b.tokens, 0) || 1;
+  return blocks.map(b => `<i style="width:${(b.tokens/total*100).toFixed(2)}%;background:${COLOR[b.name] || "#94A3B8"}"
+    title="${esc(NAME[b.name] || b.name)} ${fmt(b.tokens)}"></i>`).join("");
+}
+
+function llmRow(t, it, idx){
+  const key = `l:${t.no}:${it.round}`;
+  const led = it.ledger;
+  // 占比按「这一次组装时」的预算算，而不是当前顶栏的预算：
+  // 否则改了预算以后，上面已经跑过的行会跟着变，看到的就不是当时的情况了。
+  const budget = led.budget || (S.session && S.session.budget) || 64000;
+  const ratio = pct(led.total, budget);
+  const open = S.open.has(key);
+  // 每次组装的账本里都记着「这一轮压没压」。只看那条一次性的 compaction 事件的话，
+  // 后面几次组装虽然也被压过，行上却不显示。
+  const compacted = !!led.compacted;
+  // 折叠行的副标题用「这一轮上一条 assistant 说的话」：
+  // 轨迹读起来才像一次对话（模型说一句 → 调工具 → 再说一句），而不是一串数字。
+  const win = it.window || [];
+  const lastAsst = [...win].reverse().find(m => m.role === "assistant");
+  const subText = lastAsst && lastAsst.preview ? lastAsst.preview : "system + 用户问题";
+  return `<div class="row">
+    <div class="rail"><i class="dot l"></i></div>
+    <div class="card ${open ? "open" : ""}">
+      <button class="head" data-toggle="${key}" aria-expanded="${open}">
+        <span class="badge l">L${it.round}</span>
+        <span class="title">第 ${it.round} 次组装</span>
+        <span class="sub">${esc(subText)}</span>
+        <span class="sub" style="flex:0 0 auto">${win.length} 条${compacted ? " · 压缩" : ""}</span>
+        <span class="sp"></span>
+        ${compacted ? `<span class="flag">已压缩</span>` : ""}
+        <span class="mini">${miniBar(led)}</span>
+        <span class="num">${fmt(led.total)}</span>
+        <span class="pct ${ratio > 100 ? "hot" : ""}">${ratio.toFixed(0)}%</span>
+        <span class="caret">▼</span>
+      </button>
+      ${open ? llmBody(t, it) : ""}
+    </div>
+  </div>`;
+}
+
+function llmBody(t, it){
+  const led = it.ledger;
+  const budget = led.budget || (S.session && S.session.budget) || 64000;
+  const total = led.total || 1;
+  const ratio = pct(led.total, budget);
+  const blocks = led.blocks || [];
+  const sys = blocks.find(b => b.name === "system");
+  const skills = blocks.find(b => b.name === "skills");
+  const memory = blocks.find(b => b.name === "memory");
+
+  let html = `<div class="body">`;
+  html += `<div class="ledgerline">
+      <span>窗口占用 <b>${fmt(led.total)}</b> / ${fmt(budget)} tokens</span>
+      <span>占预算 <b class="${ratio > 80 ? "warn" : ""}">${ratio.toFixed(1)}%</b></span>
+      <span>压缩起点 ${fmt(triggerOf(budget))}</span>
+      <span>策略 ${esc(STRAT_NAME[led.strategy] || led.strategy || "")}</span>
+    </div>`;
+
+  const actions = (led.actions && led.actions.length) ? led.actions
+    : (it.compactions || []);
+  if (actions.length){
+    const a = actions[actions.length - 1] || {};
+    const did = [];
+    if (a.externalized) did.push(`把 <b>${a.externalized}</b> 条工具结果换成了句柄`);
+    if (a.turns_dropped) did.push(`拿掉 <b>${a.turns_dropped}</b> 条消息`);
+    if (a.summarized) did.push("把更早的内容压成了一段摘要");
+    html += `<div class="notebox">这一次组装触发了压缩（${esc(STRAT_NAME[a.strategy] || a.strategy || "")}）：
+      历史 <b>${fmt(a.history_before)}</b> → <b>${fmt(a.history_after)}</b> tokens，省下 <b>${fmt(a.saved)}</b>。
+      ${did.join("；") || "没有可拿掉的内容"}。
+      <br />被拿掉的消息不再出现在窗口里；换成句柄的原文还在——点下面消息清单里的句柄可以查看，
+      模型也能用 <code>recall_result</code> 把它取回窗口。</div>`;
+  }
+
+  html += `<div class="sect"><div class="sectlabel">窗口构成</div><div class="blocks">`;
+  blocks.forEach(b => {
+    const share = pct(b.tokens, total);
+    html += `<div class="blk">
+      <span class="k"><i class="sw" style="background:${COLOR[b.name] || "#94A3B8"}"></i>${esc(NAME[b.name] || b.name)}</span>
+      <span class="bar"><i style="width:${share.toFixed(1)}%;background:${COLOR[b.name] || "#94A3B8"}"></i></span>
+      <span class="v">${fmt(b.tokens)}</span>
+      <span class="s">${share.toFixed(1)}%</span>
+    </div>`;
+  });
+  html += `</div>`;
+
+  const sysTok = sys ? sys.tokens : 0;
+  const skTok = skills ? skills.tokens : 0;
+  const memTok = memory ? memory.tokens : 0;
+  html += `<div class="sub" style="margin-top:7px;font-size:11.5px;color:#94A3B8;white-space:normal;line-height:1.7">
+      system 这一格是**系统提示本身**（${fmt(sysTok)}）。它和技能索引 ${fmt(skTok)}、记忆块 ${fmt(memTok)}
+      拼成同一条消息发给模型，合计 ${fmt(sysTok + skTok + memTok)}——下面消息列表里那条 system 就是这个合计数。
+      这里按块拆开记账，是为了看出「谁在吃钱」。</div>`.replace(/\*\*/g, "");
+  html += `</div>`;
+
+  html += `<div class="sect"><div class="sectlabel">这一轮发出去的消息（点一行看全文）</div><div class="msgs">`;
+  (it.window || []).forEach((m, i) => {
+    const mk = `m:${t.no}:${it.round}:${i}`;
+    const mOpen = S.open.has(mk);
+    const share = pct(m.tokens, total);
+    const roleName = {system:"system", user:"user", assistant:"assistant", tool:"tool"}[m.role] || m.role;
+    const roleBadge = m.role === "system" ? "system" : (m.role === "tool" ? "tool" : m.role);
+    html += `<div class="m ${mOpen ? "open" : ""}">
+      <span class="rk">${esc(roleBadge)}</span>
+      <span class="text" data-msg="${mk}">${esc(m.preview)}${m.handle
+        ? `<span class="handle" data-h="${esc(m.handle)}">句柄 ${esc(m.handle)} · 取回原文</span>` : ""}</span>
+      <span class="meta">${fmt(m.tokens)}<span class="sh">${share.toFixed(1)}% · ${fmt(m.chars)} 字</span></span>
+    </div>`;
+  });
+  html += `</div></div></div>`;
+  return html;
+}
+
+function toolRow(t, it){
+  const key = `t:${t.no}:${it.step}`;
+  const open = S.open.has(key);
+  const status = it.ok === null ? `<span class="running"><span class="spin"></span> 执行中</span>`
+    : (it.ok ? `<span class="ok">成功</span>` : `<span class="bad">失败</span>`);
+  const argText = summarizeArgs(it.args);
+  return `<div class="row">
+    <div class="rail"><i class="dot t"></i></div>
+    <div class="card ${open ? "open" : ""}">
+      <button class="head" data-toggle="${key}" aria-expanded="${open}">
+        <span class="badge t">T${it.step}</span>
+        <span class="title">${esc(it.tool || "工具")}</span>
+        <span class="sub">${esc(argText)}</span>
+        <span class="sp"></span>
+        ${status}
+        ${it.tokens != null ? `<span class="num">${fmt(it.tokens)}</span><span class="pct">tokens</span>` : ""}
+        <span class="caret">▼</span>
+      </button>
+      ${open ? `<div class="body">
+        <div class="sectlabel" style="margin-top:12px">调用参数</div>
+        <div class="args">${esc(JSON.stringify(it.args || {}, null, 2))}</div>
+        <div class="sectlabel" style="margin-top:12px">返回原文 · <span class="mono">${fmt((it.obs || "").length)}</span> 字
+          ${it.tokens != null ? `· <span class="mono">${fmt(it.tokens)}</span> tokens` : ""}
+          ${it.latency ? `· <span class="mono">${fmt(it.latency)}</span> ms` : ""}</div>
+        <div class="obs">${esc(it.obs || "（还没有返回）")}</div>
+        <div class="sub" style="margin-top:8px;white-space:normal">这段原文会在下一次组装时作为一条 tool 消息进窗口——窗口涨得最快的就是这一步。</div>
+      </div>` : ""}
+    </div>
+  </div>`;
+}
+
+function summarizeArgs(args){
+  if (!args) return "";
+  const parts = [];
+  ["company","year","section","op","query","page_from","page_to"].forEach(k => {
+    if (args[k] != null && args[k] !== "") parts.push(`${k}=${args[k]}`);
+  });
+  // 记忆写入：一条记忆就是用「kind key：正文」说清的，参数名反而是噪音
+  if (args.kind && args.text){
+    parts.push(`${args.kind} ${args.key || ""}：${args.text}`);
+  } else if (args.kind && args.key && !args.text){
+    parts.push(`${args.kind} ${args.key}`);
+  }
+  return parts.length ? parts.join(" · ") : Object.keys(args).join(", ");
+}
+
+function answerRow(t){
+  if (!t.answer && !t.error && !t.running) return "";
+  let html = `<div class="row">
+    <div class="rail"><i class="dot a"></i></div>
+    <div class="card">
+      <div class="head" style="cursor:default">
+        <span class="badge a">A</span>
+        <span class="title">回答</span>
+        <span class="sub">${t.usage && t.usage.prompt ? "接口实际 prompt " + fmt(t.usage.prompt) + " tokens" : ""}</span>
+        <span class="sp"></span>
+        ${t.elapsed ? `<span class="pct">${fmt(t.elapsed)} ms</span>` : ""}
+      </div>`;
+  if (t.error) html += `<div class="body"><div class="notebox" style="color:#8a2c2c;border-color:#f2d3d3;background:#fff7f7">
+    ${esc(t.error)}</div></div>`;
+  else if (t.answer){
+    html += `<div class="answer">${mdToHtml(t.answer)}</div>
+      <div class="facts">
+        ${t.usage && t.usage.prompt ? `<span>prompt <b>${fmt(t.usage.prompt)}</b></span>` : ""}
+        ${t.usage && t.usage.completion ? `<span>completion <b>${fmt(t.usage.completion)}</b></span>` : ""}
+        <span>工具调用 <b>${(t.items || []).filter(i => i.type === "tool").length}</b></span>
+        <span>组装 <b>${(t.items || []).filter(i => i.type === "llm").length}</b> 次</span>
+      </div>`;
+  } else html += `<div class="body"><div class="sub" style="padding:10px 0"><span class="spin"></span> 模型在跑…</div></div>`;
+  html += `</div></div>`;
+  return html;
+}
+
+// 极简 markdown：标题、有序/无序列表、粗体、行内代码、表格。
+// 不引第三方库（页面要求离线单文件），也不做完整解析——够读就行，识别不了的原样显示。
+// 表格要有：模型遵守「对比用两列表格」这条偏好时，输出的就是 markdown 表格，
+// 页面上画成表格才能看出偏好真的生效了。
+function mdToHtml(src){
+  const inline = t => t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  const lines = esc(src).split(/\r?\n/);
+  const out = [];
+  let list = null;
+  const closeList = () => { if (list){ out.push(`</${list}>`); list = null; } };
+  const isTableRow = t => /^\s*\|.*\|\s*$/.test(t);
+  const isSep = t => /^\s*\|[\s:|-]+\|\s*$/.test(t);
+  const cells = t => t.trim().replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim()));
+
+  for (let i = 0; i < lines.length; i++){
+    const line = lines[i].replace(/\s+$/, "");
+    if (!line.trim()){ closeList(); continue; }
+
+    if (isTableRow(line)){
+      closeList();
+      const rows = [];
+      while (i < lines.length && isTableRow(lines[i].replace(/\s+$/, ""))){ rows.push(lines[i]); i++; }
+      i--;
+      const hasHead = rows.length > 1 && isSep(rows[1]);
+      const body = rows.filter(r => !isSep(r));
+      let t = "<table>";
+      if (hasHead && body.length){
+        t += "<thead><tr>" + cells(body[0]).map(c => `<th>${c}</th>`).join("") + "</tr></thead>";
+      }
+      t += "<tbody>" + body.slice(hasHead ? 1 : 0).map(r =>
+        "<tr>" + cells(r).map(c => `<td>${c}</td>`).join("") + "</tr>").join("") + "</tbody></table>";
+      out.push(t);
+      continue;
+    }
+
+    const h = line.match(/^\s*#{1,4}\s+(.*)$/);
+    if (h){ closeList(); out.push(`<h4>${inline(h[1])}</h4>`); continue; }
+    const li = line.match(/^\s*(?:(\d+)[.、)]|[-*])\s+(.*)$/);
+    if (li){
+      const tag = li[1] ? "ol" : "ul";
+      if (list !== tag){ closeList(); out.push(`<${tag}>`); list = tag; }
+      out.push(`<li>${inline(li[2])}</li>`);
+      continue;
+    }
+    closeList();
+    out.push(`<p>${inline(line)}</p>`);
+  }
+  closeList();
+  return out.join("");
+}
+
+function modal(title, body){
+  $("modalTitle").textContent = title;
+  $("modalBody").textContent = body;
+  $("modal").classList.add("show");
+}
+
+// ------------------------------------------------------------------ 绑定
+$("go").onclick = runTurn;
+$("question").addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey || !e.shiftKey)){ e.preventDefault(); runTurn(); }
+});
+$("newSession").onclick = newSession;
+$("clear").onclick = () => { S.turns = []; S.open = new Set(); render(); };
+$("memBtn").onclick = () => openDrawer("memory");
+$("sessBtn").onclick = () => openDrawer("sessions");
+$("toolsBtn").onclick = () => openDrawer("tools");
+$("tabMem").onclick = () => openDrawer("memory");
+$("tabSess").onclick = () => openDrawer("sessions");
+$("tabTools").onclick = () => openDrawer("tools");
+$("drawerClose").onclick = closeDrawer;
+$("flushBtn").onclick = doFlush;
+// 「开新会话前提炼记忆」只影响点「写入并开新会话」时的行为，不是会话参数，所以不用同步到服务端
+$("tgCloseFlush").onclick = () => $("tgCloseFlush").classList.toggle("on");
+// 预算 / 策略 / 开关：改完立刻同步到当前会话（下一轮生效），不需要重开会话、也不丢轨迹
+$("budgetPreset").onchange = () => {
+  const v = $("budgetPreset").value;
+  if (v !== "custom") $("budget").value = v;
+  syncConfig();
+};
+$("budget").oninput = () => { $("budgetPreset").value = "custom"; syncConfig(); };
+$("strategy").onchange = () => syncConfig();
+["tgMemory","tgSkills","tgSkillBody"].forEach(id => {
+  $(id).onclick = () => { $(id).classList.toggle("on"); syncConfig(); };
+});
+$("modalClose").onclick = () => $("modal").classList.remove("show");
+$("modal").onclick = e => { if (e.target.id === "modal") $("modal").classList.remove("show"); };
+$("cfCancel").onclick = () => $("confirm").classList.remove("show");
+$("confirm").onclick = e => { if (e.target.id === "confirm") $("confirm").classList.remove("show"); };
+$("rows").addEventListener("scroll", () => {
+  const b = $("rows");
+  S.pinned = b.scrollTop + b.clientHeight >= b.scrollHeight - 24;
+});
+window.addEventListener("resize", () => { renderCurve(); });
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "description": "已推条目记忆库",
+  "items": {
+    "arxiv:2612.38001": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Speculative Tool Calling: Speculating User Intent for Low-Latency LLM Agents",
+      "url": "https://arxiv.org/abs/2612.38001",
+      "marked_at": "2026-12-24T12:00:00Z"
+    },
+    "url:https://github.com/example-org/agentflow": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Show HN: AgentFlow 0.9 – Durable workflows for LLM tool calls (MCP native)",
+      "url": "https://github.com/example-org/agentflow?utm_medium=social",
+      "marked_at": "2026-12-24T12:00:00Z"
+    },
+    "arxiv:2612.38120": {
+      "last_pushed_date": "2026-12-24",
+      "title": "WebPilot-2: Verifiable Multi-Step Browser Agents with Self-Critique",
+      "url": "https://arxiv.org/abs/2612.38120",
+      "marked_at": "2026-12-24T12:00:00Z"
+    },
+    "url:https://lab.example.com/blog/compact-reasoner-7b": {
+      "last_pushed_date": "2026-12-24",
+      "title": "LabX releases Compact-Reasoner-7B (Apache-2.0, 128K context)",
+      "url": "https://lab.example.com/blog/compact-reasoner-7b",
+      "marked_at": "2026-12-24T12:00:00Z"
+    },
+    "arxiv:2612.38410": {
+      "last_pushed_date": "2026-12-24",
+      "title": "OpenVLA-OFT-Next: Open-Weight Vision-Language-Action Policy for Bimanual Manipulation",
+      "url": "https://arxiv.org/abs/2612.38410",
+      "marked_at": "2026-12-24T12:00:00Z"
+    },
+    "arxiv:2612.38205": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Distilling Long-Context Reasoning into 3B Edge Models via Curriculum RL",
+      "url": "https://arxiv.org/abs/2612.38205",
+      "marked_at": "2026-12-24T12:00:00Z"
+    },
+    "arxiv:2612.37001": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Agentic Retrieval-Augmented Generation: A Survey of Planning and Tool Use",
+      "url": "https://arxiv.org/abs/2612.37001",
+      "marked_at": "2026-12-24T12:00:00Z"
+    },
+    "url:https://news.ycombinator.com/item?id=91000042": {
+      "last_pushed_date": "2026-12-24",
+      "title": "Ask HN: How are teams evaluating tool-use agents offline before rollout?",
+      "url": "https://news.ycombinator.com/item?id=91000042",
+      "marked_at": "2026-12-24T12:00:00Z"
+    },
+    "arxiv:2612.38333": {
+      "last_pushed_date": "2026-12-24",
+      "title": "FramePack-3D: Causal Video Tokenization for Low-Bitrate Embodied Perception",
+      "url": "https://arxiv.org/abs/2612.38333",
+      "marked_at": "2026-12-24T12:00:00Z"
+    }
+  },
+  "updated_at": "2026-12-24T12:11:39Z",
+  "last_digest": "D:\\badou\\课后作业\\week11_ai_digest_skill\\sample_output\\compare_tool_vs_rule\\compare_live_runs\\L3_tool\\digest_2026-12-24.md"
+}

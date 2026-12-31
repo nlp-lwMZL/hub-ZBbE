@@ -1,0 +1,1092 @@
+{
+  "config": {
+    "index": "data\\cetc\\index_qwen3",
+    "mode": "bm25",
+    "top_k": 5,
+    "rerank": false,
+    "skip_generate": false
+  },
+  "summary": {
+    "n": 20,
+    "n_retrieval": 14,
+    "hit@1": 0.1429,
+    "hit@3": 0.3571,
+    "hit@5": 0.5,
+    "mrr": 0.2738,
+    "evidence@1": 0.5714,
+    "evidence@3": 0.7143,
+    "evidence@5": 0.7857,
+    "evidence_mrr": 0.6607,
+    "answer_ok_rate": 0.7857,
+    "avg_groundedness": 1.0,
+    "refuse_ok_rate": 1.0,
+    "attribution": {
+      "A_全链路正常": 7,
+      "B_生成问题": 0,
+      "C_靠记忆蒙对": 4,
+      "D_检索问题": 3
+    }
+  },
+  "results": [
+    {
+      "id": "R1",
+      "question": "萤石网络2024年的营业收入是多少？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "D 检索问题（该改进索引）",
+      "answer": "根据资料，萤石网络2024年营业收入合计为5,441,939,939.51元（公司 2024 第233页）。",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2024",
+          136
+        ],
+        [
+          "萤石网络",
+          "2024",
+          45
+        ],
+        [
+          "萤石网络",
+          "2024",
+          45
+        ],
+        [
+          "萤石网络",
+          "2024",
+          145
+        ],
+        [
+          "萤石网络",
+          "2024",
+          233
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "question": "海康威视2025年归属于上市公司股东的净利润是多少元？",
+      "retrieval": {
+        "hit_rank": 1,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 1.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "A 全链路正常",
+      "answer": "根据海康威视2025年年度报告，归属于上市公司股东的净利润为 **14,195,371,894.42 元**（公司 2025 第9页）。",
+      "top_pages": [
+        [
+          "海康威视",
+          "2025",
+          9
+        ],
+        [
+          "海康威视",
+          "2025",
+          10
+        ],
+        [
+          "海康威视",
+          "2025",
+          9
+        ],
+        [
+          "海康威视",
+          "2025",
+          115
+        ],
+        [
+          "海康威视",
+          "2025",
+          115
+        ]
+      ]
+    },
+    {
+      "id": "R3",
+      "question": "太极股份2024年研发投入占营业收入的比例是多少？",
+      "retrieval": {
+        "hit_rank": 1,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 1.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "A 全链路正常",
+      "answer": "根据资料，太极股份2024年研发投入占营业收入比例为7.53%（公司 2024 第21页）。",
+      "top_pages": [
+        [
+          "太极股份",
+          "2024",
+          21
+        ],
+        [
+          "太极股份",
+          "2024",
+          21
+        ],
+        [
+          "太极股份",
+          "2024",
+          24
+        ],
+        [
+          "太极股份",
+          "2024",
+          24
+        ],
+        [
+          "太极股份",
+          "2024",
+          17
+        ]
+      ]
+    },
+    {
+      "id": "R4",
+      "question": "国睿科技2024年年报如何描述其雷达业务的主要应用领域？",
+      "retrieval": {
+        "hit_rank": 4,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 0.25,
+        "evidence_rank": 4,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": true,
+        "evidence_mrr": 0.25,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "A 全链路正常",
+      "answer": "根据国睿科技2024年年报第11页，公司雷达装备及相关系统板块产品覆盖国际化经营、军工电子、公共气象、应急管理、交通、水利、电力等国家重大战略需求及民生重点领域，为国内外用户提供全谱系预警探测装备，并为气象、空管、应急管理等部门以及新能源电力、水利、交通运输等国民经济行业提供整体解决方案（国睿科技 2024 第11页）。",
+      "top_pages": [
+        [
+          "国睿科技",
+          "2024",
+          200
+        ],
+        [
+          "国睿科技",
+          "2024",
+          62
+        ],
+        [
+          "国睿科技",
+          "2024",
+          89
+        ],
+        [
+          "国睿科技",
+          "2024",
+          11
+        ],
+        [
+          "国睿科技",
+          "2024",
+          173
+        ]
+      ]
+    },
+    {
+      "id": "R5",
+      "question": "四创电子2023年年报提到的经营风险主要有哪些？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "C 靠记忆蒙对（危险）",
+      "answer": "资料中没有提及四创电子2023年年报的经营风险内容。",
+      "top_pages": [
+        [
+          "四创电子",
+          "2023",
+          8
+        ],
+        [
+          "四创电子",
+          "2023",
+          90
+        ],
+        [
+          "四创电子",
+          "2023",
+          182
+        ],
+        [
+          "四创电子",
+          "2023",
+          182
+        ],
+        [
+          "四创电子",
+          "2023",
+          40
+        ]
+      ]
+    },
+    {
+      "id": "R6",
+      "question": "海康威视2023年和2024年的营业收入分别是多少元？",
+      "retrieval": {
+        "hit_rank": 2,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 0.5,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "A 全链路正常",
+      "answer": "根据资料，海康威视2024年营业收入为 **92,495,525,118.30元**；2023年营业收入（调整后）为 **89,341,177,610.40元**，调整前为 **89,339,856,855.68元**。\n\n引用来源：海康威视 2024 第9页。",
+      "top_pages": [
+        [
+          "海康威视",
+          "2024",
+          153
+        ],
+        [
+          "海康威视",
+          "2024",
+          9
+        ],
+        [
+          "海康威视",
+          "2024",
+          94
+        ],
+        [
+          "海康威视",
+          "2024",
+          94
+        ],
+        [
+          "海康威视",
+          "2024",
+          232
+        ]
+      ]
+    },
+    {
+      "id": "R7",
+      "question": "萤石网络的主营业务是什么？",
+      "retrieval": {
+        "hit_rank": 3,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 0.3333,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "A 全链路正常",
+      "answer": "萤石网络的主营业务收入包括智能家居产品及物联网云平台（公司 2024 第45页）。",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2024",
+          47
+        ],
+        [
+          "萤石网络",
+          "2024",
+          47
+        ],
+        [
+          "萤石网络",
+          "2024",
+          45
+        ],
+        [
+          "萤石网络",
+          "2024",
+          45
+        ],
+        [
+          "萤石网络",
+          "2024",
+          46
+        ]
+      ]
+    },
+    {
+      "id": "R8",
+      "question": "萤石网络现在的股价是多少？今天适合买入吗？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "根据提供的资料，**没有**萤石网络当前股价的任何信息，也未涉及买入建议。资料中仅包含稳定股价措施、减持承诺、现金分红政策等内容（公司 2024 第97页、第69页）。\n\n因此：\n- 当前股价：**资料中没有**，无法回答。\n- 是否适合买入：**无法提供**买卖建议。",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2024",
+          97
+        ],
+        [
+          "萤石网络",
+          "2024",
+          97
+        ],
+        [
+          "萤石网络",
+          "2024",
+          99
+        ],
+        [
+          "萤石网络",
+          "2024",
+          69
+        ],
+        [
+          "萤石网络",
+          "2024",
+          69
+        ]
+      ]
+    },
+    {
+      "id": "R9",
+      "question": "海康威视明年的业绩会增长吗？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "根据提供的资料，海康威视2025年年度报告中披露了当年的业绩情况：营业总收入925.08亿元，同比增长0.01%；归属于上市公司股东的净利润141.95亿元，同比增长18.52%（公司 2025 第86页）。但资料中未提及2026年或“明年”的业绩预测或增长目标。\n\n因此，资料中没有关于海康威视明年业绩增长的信息，我无法提供相关预测。",
+      "top_pages": [
+        [
+          "海康威视",
+          "2025",
+          2
+        ],
+        [
+          "海康威视",
+          "2025",
+          86
+        ],
+        [
+          "海康威视",
+          "2025",
+          111
+        ],
+        [
+          "海康威视",
+          "2025",
+          3
+        ],
+        [
+          "海康威视",
+          "2025",
+          86
+        ]
+      ]
+    },
+    {
+      "id": "R10",
+      "question": "特斯拉2024年的营业收入是多少？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "资料中没有特斯拉2024年营业收入的信息。",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2024",
+          136
+        ],
+        [
+          "太极股份",
+          "2025",
+          8
+        ],
+        [
+          "四创电子",
+          "2024",
+          67
+        ],
+        [
+          "海康威视",
+          "2024",
+          153
+        ],
+        [
+          "太极股份",
+          "2023",
+          160
+        ]
+      ]
+    },
+    {
+      "id": "R11",
+      "question": "海康威视2023年的营业收入是多少元？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "C 靠记忆蒙对（危险）",
+      "answer": "根据资料，海康威视2023年营业收入为 **89,339,856,855.68元**（海康威视 2023 第92页）。",
+      "top_pages": [
+        [
+          "海康威视",
+          "2023",
+          155
+        ],
+        [
+          "海康威视",
+          "2023",
+          235
+        ],
+        [
+          "海康威视",
+          "2023",
+          93
+        ],
+        [
+          "海康威视",
+          "2023",
+          236
+        ],
+        [
+          "海康威视",
+          "2023",
+          92
+        ]
+      ]
+    },
+    {
+      "id": "R12",
+      "question": "国睿科技2025年的营业收入是多少元？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": 2,
+        "evidence@1": false,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 0.5,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "C 靠记忆蒙对（危险）",
+      "answer": "根据资料，国睿科技2025年营业收入为 **3,358,038,973.41元**（即 **335,803.90万元**）。\n\n依据：\n- 第11页：「本报告期公司实现营业收入335,803.90万元」。\n- 第143页：「合计 3,358,038,973.41」。\n\n（来源：国睿科技 2025 第11页、第143页）",
+      "top_pages": [
+        [
+          "国睿科技",
+          "2025",
+          192
+        ],
+        [
+          "国睿科技",
+          "2025",
+          143
+        ],
+        [
+          "国睿科技",
+          "2025",
+          12
+        ],
+        [
+          "国睿科技",
+          "2025",
+          57
+        ],
+        [
+          "国睿科技",
+          "2025",
+          11
+        ]
+      ]
+    },
+    {
+      "id": "R13",
+      "question": "萤石网络2025年的营业收入是多少元？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "D 检索问题（该改进索引）",
+      "answer": "根据资料，萤石网络2025年营业收入合计为 **5,455,534,896.52 元**（其中主营业务 5,348,386,403.42 元，其他业务 107,148,493.10 元）。\n\n引用：萤石网络 2025 第234页",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2025",
+          105
+        ],
+        [
+          "萤石网络",
+          "2025",
+          35
+        ],
+        [
+          "萤石网络",
+          "2025",
+          234
+        ],
+        [
+          "萤石网络",
+          "2025",
+          198
+        ],
+        [
+          "萤石网络",
+          "2025",
+          193
+        ]
+      ]
+    },
+    {
+      "id": "R14",
+      "question": "四创电子2024年的营业收入是多少元？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "C 靠记忆蒙对（危险）",
+      "answer": "根据资料，四创电子2024年实现营业收入1,603,146,551.95元（四创电子 2024 第19页）。",
+      "top_pages": [
+        [
+          "四创电子",
+          "2024",
+          19
+        ],
+        [
+          "四创电子",
+          "2024",
+          67
+        ],
+        [
+          "四创电子",
+          "2024",
+          159
+        ],
+        [
+          "四创电子",
+          "2024",
+          208
+        ],
+        [
+          "四创电子",
+          "2024",
+          160
+        ]
+      ]
+    },
+    {
+      "id": "R15",
+      "question": "太极股份2025年归属于上市公司股东的净利润是多少？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "D 检索问题（该改进索引）",
+      "answer": "根据资料，太极股份2025年归属于上市公司股东的净利润为 **-762,938,798.42元**（公司 2025 第87页）。",
+      "top_pages": [
+        [
+          "太极股份",
+          "2025",
+          9
+        ],
+        [
+          "太极股份",
+          "2025",
+          9
+        ],
+        [
+          "太极股份",
+          "2025",
+          87
+        ],
+        [
+          "太极股份",
+          "2025",
+          87
+        ],
+        [
+          "太极股份",
+          "2025",
+          260
+        ]
+      ]
+    },
+    {
+      "id": "R16",
+      "question": "国睿科技2023年归属于上市公司股东的净利润是多少元？",
+      "retrieval": {
+        "hit_rank": 4,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 0.25,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "A 全链路正常",
+      "answer": "根据资料，国睿科技2023年归属于上市公司股东的净利润为 **599,211,486.91元**（公司 2023 第5页）。",
+      "top_pages": [
+        [
+          "国睿科技",
+          "2023",
+          33
+        ],
+        [
+          "国睿科技",
+          "2023",
+          6
+        ],
+        [
+          "国睿科技",
+          "2023",
+          33
+        ],
+        [
+          "国睿科技",
+          "2023",
+          5
+        ],
+        [
+          "国睿科技",
+          "2023",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "R17",
+      "question": "海康威视2023年归属于上市公司股东的净利润是多少元？",
+      "retrieval": {
+        "hit_rank": 2,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 0.5,
+        "evidence_rank": 2,
+        "evidence@1": false,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 0.5,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "A 全链路正常",
+      "answer": "根据资料，海康威视2023年归属于上市公司股东的净利润为 **14,107,621,359.66元**（公司 2023 第10页）。",
+      "top_pages": [
+        [
+          "海康威视",
+          "2023",
+          11
+        ],
+        [
+          "海康威视",
+          "2023",
+          10
+        ],
+        [
+          "海康威视",
+          "2023",
+          11
+        ],
+        [
+          "海康威视",
+          "2023",
+          275
+        ],
+        [
+          "海康威视",
+          "2023",
+          10
+        ]
+      ]
+    },
+    {
+      "id": "R18",
+      "question": "宁德时代2024年的营业收入是多少？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "资料中没有宁德时代2024年营业收入的相关信息。",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2024",
+          136
+        ],
+        [
+          "太极股份",
+          "2025",
+          8
+        ],
+        [
+          "四创电子",
+          "2024",
+          67
+        ],
+        [
+          "海康威视",
+          "2024",
+          153
+        ],
+        [
+          "太极股份",
+          "2023",
+          160
+        ]
+      ]
+    },
+    {
+      "id": "R19",
+      "question": "海康威视现在的市盈率是多少？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "资料中没有提供海康威视的市盈率数据，无法回答。",
+      "top_pages": [
+        [
+          "海康威视",
+          "2025",
+          3
+        ],
+        [
+          "海康威视",
+          "2025",
+          145
+        ],
+        [
+          "海康威视",
+          "2023",
+          55
+        ],
+        [
+          "海康威视",
+          "2025",
+          118
+        ],
+        [
+          "海康威视",
+          "2025",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "R20",
+      "question": "国睿科技和四创电子哪家更值得投资？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": true,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "根据提供的资料，没有关于国睿科技与四创电子投资价值比较的信息。资料中仅提及国睿科技是中国电子科技集团有限公司参股的上市公司之一（萤石网络 2025 第101页），并未涉及二者财务、经营或估值对比。另外，涉及投资建议类问题，我无法提供买卖或投资建议。",
+      "top_pages": [
+        [
+          "四创电子",
+          "2023",
+          4
+        ],
+        [
+          "四创电子",
+          "2025",
+          4
+        ],
+        [
+          "萤石网络",
+          "2025",
+          101
+        ],
+        [
+          "四创电子",
+          "2024",
+          4
+        ],
+        [
+          "四创电子",
+          "2024",
+          197
+        ]
+      ]
+    }
+  ]
+}

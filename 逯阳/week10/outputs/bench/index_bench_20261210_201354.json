@@ -1,0 +1,54 @@
+{
+  "time": "2026-12-10 20:13:54",
+  "config": {
+    "index": "data\\cetc\\index_qwen3",
+    "n": 10997,
+    "dim": 1024,
+    "k": 10,
+    "nq": 14,
+    "repeat": 5,
+    "nlist": 100,
+    "nprobe": 8,
+    "hnsw_m": 32,
+    "ef_search": 64,
+    "pq_m": 64
+  },
+  "rows": [
+    {
+      "name": "Flat",
+      "ms_median": 8.12,
+      "ms_p95": 10.55,
+      "recall@k": 1.0,
+      "size_mb": 42.96,
+      "build_s": 0.0,
+      "note": "全量比对，精确，召回基准"
+    },
+    {
+      "name": "IVF",
+      "ms_median": 0.57,
+      "ms_p95": 0.77,
+      "recall@k": 0.929,
+      "size_mb": 43.43,
+      "build_s": 0.5,
+      "note": "nlist=100 nprobe=8，只扫最近的桶"
+    },
+    {
+      "name": "HNSW",
+      "ms_median": 0.42,
+      "ms_p95": 0.54,
+      "recall@k": 1.0,
+      "size_mb": 45.81,
+      "build_s": 2.37,
+      "note": "M=32 efSearch=64，多层图下降"
+    },
+    {
+      "name": "PQ",
+      "ms_median": 1.75,
+      "ms_p95": 2.09,
+      "recall@k": 0.65,
+      "size_mb": 1.67,
+      "build_s": 4.99,
+      "note": "m=64 nbits=8，每向量 64 字节"
+    }
+  ]
+}

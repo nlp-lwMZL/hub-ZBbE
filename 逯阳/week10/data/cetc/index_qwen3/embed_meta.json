@@ -1,0 +1,6 @@
+{
+  "model_key": "qwen3",
+  "dim": 1024,
+  "count": 10997,
+  "describe": "Qwen3-Embedding-0.6B (1024维) | dim=1024 | device=cuda | model=Qwen3-Embedding-0.6B"
+}

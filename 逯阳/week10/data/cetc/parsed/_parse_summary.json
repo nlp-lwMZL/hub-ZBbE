@@ -1,0 +1,122 @@
+[
+  {
+    "file": "002368_2023_太极股份.pdf",
+    "blocks": 1327,
+    "tables": 760,
+    "pages": 217,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\002368_2023_太极股份.json"
+  },
+  {
+    "file": "002368_2024_太极股份.pdf",
+    "blocks": 1273,
+    "tables": 737,
+    "pages": 211,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\002368_2024_太极股份.json"
+  },
+  {
+    "file": "002368_2025_太极股份.pdf",
+    "blocks": 1384,
+    "tables": 788,
+    "pages": 260,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\002368_2025_太极股份.json"
+  },
+  {
+    "file": "002415_2023_海康威视.pdf",
+    "blocks": 2116,
+    "tables": 342,
+    "pages": 278,
+    "ocr_blocks": 1,
+    "out": "data\\cetc\\parsed\\002415_2023_海康威视.json"
+  },
+  {
+    "file": "002415_2024_海康威视.pdf",
+    "blocks": 2023,
+    "tables": 338,
+    "pages": 272,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\002415_2024_海康威视.json"
+  },
+  {
+    "file": "002415_2025_海康威视.pdf",
+    "blocks": 2095,
+    "tables": 335,
+    "pages": 263,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\002415_2025_海康威视.json"
+  },
+  {
+    "file": "600562_2023_国睿科技.pdf",
+    "blocks": 2215,
+    "tables": 282,
+    "pages": 202,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\600562_2023_国睿科技.json"
+  },
+  {
+    "file": "600562_2024_国睿科技.pdf",
+    "blocks": 2289,
+    "tables": 293,
+    "pages": 211,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\600562_2024_国睿科技.json"
+  },
+  {
+    "file": "600562_2025_国睿科技.pdf",
+    "blocks": 1014,
+    "tables": 283,
+    "pages": 194,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\600562_2025_国睿科技.json"
+  },
+  {
+    "file": "600990_2023_四创电子.pdf",
+    "blocks": 2313,
+    "tables": 301,
+    "pages": 213,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\600990_2023_四创电子.json"
+  },
+  {
+    "file": "600990_2024_四创电子.pdf",
+    "blocks": 2471,
+    "tables": 293,
+    "pages": 210,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\600990_2024_四创电子.json"
+  },
+  {
+    "file": "600990_2025_四创电子.pdf",
+    "blocks": 1108,
+    "tables": 289,
+    "pages": 207,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\600990_2025_四创电子.json"
+  },
+  {
+    "file": "688475_2023_萤石网络.pdf",
+    "blocks": 2252,
+    "tables": 316,
+    "pages": 266,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\688475_2023_萤石网络.json"
+  },
+  {
+    "file": "688475_2024_萤石网络.pdf",
+    "blocks": 1627,
+    "tables": 319,
+    "pages": 282,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\688475_2024_萤石网络.json"
+  },
+  {
+    "file": "688475_2025_萤石网络.pdf",
+    "blocks": 1026,
+    "tables": 296,
+    "pages": 239,
+    "ocr_blocks": 0,
+    "out": "data\\cetc\\parsed\\688475_2025_萤石网络.json"
+  }
+]

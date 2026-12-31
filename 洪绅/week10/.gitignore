@@ -1,0 +1,14 @@
+.env
+.venv/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+web/node_modules/
+web/dist/
+
+/docs/*
+!/docs/workshop.md
+/knowledge/
+/.agent-data/

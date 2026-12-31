@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>探知助手 · 联网搜索与年报查询</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="cat.svg">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3c-1 .8-2 1.1-2 2.7m0 3h.01"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h10l5 5v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 3v6h6M8 16v-2m4 2v-5m4 5v-3"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3q1.5 8 8 9-6.5 1-8 9-1.5-8-8-9 6.5-1 8-9ZM19 2v6m-3-3h6m-3 11v4m-2-2h4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-3L4 9m0-5v5h5m-5 5a8 8 0 0 0 14 3l2-2m0 5v-5h-5"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8Zm1 4h4m-2-4v-6L10 9m2 2 2-2"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+</svg>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true">
+    <rect width="40" height="40" rx="13" fill="#09796e"/>
+    <g fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 17 1-8 6 3q3-1 6 0l6-3v11c0 11-19 11-19 0zm16 9 6 6M15 18v2m7-2v2"/>
+    </g></svg>探知助手</div>
+  <button id="helpBtn" aria-label="使用说明" title="使用说明"><svg><use href="#help"/></svg></button>
+  <button id="clear"><svg><use href="#plus"/></svg>新对话</button>
+</header>
+
+<main>
+  <section id="welcome">
+    <img src="cat.svg" alt="" width="225" height="122">
+    <h1>今天想查点什么？</h1>
+  </section>
+  <section id="thread" aria-label="聊天记录" aria-live="polite"></section>
+  <div id="dock">
+    <form>
+      <textarea id="question" rows="2" maxlength="256" aria-label="输入问题" placeholder="输入你想搜索的内容…" required></textarea>
+      <div id="filters" hidden>
+        <select id="company" aria-label="公司"></select>
+        <select id="year" aria-label="年报年份"></select>
+      </div>
+      <div class="controls">
+        <button type="button" data-mode="web" aria-pressed="true"><svg><use href="#globe"/></svg>联网搜索</button>
+        <button type="button" data-mode="report" aria-pressed="false"><svg><use href="#file"/></svg>年报查询</button>
+        <button type="button" data-mode="agent" aria-pressed="false"><svg><use href="#spark"/></svg>智能问答</button>
+        <button id="send" type="submit" aria-label="发送" title="发送 (Enter)"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </form>
+  </div>
+  <section id="examples">
+    <div class="heading"><h2>试试这些问题</h2>
+      <button id="refresh"><svg><use href="#shuffle"/></svg>换一批</button>
+    </div>
+    <div id="cards"></div>
+  </section>
+</main>
+
+<dialog aria-labelledby="modalTitle">
+  <h2 id="modalTitle">使用说明</h2>
+  <p><b>联网搜索</b>　把关键词发送给公开搜索引擎，显示网页链接和摘要。</p>
+  <p><b>年报查询</b>　选择公司与年份，输入「营业收入」等原文短语，查看课件中的年报片段。</p>
+  <p><b>智能问答</b>　模型自主选择工具，结合最近四轮智能问答和检索片段作答。点击引用编号可以核对资料。</p>
+  <p id="model"></p>
+  <p>按 Enter 发送，Shift + Enter 换行。对话仅保留在本页，刷新或点击「新对话」后清空。</p>
+  <button id="close">知道了</button>
+</dialog>
+</body>
+</html>

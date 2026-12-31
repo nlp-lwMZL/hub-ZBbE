@@ -1,0 +1,26 @@
+{
+  "name": "agent-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/x": "^2",
+    "antd": "^6",
+    "react": "^19",
+    "react-dom": "^19",
+    "lucide-react": "^0.577.0",
+    "react-markdown": "^10",
+    "remark-gfm": "^4"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "vite": "^7",
+    "typescript": "^5.9",
+    "@vitejs/plugin-react": "^5"
+  }
+}

@@ -1,0 +1,10 @@
+- seed commit 1: 添加 notes/commit_1.md
+- seed commit 2: 添加 notes/commit_2.md
+- seed commit 3: 添加 notes/commit_3.md
+- seed commit 4: 添加 notes/commit_4.md
+- seed commit 5: 添加 notes/commit_5.md
+- seed commit 6: 添加 notes/commit_6.md
+- seed commit 7: 添加 notes/commit_7.md
+- seed commit 8: 添加 notes/commit_8.md
+- seed commit 9: 添加 notes/commit_9.md
+- seed commit 10: 添加 notes/commit_10.md

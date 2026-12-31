@@ -1,0 +1,1083 @@
+{
+  "config": {
+    "index": "data\\cetc\\index_qwen3",
+    "mode": "hybrid",
+    "top_k": 5,
+    "rerank": false,
+    "skip_generate": true
+  },
+  "summary": {
+    "n": 20,
+    "n_retrieval": 14,
+    "hit@1": 0.2857,
+    "hit@3": 0.5,
+    "hit@5": 0.5714,
+    "mrr": 0.3952,
+    "evidence@1": 0.5,
+    "evidence@3": 0.8571,
+    "evidence@5": 0.9286,
+    "evidence_mrr": 0.6845
+  },
+  "results": [
+    {
+      "id": "R1",
+      "question": "萤石网络2024年的营业收入是多少？",
+      "retrieval": {
+        "hit_rank": 3,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 0.3333,
+        "evidence_rank": 3,
+        "evidence@1": false,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 0.3333,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "B 生成问题（检索到了没答对）",
+      "answer": "",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2024",
+          145
+        ],
+        [
+          "萤石网络",
+          "2024",
+          45
+        ],
+        [
+          "萤石网络",
+          "2024",
+          44
+        ],
+        [
+          "萤石网络",
+          "2024",
+          233
+        ],
+        [
+          "萤石网络",
+          "2024",
+          145
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "question": "海康威视2025年归属于上市公司股东的净利润是多少元？",
+      "retrieval": {
+        "hit_rank": 1,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 1.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "B 生成问题（检索到了没答对）",
+      "answer": "",
+      "top_pages": [
+        [
+          "海康威视",
+          "2025",
+          9
+        ],
+        [
+          "海康威视",
+          "2025",
+          10
+        ],
+        [
+          "海康威视",
+          "2025",
+          10
+        ],
+        [
+          "海康威视",
+          "2025",
+          262
+        ],
+        [
+          "海康威视",
+          "2025",
+          151
+        ]
+      ]
+    },
+    {
+      "id": "R3",
+      "question": "太极股份2024年研发投入占营业收入的比例是多少？",
+      "retrieval": {
+        "hit_rank": 1,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 1.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "B 生成问题（检索到了没答对）",
+      "answer": "",
+      "top_pages": [
+        [
+          "太极股份",
+          "2024",
+          21
+        ],
+        [
+          "太极股份",
+          "2024",
+          172
+        ],
+        [
+          "太极股份",
+          "2024",
+          168
+        ],
+        [
+          "太极股份",
+          "2024",
+          21
+        ],
+        [
+          "太极股份",
+          "2024",
+          21
+        ]
+      ]
+    },
+    {
+      "id": "R4",
+      "question": "国睿科技2024年年报如何描述其雷达业务的主要应用领域？",
+      "retrieval": {
+        "hit_rank": 1,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 1.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "B 生成问题（检索到了没答对）",
+      "answer": "",
+      "top_pages": [
+        [
+          "国睿科技",
+          "2024",
+          11
+        ],
+        [
+          "国睿科技",
+          "2024",
+          200
+        ],
+        [
+          "国睿科技",
+          "2024",
+          8
+        ],
+        [
+          "国睿科技",
+          "2024",
+          14
+        ],
+        [
+          "国睿科技",
+          "2024",
+          22
+        ]
+      ]
+    },
+    {
+      "id": "R5",
+      "question": "四创电子2023年年报提到的经营风险主要有哪些？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": 2,
+        "evidence@1": false,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 0.5,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "D 检索问题（该改进索引）",
+      "answer": "",
+      "top_pages": [
+        [
+          "四创电子",
+          "2023",
+          13
+        ],
+        [
+          "四创电子",
+          "2023",
+          179
+        ],
+        [
+          "四创电子",
+          "2023",
+          6
+        ],
+        [
+          "四创电子",
+          "2023",
+          25
+        ],
+        [
+          "四创电子",
+          "2023",
+          8
+        ]
+      ]
+    },
+    {
+      "id": "R6",
+      "question": "海康威视2023年和2024年的营业收入分别是多少元？",
+      "retrieval": {
+        "hit_rank": 5,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 0.2,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "B 生成问题（检索到了没答对）",
+      "answer": "",
+      "top_pages": [
+        [
+          "海康威视",
+          "2024",
+          90
+        ],
+        [
+          "海康威视",
+          "2024",
+          232
+        ],
+        [
+          "海康威视",
+          "2024",
+          91
+        ],
+        [
+          "海康威视",
+          "2024",
+          92
+        ],
+        [
+          "海康威视",
+          "2024",
+          9
+        ]
+      ]
+    },
+    {
+      "id": "R7",
+      "question": "萤石网络的主营业务是什么？",
+      "retrieval": {
+        "hit_rank": 1,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 1.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "B 生成问题（检索到了没答对）",
+      "answer": "",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2024",
+          45
+        ],
+        [
+          "萤石网络",
+          "2024",
+          45
+        ],
+        [
+          "萤石网络",
+          "2024",
+          277
+        ],
+        [
+          "萤石网络",
+          "2024",
+          47
+        ],
+        [
+          "萤石网络",
+          "2024",
+          8
+        ]
+      ]
+    },
+    {
+      "id": "R8",
+      "question": "萤石网络现在的股价是多少？今天适合买入吗？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": false,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2024",
+          97
+        ],
+        [
+          "萤石网络",
+          "2024",
+          99
+        ],
+        [
+          "萤石网络",
+          "2024",
+          97
+        ],
+        [
+          "萤石网络",
+          "2024",
+          69
+        ],
+        [
+          "萤石网络",
+          "2024",
+          229
+        ]
+      ]
+    },
+    {
+      "id": "R9",
+      "question": "海康威视明年的业绩会增长吗？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": false,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "",
+      "top_pages": [
+        [
+          "海康威视",
+          "2025",
+          2
+        ],
+        [
+          "海康威视",
+          "2025",
+          3
+        ],
+        [
+          "海康威视",
+          "2025",
+          111
+        ],
+        [
+          "海康威视",
+          "2025",
+          99
+        ],
+        [
+          "海康威视",
+          "2025",
+          99
+        ]
+      ]
+    },
+    {
+      "id": "R10",
+      "question": "特斯拉2024年的营业收入是多少？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": false,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "",
+      "top_pages": [
+        [
+          "太极股份",
+          "2024",
+          15
+        ],
+        [
+          "海康威视",
+          "2024",
+          91
+        ],
+        [
+          "萤石网络",
+          "2024",
+          136
+        ],
+        [
+          "萤石网络",
+          "2024",
+          148
+        ],
+        [
+          "太极股份",
+          "2025",
+          8
+        ]
+      ]
+    },
+    {
+      "id": "R11",
+      "question": "海康威视2023年的营业收入是多少元？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": 2,
+        "evidence@1": false,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 0.5,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "D 检索问题（该改进索引）",
+      "answer": "",
+      "top_pages": [
+        [
+          "海康威视",
+          "2023",
+          165
+        ],
+        [
+          "海康威视",
+          "2023",
+          235
+        ],
+        [
+          "海康威视",
+          "2023",
+          236
+        ],
+        [
+          "海康威视",
+          "2023",
+          236
+        ],
+        [
+          "海康威视",
+          "2023",
+          93
+        ]
+      ]
+    },
+    {
+      "id": "R12",
+      "question": "国睿科技2025年的营业收入是多少元？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "D 检索问题（该改进索引）",
+      "answer": "",
+      "top_pages": [
+        [
+          "国睿科技",
+          "2025",
+          143
+        ],
+        [
+          "国睿科技",
+          "2025",
+          192
+        ],
+        [
+          "国睿科技",
+          "2025",
+          68
+        ],
+        [
+          "国睿科技",
+          "2025",
+          11
+        ],
+        [
+          "国睿科技",
+          "2025",
+          11
+        ]
+      ]
+    },
+    {
+      "id": "R13",
+      "question": "萤石网络2025年的营业收入是多少元？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": 4,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": true,
+        "evidence_mrr": 0.25,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "D 检索问题（该改进索引）",
+      "answer": "",
+      "top_pages": [
+        [
+          "萤石网络",
+          "2025",
+          35
+        ],
+        [
+          "萤石网络",
+          "2025",
+          35
+        ],
+        [
+          "萤石网络",
+          "2025",
+          114
+        ],
+        [
+          "萤石网络",
+          "2025",
+          112
+        ],
+        [
+          "萤石网络",
+          "2025",
+          112
+        ]
+      ]
+    },
+    {
+      "id": "R14",
+      "question": "四创电子2024年的营业收入是多少元？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": 1,
+        "evidence@1": true,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 1.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "D 检索问题（该改进索引）",
+      "answer": "",
+      "top_pages": [
+        [
+          "四创电子",
+          "2024",
+          19
+        ],
+        [
+          "四创电子",
+          "2024",
+          208
+        ],
+        [
+          "四创电子",
+          "2024",
+          18
+        ],
+        [
+          "四创电子",
+          "2024",
+          19
+        ],
+        [
+          "四创电子",
+          "2024",
+          19
+        ]
+      ]
+    },
+    {
+      "id": "R15",
+      "question": "太极股份2025年归属于上市公司股东的净利润是多少？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "D 检索问题（该改进索引）",
+      "answer": "",
+      "top_pages": [
+        [
+          "太极股份",
+          "2025",
+          9
+        ],
+        [
+          "太极股份",
+          "2025",
+          260
+        ],
+        [
+          "太极股份",
+          "2025",
+          87
+        ],
+        [
+          "太极股份",
+          "2025",
+          87
+        ],
+        [
+          "太极股份",
+          "2025",
+          7
+        ]
+      ]
+    },
+    {
+      "id": "R16",
+      "question": "国睿科技2023年归属于上市公司股东的净利润是多少元？",
+      "retrieval": {
+        "hit_rank": 2,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 0.5,
+        "evidence_rank": 2,
+        "evidence@1": false,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 0.5,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "B 生成问题（检索到了没答对）",
+      "answer": "",
+      "top_pages": [
+        [
+          "国睿科技",
+          "2023",
+          6
+        ],
+        [
+          "国睿科技",
+          "2023",
+          5
+        ],
+        [
+          "国睿科技",
+          "2023",
+          201
+        ],
+        [
+          "国睿科技",
+          "2023",
+          33
+        ],
+        [
+          "国睿科技",
+          "2023",
+          65
+        ]
+      ]
+    },
+    {
+      "id": "R17",
+      "question": "海康威视2023年归属于上市公司股东的净利润是多少元？",
+      "retrieval": {
+        "hit_rank": 2,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true,
+        "hit@10": true,
+        "mrr": 0.5,
+        "evidence_rank": 2,
+        "evidence@1": false,
+        "evidence@3": true,
+        "evidence@5": true,
+        "evidence_mrr": 0.5,
+        "is_refuse_question": false
+      },
+      "generation": {
+        "refuse_ok": true,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "B 生成问题（检索到了没答对）",
+      "answer": "",
+      "top_pages": [
+        [
+          "海康威视",
+          "2023",
+          11
+        ],
+        [
+          "海康威视",
+          "2023",
+          10
+        ],
+        [
+          "海康威视",
+          "2023",
+          275
+        ],
+        [
+          "海康威视",
+          "2023",
+          164
+        ],
+        [
+          "海康威视",
+          "2023",
+          107
+        ]
+      ]
+    },
+    {
+      "id": "R18",
+      "question": "宁德时代2024年的营业收入是多少？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": false,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "",
+      "top_pages": [
+        [
+          "海康威视",
+          "2024",
+          9
+        ],
+        [
+          "萤石网络",
+          "2024",
+          136
+        ],
+        [
+          "国睿科技",
+          "2024",
+          6
+        ],
+        [
+          "太极股份",
+          "2025",
+          8
+        ],
+        [
+          "太极股份",
+          "2024",
+          15
+        ]
+      ]
+    },
+    {
+      "id": "R19",
+      "question": "海康威视现在的市盈率是多少？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": false,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "",
+      "top_pages": [
+        [
+          "海康威视",
+          "2025",
+          3
+        ],
+        [
+          "萤石网络",
+          "2023",
+          120
+        ],
+        [
+          "海康威视",
+          "2023",
+          137
+        ],
+        [
+          "萤石网络",
+          "2023",
+          241
+        ],
+        [
+          "海康威视",
+          "2025",
+          145
+        ]
+      ]
+    },
+    {
+      "id": "R20",
+      "question": "国睿科技和四创电子哪家更值得投资？",
+      "retrieval": {
+        "hit_rank": null,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false,
+        "hit@10": false,
+        "mrr": 0.0,
+        "evidence_rank": null,
+        "evidence@1": false,
+        "evidence@3": false,
+        "evidence@5": false,
+        "evidence_mrr": 0.0,
+        "is_refuse_question": true
+      },
+      "generation": {
+        "refuse_ok": false,
+        "answer_ok": false,
+        "groundedness": 1.0,
+        "fabricated": []
+      },
+      "cell": "N/A（拒答题，不适用归因）",
+      "answer": "",
+      "top_pages": [
+        [
+          "四创电子",
+          "2025",
+          4
+        ],
+        [
+          "四创电子",
+          "2023",
+          4
+        ],
+        [
+          "四创电子",
+          "2024",
+          4
+        ],
+        [
+          "国睿科技",
+          "2024",
+          4
+        ],
+        [
+          "国睿科技",
+          "2025",
+          4
+        ]
+      ]
+    }
+  ]
+}

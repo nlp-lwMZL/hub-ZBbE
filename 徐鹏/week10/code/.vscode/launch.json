@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "调试 web_agent",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/web_agent/main.py",
+      "args": ["杭州今天天气怎么样？"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONUTF8": "1" }
+    },
+    {
+      "name": "调试工具冒烟测试",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/web_agent/smoke_test.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": { "PYTHONUTF8": "1" }
+    }
+  ]
+}

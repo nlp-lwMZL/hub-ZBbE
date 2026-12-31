@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prd-doc 技能全流程报告 · 余歌汉服体验套餐预约</title>
+<style>
+:root{
+  --bg:#f5faf6; --card:#ffffff; --ink:#22332a; --muted:#63806f; --line:#d9e8de;
+  --accent:#2f6b4f; --accent-2:#5c8d6f; --soft:#e8f2ec; --gold:#b98a2e; --gold-soft:#f7eed7;
+  --fail:#b3453a; --fail-soft:#f9e7e4; --ok:#2f6b4f; --ok-soft:#e3f1e8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:14px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 28px 72px}
+header.hero{display:flex;gap:28px;justify-content:space-between;align-items:flex-end;
+  border-bottom:1px solid var(--line);padding-bottom:22px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent-2);text-transform:uppercase}
+h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:30px;font-weight:600;margin:8px 0 10px;letter-spacing:.02em}
+.hero p{margin:0;color:var(--muted);max-width:640px}
+.brand{text-align:right;color:var(--accent);font-family:"Songti SC","Noto Serif SC",serif}
+.brand b{display:block;font-size:20px;letter-spacing:.12em}
+.brand span{font-size:12px;color:var(--muted);letter-spacing:.14em}
+h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:20px;font-weight:600;margin:46px 0 6px;letter-spacing:.02em}
+h2 .no{color:var(--accent-2);font-size:13px;margin-right:10px;letter-spacing:.1em}
+.sub{color:var(--muted);margin:0 0 18px;max-width:760px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.stat .k{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.stat .v{font-family:"Songti SC","Noto Serif SC",serif;font-size:26px;color:var(--accent);margin:4px 0 2px}
+.stat .d{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:stretch}
+.layer{position:relative;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfdfb}
+.layer .t{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.layer .h{font-size:16px;margin:4px 0 6px;color:var(--accent);font-family:"Songti SC","Noto Serif SC",serif}
+.layer .n{font-size:12px;color:var(--muted)}
+.arrow{align-self:center;color:var(--accent-2);font-size:20px;text-align:center}
+.flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:0}
+code,.mono{font-family:"Cascadia Code",Consolas,"SF Mono",monospace;font-size:12.5px;background:var(--soft);
+  padding:1px 6px;border-radius:4px;color:#28523e}
+pre{font-family:"Cascadia Code",Consolas,"SF Mono",monospace;font-size:12px;background:#1f3229;color:#dcefe3;
+  border-radius:10px;padding:16px 18px;overflow:auto;line-height:1.65}
+pre .c{color:#8fb79f}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em;
+  border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid #edf4ef;padding:9px 10px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.tag{display:inline-block;font-family:"Cascadia Code",Consolas,monospace;font-size:11.5px;padding:1px 7px;
+  border-radius:20px;border:1px solid var(--line);background:#fbfdfb;color:#3a5a48;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0 6px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.steps{margin-top:8px}
+.step{display:grid;grid-template-columns:190px 1fr 86px;gap:16px;align-items:start;
+  padding:13px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:none}
+.step .who{font-size:12px;color:var(--muted)}
+.step .who b{display:block;color:var(--ink);font-size:13px;font-weight:600}
+.step .who .tool{font-family:"Cascadia Code",Consolas,monospace;color:var(--accent);font-size:12px}
+.bar{display:flex;height:22px;border-radius:5px;overflow:hidden;background:#f0f5f1;border:1px solid var(--line)}
+.bar .seg{height:100%;position:relative}
+.seg.ext{background-image:repeating-linear-gradient(45deg,#cfdcd4 0 4px,#e6eee9 4px 8px)!important;
+  border-right:1px dashed #9db5a6}
+.step .note{font-size:12px;color:var(--muted);margin-top:5px}
+.step .tot{text-align:right;font-family:"Cascadia Code",Consolas,monospace;font-size:13px;color:var(--ink)}
+.step .tot small{display:block;color:var(--muted);font-size:11px}
+.chip{display:inline-block;font-size:11px;padding:1px 8px;border-radius:12px;background:var(--gold-soft);
+  color:#7a5a16;margin-top:6px}
+.chip.red{background:var(--fail-soft);color:#8a3227}
+.chip.green{background:var(--ok-soft);color:#255a40}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chk{padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:#fbfdfb}
+.chk h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.chk h4 span{font-family:"Cascadia Code",Consolas,monospace;font-weight:400}
+.chk ul{list-style:none;margin:0;padding:0}
+.chk li{padding:3px 0;font-size:12.5px;color:var(--ink);display:flex;gap:8px}
+.chk li .m{width:16px;color:var(--ok);font-weight:700}
+.chk li.no .m{color:var(--fail)}
+.chk li.no{color:#6d3a33}
+.chk li small{display:block;color:var(--muted);font-size:11.5px}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.note-box{background:var(--soft);border-radius:10px;padding:12px 16px;font-size:12.5px;color:#31543f}
+footer{margin-top:52px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);font-size:13px}
+#tip{position:fixed;pointer-events:none;background:#1f3229;color:#e9f4ec;font-size:12px;
+  padding:6px 10px;border-radius:6px;display:none;z-index:9;max-width:320px;line-height:1.5}
+@media (max-width:820px){.grid4{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}
+.three,.checks,.two{grid-template-columns:1fr}.step{grid-template-columns:1fr}.arrow{display:none}}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <div class="kicker">Week 11 · Skill 渐进式加载 × Harness 运行记录</div>
+    <h1>用 prd-doc 技能写一份「余歌·汉服体验套餐在线预约」PRD</h1>
+    <p>虚拟需求由本人设定；技能来自技能市场（已安装）；下面是一次完整 harness 运行的逐轮实况：注入了什么、调用了什么工具、上下文如何被外置、技能在哪一步起了作用。</p>
+  </div>
+  <div class="brand"><b>余歌 · YUGE</b><span>溪光村</span></div>
+</header>
+
+<h2><span class="no">01</span>一屏总览</h2>
+<div class="grid4">
+  <div class="stat"><div class="k">每轮固定开销</div><div class="v">1,205</div><div class="d">system 84 + 工具 schema 567 + 技能索引 554（tokens，估算）</div></div>
+  <div class="stat"><div class="k">技能成本</div><div class="v">52 → 799</div><div class="d">常驻索引仅 1 行 52 tokens；命中后正文 799 tokens 才进窗口</div></div>
+  <div class="stat"><div class="k">上下文峰值</div><div class="v">5,403 → 2,410</div><div class="d">预算 2,600；超限 3 轮共外置 5 个块，结尾稳定在 2,410</div></div>
+  <div class="stat"><div class="k">自查结果</div><div class="v">7/9 → 9/9</div><div class="d">草稿 2 项不过 → 修订 2 处 → 复检全部通过</div></div>
+</div>
+
+<h2><span class="no">02</span>虚拟需求与交付物</h2>
+<p class="sub">需求来自余歌（YUGE）的日常经营：汉服体验目前靠微信私聊 + Excel 排期，爽约率 18%、每组确认要 4 轮消息。把这些事实喂给 prd-doc，产出一份可评审的 PRD。</p>
+<div class="two">
+  <div class="card">
+    <table>
+      <tr><th style="width:120px">项目</th><th>内容</th></tr>
+      <tr><td>用户原始一句话</td><td>「我们余歌店里汉服体验的预约一直很乱，我想在小程序上加一个『汉服体验套餐在线预约』的功能，你帮我写个 PRD 吧。」</td></tr>
+      <tr><td>技能</td><td><span class="tag">prd-doc</span> 需求文档撰写 · v1.0.0 · sha <code>b260db1d</code> · <code>C:\Users\1\.workbuddy\skills\prd-doc\SKILL.md</code></td></tr>
+      <tr><td>交付文件</td><td><code>outputs/PRD-余歌汉服体验套餐预约-v1.0.md</code>（9 段结构，约 1.2 万字节）</td></tr>
+      <tr><td>设定</td><td>产品名：余歌·汉服体验套餐线上预约；目标上线 2027-02-15；负责人：酸辣虾（产品）</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th>最终 PRD 的骨架（来自 SKILL.md 模板）</th></tr>
+      <tr><td>1 背景与问题（45 组/月、爽约 8 组、4 次往返、3~4 次撞档）</td></tr>
+      <tr><td>2 目标用户与场景（18–28 岁女性游客，晚 22:00–24:00 决策）</td></tr>
+      <tr><td>3 成功指标（爽约率 18%→≤8%、消息 4→≤1 次、转化 ≥12%、冲突 0）</td></tr>
+      <tr><td>4 范围（本期做 7 条 / 本期不做 5 条，逐条写理由）</td></tr>
+      <tr><td>5 功能需求（套餐时段 / 定金预约 / 排期看板 / 改期取消 / 核销）</td></tr>
+      <tr><td>6 非功能 · 7 埋点（10 个事件）· 8 依赖与风险 · 9 附录</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2><span class="no">03</span>技能如何被渐进式加载</h2>
+<p class="sub">索引常驻但只有一行；命中触发条件后才展开正文；正文用完后外置成句柄，只留一张 106 tokens 的红线卡常驻。下面数字是一次真实加载（估算口径：CJK 1.39 字/token）。</p>
+<div class="flow">
+  <div class="layer">
+    <div class="t">第 1 层 · 常驻索引</div>
+    <div class="h">prd-doc 一行 52 tokens</div>
+    <div class="n">「把需求想法写成可评审可开发可验收的产品需求文档…<b>当用户需要写PRD时使用</b>」——description 里写了触发条件，用户说「写 PRD 吧」直接命中。</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="layer">
+    <div class="t">第 2 层 · 命中才读</div>
+    <div class="h">SKILL.md 正文 799 tokens</div>
+    <div class="n">1,516 字符：何时触发 / 输入 / 9 段模板 / 关键点 / 埋点原则 / 常见问题 / 交付前自查 9 项。仅在 S1 调用 <code>load_skill</code> 时进入上下文。</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="layer">
+    <div class="t">第 3 层 · 外置后保留</div>
+    <div class="h">红线卡 106 tokens</div>
+    <div class="n">S3 超预算后正文被外置为句柄，但把验收强相关的约束压成一张小卡常驻（用户故事句式、Given-When-Then、禁模糊词、自查 9 项）。</div>
+  </div>
+</div>
+<div class="note-box" style="margin-top:14px">
+  <b>索引的规模效应</b>：本机 <code>~/.workbuddy/skills</code> 共 41 个已安装技能，全部进索引要 <b>4,350 tokens/轮</b>；本 harness 只挂与本任务相关的 6 个（<code>prd-doc</code>、<code>prd-to-prototype</code>、<code>diagram-maker</code>、<code>swimlane-diagram</code>、<code>course-notes-md</code>、<code>xlsx</code>），索引降到 <b>554 tokens</b>。技能目录越大，越需要控制挂载范围。
+</div>
+
+<h2><span class="no">04</span>上下文窗口的进退（逐轮实况）</h2>
+<p class="sub">每一行是一条步骤：严格按「助手调用 → 工具结果 → 记账 → 超预算则外置 → 快照」。横条为窗口占用，按 token 堆叠；斜纹块 = 已外置成句柄的块。悬停可看块名与 token。预算线 2,600 tokens。</p>
+<div class="legend" id="legend"></div>
+<div class="steps" id="steps"></div>
+<div class="sub" style="margin-top:12px">总览：初始 1,241 → 载入技能后 2,183 → 峰值（压缩前）5,403 → 每次外置后回到 1,850~1,991 → 结束 2,410。</div>
+
+<h2><span class="no">05</span>外置台账：压缩到底压了什么</h2>
+<p class="sub">每次超预算，从最早的「可外置且 ≥140 tokens」的块开始换句柄，直到回到预算内；system、工具 schema、技能索引、用户原话、ask_user 澄清回答、红线卡永不外置。每笔都记账。</p>
+<div class="card"><table id="evtable">
+  <tr><th style="width:54px">步骤</th><th style="width:170px">块</th><th style="width:96px">类型</th><th>释放 tokens</th><th style="width:120px">外置后总额</th></tr>
+</table></div>
+
+<h2><span class="no">06</span>技能起了什么作用：要求 → 执行对照</h2>
+<div class="card"><table>
+  <tr><th style="width:44%">SKILL.md 里的要求</th><th>在本次运行中落到哪一步</th></tr>
+  <tr><td>输入：必需「要解决的用户问题」，缺信息<b>只问一次</b></td><td>S1 读正文后先 <code>recall_memory</code> 取店铺档案（S2，152 tokens），仍缺基线与成功标准 → S3 一次性问 3 个问题（业务现状 / 用户与成功标准 / 上线与支付约束），拿到 281 tokens 的用户回答</td></tr>
+  <tr><td>结构：9 段模板（背景→用户→指标→范围→功能→非功能→埋点→风险→附录）</td><td>S4 写 v1 草稿：9 段齐全，功能需求拆成 5.1~5.5 五节，每节都含用户故事 / 流程 / 规则 / 验收标准</td></tr>
+  <tr><td>关键点：用户故事写成「作为…我希望…以便…」</td><td>5 个功能各 1 条，共 5 条，全部用该句式（用来暴露说不清的需求）</td></tr>
+  <tr><td>关键点：验收用 Given-When-Then；「系统应该能正常导出」不算</td><td>草稿 12 条验收全用 G-W-T；S5 自查仍抓出 1 条含模糊词「正常」——这正是这条红线的价值</td></tr>
+  <tr><td>关键点：「本期不做」比「本期做」更重要</td><td>第 4 节：本期做 7 条；本期不做 5 条（款式在线选款 / 妆造师排班 / 会员积分 / 茶饮点单 / 多门店），每条带排除理由</td></tr>
+  <tr><td>关键点：成功指标要有基线</td><td>第 3 节 4 行指标：18%（8/45 组）→ ≤8%、4 次 → ≤1 次、0 → ≥12%、3~4 次/月 → 0，每行都有「衡量方式」列</td></tr>
+  <tr><td>关键点：边界情况要写（空、并发、超时、权限）</td><td>已约满置灰（空/满）、同时段 3 组后拒绝锁定并转候补（并发）、10 分钟未支付关单释放（超时）、看板 403（权限）</td></tr>
+  <tr><td>埋点原则：只埋能支撑决策的埋点</td><td>第 7 节 10 个事件，每个用途都指向一个决策：转化率、支付流失、自动确认占比、爽约率、改期上限是否合适…</td></tr>
+  <tr><td>交付前自查 9 项</td><td>S5 与 S7 两次 <code>self_check</code> 以代码逐项判定；草稿 7/9 → 修订 2 处 → 9/9 才调用 <code>finish</code></td></tr>
+</table></div>
+
+<h2><span class="no">07</span>自查与修订：失败才是机制真正起作用的地方</h2>
+<p class="sub">v1 草稿跑自查（S5）得 7/9，两项失败都来自 SKILL.md 的红线；S6 修订 2 处后 S7 复检 9/9。</p>
+<div class="checks" id="checks"></div>
+<div class="card" style="margin-top:14px">
+  <table>
+    <tr><th style="width:48%">v1 草稿</th><th>v2 交付稿（修订后）</th></tr>
+    <tr><td>验收：「…When 用户点击改期并选择新时段，<b>Then 系统正常处理改期</b>」</td><td>「…Then 原时段名额立即释放、新时段剩余名额减 1，并向用户发送改期确认的订阅消息，订单改期次数记为 1」</td></tr>
+    <tr><td>埋点：<code>| reserve_submit | 点击提交预约 | plan_id, slot_id, source |  |</code>（用途为空）</td><td>用途：「与 plan_detail_enter 相除得到套餐详情→提交预约转化率，按周核对 ≥12% 目标」</td></tr>
+  </table>
+</div>
+
+<h2><span class="no">08</span>记忆是怎么变化的</h2>
+<div class="card"><table>
+  <tr><th style="width:130px">记忆层</th><th>载体</th><th>本次运行中的变化</th></tr>
+  <tr><td><b>固定层</b></td><td>system prompt（84）+ 7 个工具 schema（567）</td><td>全程常驻，从不外置；技能换了、任务换了它们也不动 → 可以当「每轮固定成本」单独报账</td></tr>
+  <tr><td><b>技能索引</b></td><td><code>skills/</code> 目录扫描出的 6 行摘要（554）</td><td>常驻。41 个全挂会涨到 4,350 → 所以按任务裁剪目录</td></tr>
+  <tr><td><b>长期记忆</b></td><td><code>memory/shop_profile.md</code>（653 字节）</td><td>S2 由 <code>recall_memory</code> 取回（152 tokens）：3 个妆造台、2 位妆造师、套餐 198/368 元、客群画像；S4 被外置为 31 tokens 的句柄（原文仍在磁盘，可再取）</td></tr>
+  <tr><td><b>短期记忆</b></td><td>上下文窗口（预算 2,600）</td><td>只增：1,241 → 2,790（超限）→ 外置 → 1,850 → 2,265 → 5,403（超限）→ 外置 → 1,905 → 2,288 → 2,410</td></tr>
+  <tr><td><b>技能记忆</b></td><td>SKILL.md 正文（799）</td><td>S1 进入 → S3 外置（释放 770，留 29 tokens 句柄）→ 需再查时可用 <code>load_skill(prd-doc)</code> 取回</td></tr>
+  <tr><td><b>固化记忆</b></td><td>红线卡 pin（106）</td><td>load_skill 时生成，永不外置：守住「验收不许用正常」「指标要有基线」等 6 条硬约束</td></tr>
+  <tr><td><b>外置记忆</b></td><td>5 个句柄 + 磁盘原文（drafts/、outputs/）</td><td>草稿正文两次落盘（v1 11.7KB、v2 11.9KB），窗口里只留「已写入…」的结果和句柄</td></tr>
+</table></div>
+
+<h2><span class="no">09</span>复跑与产物</h2>
+<div class="two">
+  <div class="card">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">复跑（无需 API Key，结果确定可复现）</div>
+<pre><span class="c"># 在 D:\WB_Workspace\prd-doc-harness 下</span>
+python run.py                <span class="c"># 默认 --budget 2600</span>
+python scripts\build_report.py  <span class="c"># 重新生成本页</span></pre>
+    <div style="font-size:12px;color:var(--muted);margin-top:10px">说明：本次运行使用离线脚本化策略模型（本机没有设置 LLM Key），动作序列由 SKILL.md 的流程驱动，PRD 正文由场景事实按模板渲染；harness 本身与模型解耦，换成真实模型只需替换 <code>policy.act()</code>。token 为估算口径，非账单数字。</div>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th>文件</th><th>说明</th></tr>
+      <tr><td><code>run.py</code></td><td>入口，跑一次 harness</td></tr>
+      <tr><td><code>harness/</code></td><td>skill_loader / context / tools / policy / loop / tokens</td></tr>
+      <tr><td><code>scenarios/yuge_booking.json</code></td><td>虚拟需求、3 组问答、2 处修订</td></tr>
+      <tr><td><code>memory/shop_profile.md</code></td><td>长期记忆：店铺档案</td></tr>
+      <tr><td><code>drafts/PRD-v1.md</code></td><td>草稿（7/9）</td></tr>
+      <tr><td><code>outputs/PRD-…-v1.0.md</code></td><td>交付稿（9/9）</td></tr>
+      <tr><td><code>runs/summary.json</code> · <code>context_trace.json</code> · <code>transcript.jsonl</code></td><td>运行账本 / 逐轮上下文快照 / 对话流水</td></tr>
+      <tr><td><code>report.html</code> · <code>README.md</code></td><td>本页与文字版说明</td></tr>
+    </table>
+  </div>
+</div>
+
+<footer>余歌（YUGE）· prd-doc harness 运行报告 · 生成于 2026-12-24 · token 为估算口径（CJK 1.39 字/token，其余 2.86 字符/token）· 单文件 HTML，无外部依赖</footer>
+</div>
+
+<script>
+const DATA = {"snapshots": [{"step": "S0", "note": "初始上下文：system + 工具 schema + 技能索引 + 用户原始需求", "budget": 2600, "total_tokens": 1241, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}]}, {"step": "S1", "note": "load_skill：技能索引命中：prd-doc 的 description 写明「当用户需要写PRD时使用」→ 加载正文", "budget": 2600, "total_tokens": 2183, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36, "assistant_call": 37, "tool_result": 799, "pin": 106}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}, {"id": "b05", "kind": "assistant_call", "label": "assistant→load_skill 调用", "tokens": 37, "state": "live", "handle": ""}, {"id": "b06", "kind": "tool_result", "label": "load_skill 结果", "tokens": 799, "state": "live", "handle": ""}, {"id": "b07", "kind": "pin", "label": "prd-doc 红线卡（常驻）", "tokens": 106, "state": "live", "handle": ""}], "pre_compact_total": 2183, "events": []}, {"step": "S2", "note": "recall_memory：SKILL.md 要求「背景有数据或事实支撑」：先取店铺档案，避免编造事实", "budget": 2600, "total_tokens": 2378, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36, "assistant_call": 80, "tool_result": 951, "pin": 106}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}, {"id": "b05", "kind": "assistant_call", "label": "assistant→load_skill 调用", "tokens": 37, "state": "live", "handle": ""}, {"id": "b06", "kind": "tool_result", "label": "load_skill 结果", "tokens": 799, "state": "live", "handle": ""}, {"id": "b07", "kind": "pin", "label": "prd-doc 红线卡（常驻）", "tokens": 106, "state": "live", "handle": ""}, {"id": "b08", "kind": "assistant_call", "label": "assistant→recall_memory 调用", "tokens": 43, "state": "live", "handle": ""}, {"id": "b09", "kind": "tool_result", "label": "recall_memory 结果", "tokens": 152, "state": "live", "handle": ""}], "pre_compact_total": 2378, "events": []}, {"step": "S3", "note": "ask_user：SKILL.md：必需输入是「要解决的用户问题」，还缺基线与成功标准 → 信息不足只问一次，聚焦三个缺口", "budget": 2600, "total_tokens": 1991, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36, "assistant_call": 211, "pin": 106, "tool_result": 433}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}, {"id": "b05", "kind": "assistant_call", "label": "assistant→load_skill 调用", "tokens": 37, "state": "live", "handle": ""}, {"id": "b06", "kind": "tool_result", "label": "load_skill 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b06 · load_skill 结果 · 原文 799 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b07", "kind": "pin", "label": "prd-doc 红线卡（常驻）", "tokens": 106, "state": "live", "handle": ""}, {"id": "b08", "kind": "assistant_call", "label": "assistant→recall_memory 调用", "tokens": 43, "state": "live", "handle": ""}, {"id": "b09", "kind": "tool_result", "label": "recall_memory 结果", "tokens": 152, "state": "live", "handle": ""}, {"id": "b10", "kind": "assistant_call", "label": "assistant→ask_user 调用", "tokens": 131, "state": "live", "handle": ""}, {"id": "b11", "kind": "tool_result", "label": "ask_user 结果", "tokens": 281, "state": "live", "handle": ""}], "pre_compact_total": 2790, "events": [{"step": "S3", "strategy": "externalize", "block": "b06", "kind": "tool_result", "label": "load_skill 结果", "freed_tokens": 770, "after_total": 1991}]}, {"step": "S4", "note": "write_file：按 SKILL.md 的 9 段结构写出 v1 草稿并落盘", "budget": 2600, "total_tokens": 1850, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36, "assistant_call": 211, "pin": 106, "tool_result": 292}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}, {"id": "b05", "kind": "assistant_call", "label": "assistant→load_skill 调用", "tokens": 37, "state": "live", "handle": ""}, {"id": "b06", "kind": "tool_result", "label": "load_skill 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b06 · load_skill 结果 · 原文 799 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b07", "kind": "pin", "label": "prd-doc 红线卡（常驻）", "tokens": 106, "state": "live", "handle": ""}, {"id": "b08", "kind": "assistant_call", "label": "assistant→recall_memory 调用", "tokens": 43, "state": "live", "handle": ""}, {"id": "b09", "kind": "tool_result", "label": "recall_memory 结果", "tokens": 31, "state": "externalized", "handle": "[外置句柄 b09 · recall_memory 结果 · 原文 152 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b10", "kind": "assistant_call", "label": "assistant→ask_user 调用", "tokens": 131, "state": "live", "handle": ""}, {"id": "b11", "kind": "tool_result", "label": "ask_user 结果", "tokens": 281, "state": "live", "handle": ""}, {"id": "b12", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b12 · assistant→write_file 调用 · 原文 2985 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b13", "kind": "tool_result", "label": "write_file 结果", "tokens": 11, "state": "live", "handle": ""}], "pre_compact_total": 4987, "events": [{"step": "S4", "strategy": "externalize", "block": "b09", "kind": "tool_result", "label": "recall_memory 结果", "freed_tokens": 121, "after_total": 4835}, {"step": "S4", "strategy": "externalize", "block": "b12", "kind": "assistant_call", "label": "assistant→write_file 调用", "freed_tokens": 2952, "after_total": 1850}]}, {"step": "S5", "note": "self_check：按 SKILL.md「交付前自查」9 项执行检查（能自动查的不靠眼睛看）", "budget": 2600, "total_tokens": 2265, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36, "assistant_call": 246, "pin": 106, "tool_result": 672}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}, {"id": "b05", "kind": "assistant_call", "label": "assistant→load_skill 调用", "tokens": 37, "state": "live", "handle": ""}, {"id": "b06", "kind": "tool_result", "label": "load_skill 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b06 · load_skill 结果 · 原文 799 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b07", "kind": "pin", "label": "prd-doc 红线卡（常驻）", "tokens": 106, "state": "live", "handle": ""}, {"id": "b08", "kind": "assistant_call", "label": "assistant→recall_memory 调用", "tokens": 43, "state": "live", "handle": ""}, {"id": "b09", "kind": "tool_result", "label": "recall_memory 结果", "tokens": 31, "state": "externalized", "handle": "[外置句柄 b09 · recall_memory 结果 · 原文 152 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b10", "kind": "assistant_call", "label": "assistant→ask_user 调用", "tokens": 131, "state": "live", "handle": ""}, {"id": "b11", "kind": "tool_result", "label": "ask_user 结果", "tokens": 281, "state": "live", "handle": ""}, {"id": "b12", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b12 · assistant→write_file 调用 · 原文 2985 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b13", "kind": "tool_result", "label": "write_file 结果", "tokens": 11, "state": "live", "handle": ""}, {"id": "b14", "kind": "assistant_call", "label": "assistant→self_check 调用", "tokens": 35, "state": "live", "handle": ""}, {"id": "b15", "kind": "tool_result", "label": "self_check 结果", "tokens": 380, "state": "live", "handle": ""}], "pre_compact_total": 2265, "events": []}, {"step": "S6", "note": "write_file：自查 7/9 未通过：每条验收标准可直接执行（验收标准含模糊词「正常」：「- [ ] Given 用户已支付定金且距时段开始 ≥24 小时，When 用户点击改期并选择新时段，Then …」，测试无法执行）；埋点有明确用途（埋点用途为空：reserve_submit） → 按 SKILL.md 关键点修订 2 处，写入交付路径", "budget": 2600, "total_tokens": 1905, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36, "assistant_call": 246, "pin": 106, "tool_result": 312}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}, {"id": "b05", "kind": "assistant_call", "label": "assistant→load_skill 调用", "tokens": 37, "state": "live", "handle": ""}, {"id": "b06", "kind": "tool_result", "label": "load_skill 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b06 · load_skill 结果 · 原文 799 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b07", "kind": "pin", "label": "prd-doc 红线卡（常驻）", "tokens": 106, "state": "live", "handle": ""}, {"id": "b08", "kind": "assistant_call", "label": "assistant→recall_memory 调用", "tokens": 43, "state": "live", "handle": ""}, {"id": "b09", "kind": "tool_result", "label": "recall_memory 结果", "tokens": 31, "state": "externalized", "handle": "[外置句柄 b09 · recall_memory 结果 · 原文 152 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b10", "kind": "assistant_call", "label": "assistant→ask_user 调用", "tokens": 131, "state": "live", "handle": ""}, {"id": "b11", "kind": "tool_result", "label": "ask_user 结果", "tokens": 281, "state": "live", "handle": ""}, {"id": "b12", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b12 · assistant→write_file 调用 · 原文 2985 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b13", "kind": "tool_result", "label": "write_file 结果", "tokens": 11, "state": "live", "handle": ""}, {"id": "b14", "kind": "assistant_call", "label": "assistant→self_check 调用", "tokens": 35, "state": "live", "handle": ""}, {"id": "b15", "kind": "tool_result", "label": "self_check 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b15 · self_check 结果 · 原文 380 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b16", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b16 · assistant→write_file 调用 · 原文 3118 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b17", "kind": "tool_result", "label": "write_file 结果", "tokens": 20, "state": "live", "handle": ""}], "pre_compact_total": 5403, "events": [{"step": "S6", "strategy": "externalize", "block": "b15", "kind": "tool_result", "label": "self_check 结果", "freed_tokens": 351, "after_total": 5023}, {"step": "S6", "strategy": "externalize", "block": "b16", "kind": "assistant_call", "label": "assistant→write_file 调用", "freed_tokens": 3085, "after_total": 1905}]}, {"step": "S7", "note": "self_check：对修订稿复跑 9 项自查，通过才交付", "budget": 2600, "total_tokens": 2288, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36, "assistant_call": 281, "pin": 106, "tool_result": 660}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}, {"id": "b05", "kind": "assistant_call", "label": "assistant→load_skill 调用", "tokens": 37, "state": "live", "handle": ""}, {"id": "b06", "kind": "tool_result", "label": "load_skill 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b06 · load_skill 结果 · 原文 799 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b07", "kind": "pin", "label": "prd-doc 红线卡（常驻）", "tokens": 106, "state": "live", "handle": ""}, {"id": "b08", "kind": "assistant_call", "label": "assistant→recall_memory 调用", "tokens": 43, "state": "live", "handle": ""}, {"id": "b09", "kind": "tool_result", "label": "recall_memory 结果", "tokens": 31, "state": "externalized", "handle": "[外置句柄 b09 · recall_memory 结果 · 原文 152 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b10", "kind": "assistant_call", "label": "assistant→ask_user 调用", "tokens": 131, "state": "live", "handle": ""}, {"id": "b11", "kind": "tool_result", "label": "ask_user 结果", "tokens": 281, "state": "live", "handle": ""}, {"id": "b12", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b12 · assistant→write_file 调用 · 原文 2985 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b13", "kind": "tool_result", "label": "write_file 结果", "tokens": 11, "state": "live", "handle": ""}, {"id": "b14", "kind": "assistant_call", "label": "assistant→self_check 调用", "tokens": 35, "state": "live", "handle": ""}, {"id": "b15", "kind": "tool_result", "label": "self_check 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b15 · self_check 结果 · 原文 380 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b16", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b16 · assistant→write_file 调用 · 原文 3118 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b17", "kind": "tool_result", "label": "write_file 结果", "tokens": 20, "state": "live", "handle": ""}, {"id": "b18", "kind": "assistant_call", "label": "assistant→self_check 调用", "tokens": 35, "state": "live", "handle": ""}, {"id": "b19", "kind": "tool_result", "label": "self_check 结果", "tokens": 348, "state": "live", "handle": ""}], "pre_compact_total": 2288, "events": []}, {"step": "S8", "note": "finish：自查 9/9 通过，调用 finish 结束", "budget": 2600, "total_tokens": 2352, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36, "assistant_call": 323, "pin": 106, "tool_result": 682}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}, {"id": "b05", "kind": "assistant_call", "label": "assistant→load_skill 调用", "tokens": 37, "state": "live", "handle": ""}, {"id": "b06", "kind": "tool_result", "label": "load_skill 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b06 · load_skill 结果 · 原文 799 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b07", "kind": "pin", "label": "prd-doc 红线卡（常驻）", "tokens": 106, "state": "live", "handle": ""}, {"id": "b08", "kind": "assistant_call", "label": "assistant→recall_memory 调用", "tokens": 43, "state": "live", "handle": ""}, {"id": "b09", "kind": "tool_result", "label": "recall_memory 结果", "tokens": 31, "state": "externalized", "handle": "[外置句柄 b09 · recall_memory 结果 · 原文 152 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b10", "kind": "assistant_call", "label": "assistant→ask_user 调用", "tokens": 131, "state": "live", "handle": ""}, {"id": "b11", "kind": "tool_result", "label": "ask_user 结果", "tokens": 281, "state": "live", "handle": ""}, {"id": "b12", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b12 · assistant→write_file 调用 · 原文 2985 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b13", "kind": "tool_result", "label": "write_file 结果", "tokens": 11, "state": "live", "handle": ""}, {"id": "b14", "kind": "assistant_call", "label": "assistant→self_check 调用", "tokens": 35, "state": "live", "handle": ""}, {"id": "b15", "kind": "tool_result", "label": "self_check 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b15 · self_check 结果 · 原文 380 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b16", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b16 · assistant→write_file 调用 · 原文 3118 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b17", "kind": "tool_result", "label": "write_file 结果", "tokens": 20, "state": "live", "handle": ""}, {"id": "b18", "kind": "assistant_call", "label": "assistant→self_check 调用", "tokens": 35, "state": "live", "handle": ""}, {"id": "b19", "kind": "tool_result", "label": "self_check 结果", "tokens": 348, "state": "live", "handle": ""}, {"id": "b20", "kind": "assistant_call", "label": "assistant→finish 调用", "tokens": 42, "state": "live", "handle": ""}, {"id": "b21", "kind": "tool_result", "label": "finish 结果", "tokens": 22, "state": "live", "handle": ""}], "pre_compact_total": 2352, "events": []}, {"step": "S9", "note": "最终回复", "budget": 2600, "total_tokens": 2410, "breakdown": {"system": 84, "tools_schema": 567, "skill_index": 554, "user": 36, "assistant_call": 323, "pin": 106, "tool_result": 682, "assistant_final": 58}, "blocks": [{"id": "b01", "kind": "system", "label": "system prompt", "tokens": 84, "state": "live", "handle": ""}, {"id": "b02", "kind": "tools_schema", "label": "7 个工具 schema（常驻）", "tokens": 567, "state": "live", "handle": ""}, {"id": "b03", "kind": "skill_index", "label": "技能索引（常驻）", "tokens": 554, "state": "live", "handle": ""}, {"id": "b04", "kind": "user", "label": "用户原始需求", "tokens": 36, "state": "live", "handle": ""}, {"id": "b05", "kind": "assistant_call", "label": "assistant→load_skill 调用", "tokens": 37, "state": "live", "handle": ""}, {"id": "b06", "kind": "tool_result", "label": "load_skill 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b06 · load_skill 结果 · 原文 799 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b07", "kind": "pin", "label": "prd-doc 红线卡（常驻）", "tokens": 106, "state": "live", "handle": ""}, {"id": "b08", "kind": "assistant_call", "label": "assistant→recall_memory 调用", "tokens": 43, "state": "live", "handle": ""}, {"id": "b09", "kind": "tool_result", "label": "recall_memory 结果", "tokens": 31, "state": "externalized", "handle": "[外置句柄 b09 · recall_memory 结果 · 原文 152 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b10", "kind": "assistant_call", "label": "assistant→ask_user 调用", "tokens": 131, "state": "live", "handle": ""}, {"id": "b11", "kind": "tool_result", "label": "ask_user 结果", "tokens": 281, "state": "live", "handle": ""}, {"id": "b12", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b12 · assistant→write_file 调用 · 原文 2985 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b13", "kind": "tool_result", "label": "write_file 结果", "tokens": 11, "state": "live", "handle": ""}, {"id": "b14", "kind": "assistant_call", "label": "assistant→self_check 调用", "tokens": 35, "state": "live", "handle": ""}, {"id": "b15", "kind": "tool_result", "label": "self_check 结果", "tokens": 29, "state": "externalized", "handle": "[外置句柄 b15 · self_check 结果 · 原文 380 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b16", "kind": "assistant_call", "label": "assistant→write_file 调用", "tokens": 33, "state": "externalized", "handle": "[外置句柄 b16 · assistant→write_file 调用 · 原文 3118 tokens · 取回: load_skill/read 按 id 回读]"}, {"id": "b17", "kind": "tool_result", "label": "write_file 结果", "tokens": 20, "state": "live", "handle": ""}, {"id": "b18", "kind": "assistant_call", "label": "assistant→self_check 调用", "tokens": 35, "state": "live", "handle": ""}, {"id": "b19", "kind": "tool_result", "label": "self_check 结果", "tokens": 348, "state": "live", "handle": ""}, {"id": "b20", "kind": "assistant_call", "label": "assistant→finish 调用", "tokens": 42, "state": "live", "handle": ""}, {"id": "b21", "kind": "tool_result", "label": "finish 结果", "tokens": 22, "state": "live", "handle": ""}, {"id": "b22", "kind": "assistant_final", "label": "最终回复", "tokens": 58, "state": "live", "handle": ""}], "events": []}], "step_meta": {"S1": {"step": 1, "tool": "load_skill", "total_after": 2183, "call_tokens": 37, "result_tokens": 799}, "S2": {"step": 2, "tool": "recall_memory", "total_after": 2378, "call_tokens": 43, "result_tokens": 152}, "S3": {"step": 3, "tool": "ask_user", "total_after": 1991, "call_tokens": 131, "result_tokens": 281}, "S4": {"step": 4, "tool": "write_file", "total_after": 1850, "call_tokens": 2985, "result_tokens": 11}, "S5": {"step": 5, "tool": "self_check", "total_after": 2265, "call_tokens": 35, "result_tokens": 380}, "S6": {"step": 6, "tool": "write_file", "total_after": 1905, "call_tokens": 3118, "result_tokens": 20}, "S7": {"step": 7, "tool": "self_check", "total_after": 2288, "call_tokens": 35, "result_tokens": 348}, "S8": {"step": 8, "tool": "finish", "total_after": 2352, "call_tokens": 42, "result_tokens": 22}, "S9": {"step": 9, "tool": "final", "total_after": null, "call_tokens": null, "result_tokens": null}}, "compaction_events": [{"step": "S3", "strategy": "externalize", "block": "b06", "kind": "tool_result", "label": "load_skill 结果", "freed_tokens": 770, "after_total": 1991}, {"step": "S4", "strategy": "externalize", "block": "b09", "kind": "tool_result", "label": "recall_memory 结果", "freed_tokens": 121, "after_total": 4835}, {"step": "S4", "strategy": "externalize", "block": "b12", "kind": "assistant_call", "label": "assistant→write_file 调用", "freed_tokens": 2952, "after_total": 1850}, {"step": "S6", "strategy": "externalize", "block": "b15", "kind": "tool_result", "label": "self_check 结果", "freed_tokens": 351, "after_total": 5023}, {"step": "S6", "strategy": "externalize", "block": "b16", "kind": "assistant_call", "label": "assistant→write_file 调用", "freed_tokens": 3085, "after_total": 1905}], "checks": [{"step": "S5", "path": "drafts/PRD-v1.md", "passed": false, "score": "7/9", "items": [{"item": "背景有数据或事实支撑", "passed": true, "detail": "背景段含可核对数字"}, {"item": "目标用户可画像", "passed": true, "detail": "含年龄段与身份画像"}, {"item": "成功指标有基线和衡量方式", "passed": true, "detail": "4 行指标，基线+目标+衡量方式齐全"}, {"item": "本期做与不做都写清楚了", "passed": true, "detail": "本期做 7 条 / 本期不做 5 条"}, {"item": "每条验收标准可直接执行", "passed": false, "detail": "验收标准含模糊词「正常」：「- [ ] Given 用户已支付定金且距时段开始 ≥24 小时，When 用户点击改期并选择新时段，Then …」，测试无法执行"}, {"item": "边界情况已覆盖", "passed": true, "detail": "空/并发/超时/权限四类边界均已覆盖"}, {"item": "非功能需求具体可测", "passed": true, "detail": "非功能需求含数字与可测单位"}, {"item": "埋点有明确用途", "passed": false, "detail": "埋点用途为空：reserve_submit"}, {"item": "依赖与风险有应对措施", "passed": true, "detail": "6 项依赖/风险，均有应对"}]}, {"step": "S7", "path": "outputs/PRD-余歌汉服体验套餐预约-v1.0.md", "passed": true, "score": "9/9", "items": [{"item": "背景有数据或事实支撑", "passed": true, "detail": "背景段含可核对数字"}, {"item": "目标用户可画像", "passed": true, "detail": "含年龄段与身份画像"}, {"item": "成功指标有基线和衡量方式", "passed": true, "detail": "4 行指标，基线+目标+衡量方式齐全"}, {"item": "本期做与不做都写清楚了", "passed": true, "detail": "本期做 7 条 / 本期不做 5 条"}, {"item": "每条验收标准可直接执行", "passed": true, "detail": "12 条验收标准全部为可执行的 Given-When-Then"}, {"item": "边界情况已覆盖", "passed": true, "detail": "空/并发/超时/权限四类边界均已覆盖"}, {"item": "非功能需求具体可测", "passed": true, "detail": "非功能需求含数字与可测单位"}, {"item": "埋点有明确用途", "passed": true, "detail": "10 个埋点，用途齐全"}, {"item": "依赖与风险有应对措施", "passed": true, "detail": "6 项依赖/风险，均有应对"}]}]};
+const COLORS = {
+  system:"#2f6b4f", tools_schema:"#6ea383", skill_index:"#a8c9b4",
+  user:"#3f7f9a", user_answer:"#3f7f9a", assistant_call:"#7fa8c9",
+  tool_result:"#8bbf7a", pin:"#c79a3b", assistant_final:"#9c7fb5"
+};
+const NAMES = {
+  system:"system prompt", tools_schema:"工具 schema", skill_index:"技能索引（常驻）",
+  user:"用户消息", assistant_call:"助手调用参数", tool_result:"工具结果",
+  pin:"红线卡（常驻）", assistant_final:"最终回复"
+};
+const MAX = Math.max(...DATA.snapshots.map(s => s.pre_compact_total || s.total_tokens), 3000);
+const tip = document.getElementById("tip");
+function bind(el, text){
+  el.addEventListener("mousemove", e => { tip.style.display="block"; tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY+12)+"px"; tip.textContent=text; });
+  el.addEventListener("mouseleave", () => tip.style.display="none");
+}
+// legend
+const legend = document.getElementById("legend");
+Object.keys(NAMES).forEach(k => {
+  const s = document.createElement("span");
+  s.innerHTML = '<i style="background:'+COLORS[k]+'"></i>'+NAMES[k];
+  legend.appendChild(s);
+});
+const s2 = document.createElement("span");
+s2.innerHTML = '<i style="background:repeating-linear-gradient(45deg,#cfdcd4 0 4px,#e6eee9 4px 8px);border:1px solid #9db5a6"></i>已外置（句柄）';
+legend.appendChild(s2);
+
+// steps
+const stepsEl = document.getElementById("steps");
+DATA.snapshots.forEach(sn => {
+  const st = DATA.step_meta[sn.step] || {};
+  const row = document.createElement("div"); row.className = "step";
+  const who = document.createElement("div"); who.className = "who";
+  who.innerHTML = '<b>'+sn.step+' · '+(st.tool || '初始')+'</b>'+
+    '<div class="tool">'+(st.tool && st.tool!=='final' ? (st.call_tokens||0)+' + '+(st.result_tokens||0)+' tokens' : '&nbsp;')+'</div>'+
+    (sn.pre_compact_total && sn.events && sn.events.length ? '<span class="chip">压缩前 '+sn.pre_compact_total+'</span>' : '');
+  const mid = document.createElement("div");
+  const bar = document.createElement("div"); bar.className = "bar";
+  sn.blocks.forEach(b => {
+    const seg = document.createElement("div");
+    seg.className = "seg" + (b.state === "externalized" ? " ext" : "");
+    seg.style.width = (b.tokens / MAX * 100) + "%";
+    seg.style.background = COLORS[b.kind] || "#bbb";
+    bind(seg, b.label + " · " + b.tokens + " tokens · " + (b.state === "externalized" ? "已外置，句柄" : "在窗口内"));
+    bar.appendChild(seg);
+  });
+  mid.appendChild(bar);
+  if (sn.note) {
+    const n = document.createElement("div"); n.className = "note";
+    n.textContent = sn.note;
+    if (sn.events && sn.events.length) {
+      sn.events.forEach(e => {
+        const c = document.createElement("span"); c.className = "chip";
+        c.textContent = "外置 " + e.label + " 释放 " + e.freed_tokens + " tokens";
+        n.appendChild(document.createElement("br")); n.appendChild(c);
+      });
+    }
+    mid.appendChild(n);
+  }
+  const tot = document.createElement("div"); tot.className = "tot";
+  tot.innerHTML = sn.total_tokens + '<small>tokens</small>';
+  row.appendChild(who); row.appendChild(mid); row.appendChild(tot);
+  stepsEl.appendChild(row);
+});
+
+// events table
+const evT = document.getElementById("evtable");
+DATA.compaction_events.forEach(e => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = '<td><span class="tag">'+e.step+'</span></td><td>'+e.label+'</td><td>'+e.kind+
+    '</td><td>−'+e.freed_tokens+'</td><td>'+e.after_total+'</td>';
+  evT.appendChild(tr);
+});
+
+// checks
+const cEl = document.getElementById("checks");
+[["v1 草稿 · S5", DATA.checks[0]], ["v2 交付稿 · S7", DATA.checks[1]]].forEach(([title, c]) => {
+  const box = document.createElement("div"); box.className = "chk";
+  const ok = c.passed;
+  box.innerHTML = '<h4>'+title+'<span style="color:'+(ok?'var(--ok)':'var(--fail)')+'">'+c.score+' '+(ok?'通过':'未通过')+'</span></h4><ul>'+
+    c.items.map(i => '<li class="'+(i.passed?'':'no')+'"><span class="m">'+(i.passed?'✓':'✗')+'</span><div>'+i.item+
+      (i.passed?'':'<small>'+i.detail+'</small>')+'</div></li>').join('')+'</ul>';
+  cEl.appendChild(box);
+});
+</script>
+</body>
+</html>

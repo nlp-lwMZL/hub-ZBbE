@@ -1,0 +1,16 @@
+# 本机配置（含 API Key 与本地路径），不提交
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 模型不在项目内
+models/
+*.safetensors
+
+# 运行时产物
+*.log
+.DS_Store

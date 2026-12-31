@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端设计语言"
+  short_description: "为前端项目制定设计语言，定义变量和组件用法，指导页面实现与验收"
+  default_prompt: "使用 $personal-ui 为当前项目建立设计语言，并用一个典型页面演示如何使用和验证。"

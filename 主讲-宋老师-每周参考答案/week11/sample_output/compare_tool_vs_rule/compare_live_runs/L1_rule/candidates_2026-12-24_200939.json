@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "created_at": "2026-12-24T20:09:39+08:00",
+    "now": "2026-12-24T12:00:00Z",
+    "today": "2026-12-24",
+    "hours": 36.0,
+    "top": 40,
+    "mock": true,
+    "input_files": [
+      "D:\\badou\\课后作业\\week11_ai_digest_skill\\sample_output\\compare_tool_vs_rule\\compare_live_runs\\L1_rule\\raw_20261224_120938_mock.json"
+    ],
+    "state_file": "D:\\badou\\课后作业\\week11_ai_digest_skill\\sample_output\\compare_tool_vs_rule\\compare_live_runs\\L1_rule\\state\\seen_items.json",
+    "days_excluded": 7,
+    "include_today": false,
+    "include_keywords": [],
+    "profile_warnings": [],
+    "failed_sources": [],
+    "stats": {
+      "input_raw_total": 14,
+      "in_window": 14,
+      "after_merge_unique": 10,
+      "excluded_seen_recent": 0,
+      "excluded_seen_today": 0,
+      "excluded_block": 0,
+      "after_filter": 10,
+      "in_pool": 10,
+      "overflow_below_top": 0
+    },
+    "taste_guide": {
+      "top_picks": 5,
+      "section_order": [
+        "大模型与推理",
+        "Agent 与工具链",
+        "工程落地与开源框架",
+        "多模态与具身智能"
+      ],
+      "quick_briefs_per_section": 3,
+      "paper_to_news_ratio": "论文与工程/产品新闻大约各半，纯理论数学推导的论文少推"
+    }
+  },
+  "items": [
+    {
+      "canonical_key": "arxiv:2612.38001",
+      "arxiv_id": "2612.38001",
+      "title": "Speculative Tool Calling: Speculating User Intent for Low-Latency LLM Agents",
+      "url": "https://arxiv.org/abs/2612.38001",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.38001",
+        "https://huggingface.co/papers/2612.38001",
+        "https://news.ycombinator.com/item?id=91000001"
+      ],
+      "summary": "We present Speculative Tool Calling, a framework that predicts which external tools a user is likely to invoke before the input utterance is fully received. Predicted tool calls are executed asynchronously in a sandbox and cached; when the main model proposes the same call with identical arguments, the cached result is reused immediately, otherwise speculative results are discarded. In simulation on two tool-use benchmarks, our method reduces average time-to-first-tool-result by 31.4% while keeping task success rate statistically unchanged. We analyze acceptance rates across weather, calendar, and code-retrieval tools.",
+      "published_at": "2026-12-23T18:30:00Z",
+      "latest_at": "2026-12-24T05:10:00Z",
+      "sources": [
+        "arxiv",
+        "hf",
+        "hn"
+      ],
+      "upvotes": 64,
+      "points": 218,
+      "num_comments": 74,
+      "github_repo": "example-lab/spec-tool-calling",
+      "hn_url": "https://news.ycombinator.com/item?id=91000001",
+      "score": 48.0,
+      "score_reasons": [
+        "方向关键词 4 个（agent, llm, benchmark, rag） +12",
+        "HF 赞数(≥30) +6",
+        "HN 热度(≥100) +8",
+        "跨 3 源同时出现 +12"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "url:https://github.com/example-org/agentflow",
+      "arxiv_id": "",
+      "title": "Show HN: AgentFlow 0.9 – Durable workflows for LLM tool calls (MCP native)",
+      "url": "https://github.com/example-org/agentflow?utm_medium=social",
+      "all_urls": [
+        "https://github.com/example-org/agentflow?utm_medium=social",
+        "https://news.ycombinator.com/item?id=91000020",
+        "https://news.ycombinator.com/item?id=91000021"
+      ],
+      "summary": "HN 讨论帖：AgentFlow 是一个给 LLM 工具调用做持久化工作流（durable execution）的开源框架，0.9 版原生支持 MCP 工具接入，支持失败步骤断点重放和人工审批暂停。评论区在讨论它和 Temporal、LangGraph 的定位差异。",
+      "published_at": "2026-12-24T06:20:00Z",
+      "latest_at": "2026-12-24T07:05:00Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 342,
+      "num_comments": 96,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=91000020",
+      "score": 38.0,
+      "score_reasons": [
+        "方向关键词 4 个（agent, llm, 开源, mcp） +16",
+        "HN 高分(≥300) +12"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.38120",
+      "arxiv_id": "2612.38120",
+      "title": "WebPilot-2: Verifiable Multi-Step Browser Agents with Self-Critique",
+      "url": "https://arxiv.org/abs/2612.38120",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.38120",
+        "https://huggingface.co/papers/2612.38120"
+      ],
+      "summary": "Browser agents often drift on long-horizon shopping and booking tasks because early wrong clicks go unnoticed. We propose WebPilot-2, which inserts a lightweight DOM-grounded verifier after every three actions and backtracks to the last verified checkpoint when state assertions fail. On a held-out subset of WebArena tasks, WebPilot-2 reaches 47.2% task success compared with 41.8% for a ReAct baseline using the same backbone model, while adding 22% more browser steps on average.",
+      "published_at": "2026-12-23T21:05:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "arxiv",
+        "hf"
+      ],
+      "upvotes": 45,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 31.0,
+      "score_reasons": [
+        "方向关键词 2 个（agent, rag） +7",
+        "HF 赞数(≥30) +6",
+        "跨 2 源同时出现 +8"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.38333",
+      "arxiv_id": "2612.38333",
+      "title": "FramePack-3D: Causal Video Tokenization for Low-Bitrate Embodied Perception",
+      "url": "https://arxiv.org/abs/2612.38333",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.38333",
+        "https://huggingface.co/papers/2612.38333"
+      ],
+      "summary": "We introduce FramePack-3D, a causal video tokenizer designed for robots with limited onboard bandwidth. By packing 16 frames into temporally compressed tokens and prioritizing moving foreground objects, it achieves 6x compression over a per-frame image VAE at the same downstream object-tracking accuracy on our robotics testbed. Code and pretrained weights are released.",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 132,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "example-lab/framepack3d",
+      "hn_url": "",
+      "score": 26.0,
+      "score_reasons": [
+        "方向关键词 2 个（embodied, robot） +6",
+        "HF 高赞(≥80) +10"
+      ],
+      "direction_hint": "多模态与具身智能"
+    },
+    {
+      "canonical_key": "arxiv:2612.38410",
+      "arxiv_id": "2612.38410",
+      "title": "OpenVLA-OFT-Next: Open-Weight Vision-Language-Action Policy for Bimanual Manipulation",
+      "url": "https://arxiv.org/abs/2612.38410",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.38410",
+        "https://huggingface.co/papers/2612.38410"
+      ],
+      "summary": "We release OpenVLA-OFT-Next, an open-weight vision-language-action (VLA) policy fine-tuned for bimanual tabletop manipulation. The model takes two wrist camera views and an instruction in natural language, predicting action chunks at 20 Hz. Across six real-world bimanual tasks, it reaches an average success rate of 71% with LoRA fine-tuning on 50 demonstrations per task. We release model weights, training scripts, and a simulation benchmark.",
+      "published_at": "2026-12-24T00:00:00Z",
+      "latest_at": "2026-12-24T00:00:00Z",
+      "sources": [
+        "hf"
+      ],
+      "upvotes": 210,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "example-lab/openvla-oft-next",
+      "hn_url": "",
+      "score": 26.0,
+      "score_reasons": [
+        "方向关键词 2 个（benchmark, rag） +2",
+        "HF 高赞(≥200) +14"
+      ],
+      "direction_hint": "多模态与具身智能"
+    },
+    {
+      "canonical_key": "url:https://lab.example.com/blog/compact-reasoner-7b",
+      "arxiv_id": "",
+      "title": "LabX releases Compact-Reasoner-7B (Apache-2.0, 128K context)",
+      "url": "https://lab.example.com/blog/compact-reasoner-7b",
+      "all_urls": [
+        "https://lab.example.com/blog/compact-reasoner-7b",
+        "https://news.ycombinator.com/item?id=91000030"
+      ],
+      "summary": "LabX 发布 7B 参数开源权重推理模型 Compact-Reasoner-7B（离线示意条目）。官方博客称支持 128K 上下文，在 INT4 量化下可在 16GB 显存的消费级显卡上运行，并公开了模型权重与评测脚本。",
+      "published_at": "2026-12-24T04:40:00Z",
+      "latest_at": "2026-12-24T04:40:00Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 187,
+      "num_comments": 112,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=91000030",
+      "score": 23.0,
+      "score_reasons": [
+        "方向关键词 2 个（推理, 开源） +5",
+        "HN 热度(≥100) +8"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "url:https://news.ycombinator.com/item?id=91000042",
+      "arxiv_id": "",
+      "title": "Ask HN: How are teams evaluating tool-use agents offline before rollout?",
+      "url": "https://news.ycombinator.com/item?id=91000042",
+      "all_urls": [
+        "https://news.ycombinator.com/item?id=91000042"
+      ],
+      "summary": "HN 自发讨论帖：楼主分享用历史轨迹回放（trajectory replay）配合规则断言给工具型 Agent 做上线前离线评测的经验。评论区主要争论模拟工具返回值与真实 API 响应之间的分布偏移问题。",
+      "published_at": "2026-12-23T22:10:00Z",
+      "latest_at": "2026-12-23T22:10:00Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 46,
+      "num_comments": 63,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=91000042",
+      "score": 20.0,
+      "score_reasons": [
+        "方向关键词 1 个（agent） +6",
+        "HN 热度(≥30) +4"
+      ],
+      "direction_hint": "Agent 与工具链"
+    },
+    {
+      "canonical_key": "arxiv:2612.38205",
+      "arxiv_id": "2612.38205",
+      "title": "Distilling Long-Context Reasoning into 3B Edge Models via Curriculum RL",
+      "url": "https://arxiv.org/abs/2612.38205",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.38205"
+      ],
+      "summary": "We study how to transfer long-document reasoning ability from a 70B teacher model into a 3B student that runs on consumer laptops. Instead of distilling final answers only, we train the student on intermediate evidence-location traces sorted from short to long documents (curriculum reinforcement learning). On four long-context QA benchmarks, the distilled 3B model improves exact match by 9.6 points over supervised fine-tuning on the same teacher outputs, at 32K context length.",
+      "published_at": "2026-12-24T02:15:00Z",
+      "latest_at": "2026-12-24T02:15:00Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 17.0,
+      "score_reasons": [
+        "方向关键词 2 个（reasoning, benchmark） +7"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "arxiv:2612.38550",
+      "arxiv_id": "2612.38550",
+      "title": "Surface Code Lattice Surgery Schedules for Fault-Tolerant Quantum Processors",
+      "url": "https://arxiv.org/abs/2612.38550",
+      "all_urls": [
+        "https://arxiv.org/abs/2612.38550"
+      ],
+      "summary": "We study surface code lattice surgery schedules for superconducting quantum computing hardware, reducing the physical qubit overhead of logical CNOT gates under fixed noise models. This is pure quantum hardware architecture work with no language models involved.",
+      "published_at": "2026-12-23T19:00:00Z",
+      "latest_at": "2026-12-23T19:00:00Z",
+      "sources": [
+        "arxiv"
+      ],
+      "upvotes": 0,
+      "points": 0,
+      "num_comments": 0,
+      "github_repo": "",
+      "hn_url": "",
+      "score": 8.0,
+      "score_reasons": [
+        "降权词命中 -2"
+      ],
+      "direction_hint": "大模型与推理"
+    },
+    {
+      "canonical_key": "url:https://news.example.com/crypto-ai-yield",
+      "arxiv_id": "",
+      "title": "Crypto AI yield optimizer for Web3 liquidity pools (airdrop soon)",
+      "url": "https://news.example.com/crypto-ai-yield",
+      "all_urls": [
+        "https://news.example.com/crypto-ai-yield",
+        "https://news.ycombinator.com/item?id=91000050"
+      ],
+      "summary": "A web3 crypto protocol using LLM signals to farm yield on blockchain liquidity pools, with an upcoming NFT airdrop for early users.",
+      "published_at": "2026-12-24T08:00:00Z",
+      "latest_at": "2026-12-24T08:00:00Z",
+      "sources": [
+        "hn"
+      ],
+      "upvotes": 0,
+      "points": 8,
+      "num_comments": 2,
+      "github_repo": "",
+      "hn_url": "https://news.ycombinator.com/item?id=91000050",
+      "score": -26.0,
+      "score_reasons": [
+        "方向关键词 1 个（llm） +2",
+        "降权词命中 -38"
+      ],
+      "direction_hint": "大模型与推理"
+    }
+  ],
+  "filtered_out_sample": {
+    "seen_recent": [],
+    "seen_today": [],
+    "blocked": [],
+    "overflow": []
+  }
+}

@@ -1,0 +1,28 @@
+# Week10 RAG 作业依赖（Python 3.12 / conda py312-tc）
+# 安装：pip install -r requirements.txt
+# 注意 Intel Mac 上 embedding 强制 device="cpu"，见 src/04_embed_index.py
+
+requests>=2.31.0
+beautifulsoup4>=4.12.0        # html 解析：decompose 删噪声节点
+lxml>=4.9.0                    # BeautifulSoup 的 html.parser 够用，lxml 可选加速
+
+pymupdf>=1.24.0                # PDF：get_text("dict") 拿字号/粗体；find_tables() 抽表
+pdfplumber>=0.11.0             # PDF 表格备用解析
+python-docx>=1.1.0             # docx：body XML 原始顺序遍历
+openpyxl>=3.1.0                # xlsx：merged_cells.ranges
+Pillow>=10.0.0                 # 自造扫描件：渲染文字成图
+img2pdf>=0.4.0                 # 自造扫描件：图转 PDF
+
+rapidocr-onnxruntime>=1.2.0    # 扫描页 OCR（CPU，无版面分析）
+
+sentence-transformers>=3.0.0   # bge-base-zh-v1.5 本地 embedding
+faiss-cpu>=1.8.0               # IndexFlatIP 暴力内积
+rank-bm25>=0.2.2               # BM25 关键词召回
+jieba>=0.42.1                  # 中文分词（BM25 必需）
+numpy>=1.26.0
+
+openai>=1.40.0                 # DeepSeek 的 OpenAI 兼容接口（Day3 Agent 用）
+tavily-python>=0.3.0           # Tavily web search（老师作业要求，Day3 用）
+
+# RAGAS 可选：Day3 只跑 5 题验证流程，不装也能跑检索指标
+# ragas>=0.2.0

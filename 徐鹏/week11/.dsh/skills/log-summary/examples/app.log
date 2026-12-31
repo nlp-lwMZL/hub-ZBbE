@@ -1,0 +1,31 @@
+2026-12-24 10:00:00.012 INFO  [main] Order API started on :8080
+2026-12-24 10:00:04.220 INFO  [http-1] GET /health 200 3ms
+2026-12-24 10:00:18.507 INFO  [http-2] POST /orders 201 86ms order_id=ord-7821
+2026-12-24 10:00:26.921 INFO  [worker-1] job invoice-4491 completed in 142ms
+2026-12-24 10:00:40.300 DEBUG [pool] active=8 idle=12 waiting=0
+2026-12-24 10:00:55.013 INFO  [http-1] GET /orders/ord-7821 200 14ms
+2026-12-24 10:01:12.604 INFO  [http-3] POST /orders 201 103ms order_id=ord-7822
+2026-12-24 10:01:30.118 WARN  [pool] connection pool usage 85% (17/20) waiting=4
+2026-12-24 10:01:41.229 WARN  [pool] connection pool usage 100% (20/20) waiting=11
+2026-12-24 10:01:41.240 WARN  [pool] connection wait exceeded 1000ms request_id=req-9f34
+2026-12-24 10:01:42.671 ERROR [http-4] timeout acquiring DB connection after 3000ms request_id=req-9f34
+2026-12-24 10:01:43.002 ERROR [http-5] timeout acquiring DB connection after 3000ms request_id=req-a812
+2026-12-24 10:01:43.450 ERROR [http-6] timeout acquiring DB connection after 3000ms request_id=req-b61c
+2026-12-24 10:01:44.115 INFO  [http-7] GET /health 503 2ms
+2026-12-24 10:01:45.200 ERROR [http-8] POST /orders failed status=503 order_id=ord-7823 cause=DB_CONNECTION_TIMEOUT
+2026-12-24 10:01:45.204 INFO  [http-8] request_id=req-c7d2
+2026-12-24 10:02:03.515 WARN  [pool] connection pool usage 100% (20/20) waiting=15
+2026-12-24 10:02:16.021 ERROR [http-9] payment callback failed: upstream returned 503 request_id=req-d1e4
+    at com.example.pay.PayClient.post(PayClient.java:88)
+    at com.example.pay.PaymentCallback.handle(PaymentCallback.java:41)
+2026-12-24 10:02:42.782 ERROR [http-10] timeout acquiring DB connection after 3000ms request_id=req-e903
+2026-12-24 10:03:10.009 ERROR [http-11] timeout acquiring DB connection after 3000ms request_id=req-f14a
+2026-12-24 10:03:25.321 INFO  [ops] applied config change: db.pool.max_size 20 -> 40
+2026-12-24 10:03:55.612 WARN  [pool] connection pool usage 50% (20/40) waiting=2
+2026-12-24 10:04:08.444 INFO  [worker-1] job invoice-4492 completed in 253ms
+2026-12-24 10:04:28.700 ERROR [http-12] timeout acquiring DB connection after 3000ms request_id=req-7c2b
+2026-12-24 10:04:29.813 WARN  [pool] connection pool usage 62% (25/40) waiting=3
+2026-12-24 10:04:55.902 INFO  [http-1] GET /health 200 4ms
+2026-12-24 10:04:56.107 INFO  [http-2] POST /orders 201 118ms order_id=ord-7824
+2026-12-24 10:05:02.015 INFO  [ops] config change confirmed: db.pool.max_size=40
+2026-12-24 10:05:15.610 INFO  [http-2] GET /orders/ord-7824 200 11ms
