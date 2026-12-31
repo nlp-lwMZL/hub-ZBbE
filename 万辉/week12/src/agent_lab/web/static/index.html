@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>agent_lab · 性能测试投研工作台</title>
+  <link rel="stylesheet" href="style.css?v=20261230a" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2.5-7 4 14 3-10 2 3h3.5"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong>agent_lab</strong>
+        <span>性能测试投研工作台</span>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs" aria-label="主导航">
+      <button class="tab is-active" data-tab="research" type="button">研究台</button>
+      <button class="tab" data-tab="trajectory" type="button">轨迹</button>
+      <button class="tab" data-tab="experiment" type="button">实验台</button>
+      <button class="tab" data-tab="knowledge" type="button">知识库</button>
+      <button class="tab" data-tab="sources" type="button">数据源</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="status-group" id="statusGroup" aria-label="服务状态"></div>
+    </div>
+  </header>
+
+  <div class="offline-banner" id="offlineBanner" hidden>
+    <span class="dot warn"></span>
+    <span id="offlineText">无法连接到服务</span>
+    <div class="offline-actions">
+      <button class="btn ghost sm" id="retryBtn" type="button">重试</button>
+    </div>
+  </div>
+
+  <main class="main">
+    <!-- ============ 研究台 ============ -->
+    <section class="view view-research" id="view-research">
+      <aside class="session-sidebar">
+        <button class="btn ghost new-session" id="newSessionBtn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          新建研究
+        </button>
+        <div class="sidebar-label">研究会话</div>
+        <div class="session-list" id="sessionList"></div>
+        <div class="sidebar-foot">
+          <span class="dot ok"></span>
+          <span>只读模式 · 事实只走工具</span>
+        </div>
+      </aside>
+
+      <div class="research-main">
+        <div class="thread" id="thread"></div>
+        <div class="composer-wrap">
+          <div class="run-status" id="runStatus" hidden>
+            <span class="spinner"></span>
+            <span id="runStatusText">运行中…</span>
+          </div>
+          <form class="composer" id="composer">
+            <textarea id="questionInput" rows="1"
+              placeholder="问一个关于性能测试数据的问题，例如：场景「订单提交」最近一批比上一批差在哪些脚本？"
+              autocomplete="off"></textarea>
+            <div class="composer-bar">
+              <div class="composer-left">
+                <span class="hint">Enter 发送 · Shift+Enter 换行</span>
+              </div>
+              <button class="btn danger sm" id="stopBtn" type="button" hidden>停止</button>
+              <button class="btn primary" id="sendBtn" type="submit">
+                <span>发送</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 轨迹 ============ -->
+    <section class="view view-page" id="view-trajectory" hidden>
+      <div class="page-head">
+        <div>
+          <h2>轨迹</h2>
+          <p>每次提问的完整执行过程：每一轮的思考、工具调用、返回结果与耗时。</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn ghost sm" id="trajRefresh" type="button">刷新</button>
+        </div>
+      </div>
+      <div class="traj-layout">
+        <aside class="traj-list" id="trajRunList"></aside>
+        <div class="traj-detail" id="trajDetail"></div>
+      </div>
+    </section>
+
+    <!-- ============ 实验台 ============ -->
+    <section class="view view-page" id="view-experiment" hidden>
+      <div class="page-head">
+        <div>
+          <h2>实验台</h2>
+          <p>用固定题目集批量评测研究员表现，对比不同配置的通过率、准确性与耗时。</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn ghost sm" id="evalRefresh" type="button">刷新</button>
+        </div>
+      </div>
+      <div class="exp-layout">
+        <form class="card exp-form" id="evalForm">
+          <div class="card-head"><h3>新建实验</h3></div>
+
+          <label class="field">
+            <span>实验名称</span>
+            <input id="evalName" type="text" placeholder="例如：baseline" />
+          </label>
+
+          <label class="field">
+            <span>模型</span>
+            <input id="evalModel" type="text" value="deepseek-v4-flash" />
+          </label>
+
+          <div class="field">
+            <span>题目分组</span>
+            <div class="check-grid" id="evalGroups"></div>
+          </div>
+
+          <button class="btn primary block" id="evalSubmit" type="submit">运行实验</button>
+        </form>
+
+        <div class="exp-results">
+          <div class="metric-grid" id="evalMetrics"></div>
+          <div class="card">
+            <div class="card-head">
+              <h3>实验记录</h3>
+              <span class="muted mono" id="evalCount"></span>
+            </div>
+            <div id="evalTable"></div>
+          </div>
+          <div class="card" id="evalDetailCard" hidden>
+            <div class="card-head">
+              <h3>逐题结果</h3>
+              <span class="muted mono" id="evalDetailTitle"></span>
+            </div>
+            <div id="evalDetail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 知识库 ============ -->
+    <section class="view view-page" id="view-knowledge" hidden>
+      <div class="page-head">
+        <div>
+          <h2>技能库</h2>
+          <p>渐进式披露：技能索引每轮注入 system，命中触发词时才加载完整正文。</p>
+        </div>
+      </div>
+      <div id="skillsPanel">
+        <div class="card">
+          <div class="empty-state"><strong>正在加载技能…</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 数据源 ============ -->
+    <section class="view view-page" id="view-sources" hidden>
+      <div class="page-head">
+        <div>
+          <h2>数据源</h2>
+          <p>已接入的数据服务与可用工具。</p>
+        </div>
+        <div class="head-actions">
+          <span class="muted mono" id="sourcesChecked"></span>
+          <button class="btn ghost sm" id="sourcesRefresh" type="button">刷新</button>
+        </div>
+      </div>
+      <div class="sources-grid" id="sourcesGrid"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast-root" id="toastRoot" aria-live="polite"></div>
+
+<script src="markdown.js"></script>
+<script src="sse.js"></script>
+<script src="app.js?v=20261230a"></script>
+</body>
+</html>
