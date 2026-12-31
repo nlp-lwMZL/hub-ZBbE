@@ -1,0 +1,3 @@
+# 运行依赖（版本以本机实测为准：openai 2.32.0、langgraph 1.1.6、langchain-core 1.2.30）
+openai>=1.40
+langgraph>=1.0

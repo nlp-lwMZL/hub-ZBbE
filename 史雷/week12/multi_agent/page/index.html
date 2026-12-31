@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投研小组：把循环画成一张图</title>
+<style>
+  :root {
+    --paper: #f3f5f7; --card: #ffffff; --ink: #17212b; --ink2: #52606d; --line: #d5dde5;
+    --navy: #1e3a5f; --allow: #1f7a6b; --deny: #b3261e; --rewrite: #a86500; --observe: #6b7a88;
+    --serif: "Songti SC", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+    --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+    --mono: "Cascadia Mono", Consolas, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 var(--sans); }
+  a { color: var(--navy); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  .eyebrow { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; color: var(--ink2); }
+  h1 { margin: 0 0 10px; font: 700 34px/1.25 var(--serif); color: var(--navy); }
+  .thesis { margin: 0 0 22px; max-width: 48em; font-size: 16px; color: var(--ink2); }
+  .question { margin: 0 0 22px; padding: 10px 14px; background: #e9eef3; border-radius: 6px; font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 26px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; background: var(--card); overflow: hidden; }
+  .seg label { padding: 7px 14px; cursor: pointer; font-size: 14px; color: var(--ink2); border-left: 1px solid var(--line); }
+  .seg label:first-child { border-left: 0; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { background: var(--navy); color: #fff; }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: -2px; }
+  .btn { padding: 8px 22px; border: 0; border-radius: 6px; background: var(--navy); color: #fff; font: 600 14px var(--sans); cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--navy); }
+  .btn:disabled { opacity: .5; cursor: progress; }
+  .btn:focus-visible { outline: 3px solid #8fb4d6; outline-offset: 2px; }
+  .nav { margin-left: auto; font-size: 14px; }
+
+  .ask { margin: 0 0 18px; }
+  .ask label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--ink2); }
+  .ask textarea { width: 100%; min-height: 62px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font: 15px/1.55 var(--sans); resize: vertical; }
+  .ask textarea:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 13px var(--sans); cursor: pointer; }
+  .chip:hover { border-color: var(--navy); color: var(--navy); }
+  .chip:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+  .chip.refuse { border-style: dashed; color: var(--deny); }
+  .bad { color: var(--deny); }
+
+  .notice { margin: 0 0 22px; padding: 12px 16px; border-left: 4px solid var(--deny); background: #fdf1f0; color: #6f1a15; }
+  .notice[hidden] { display: none; }
+
+  .board { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .panel { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .panel h2 { margin: 0 0 12px; font: 700 18px/1.3 var(--serif); color: var(--navy); }
+  .panel h2 small { margin-left: 8px; font: 400 12px var(--sans); color: var(--ink2); }
+
+  svg.graph { width: 100%; height: auto; display: block; }
+  .graph .edge { stroke: var(--line); stroke-width: 2; fill: none; }
+  .graph .edge.used { stroke: var(--navy); }
+  .graph .edge.loop { stroke-dasharray: 5 4; }
+  .graph .edge.loop.used { stroke: var(--deny); stroke-dasharray: none; }
+  .graph .elabel { font: 13px var(--sans); fill: var(--ink2); }
+  .graph .node rect { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+  .graph .node.done rect { stroke: var(--navy); }
+  .graph .node.now rect { fill: var(--navy); stroke: var(--navy); }
+  .graph .node text { font: 600 17px var(--sans); fill: var(--ink2); }
+  .graph .node.done text { fill: var(--navy); }
+  .graph .node.now text { fill: #fff; }
+  .graph .badge circle { fill: var(--navy); }
+  .graph .badge text { font: 700 11px var(--mono); fill: #fff; }
+  .graph .term { font: 600 12px var(--mono); fill: var(--ink2); }
+
+  .field { padding: 10px 0; border-top: 1px solid var(--line); }
+  .field:first-of-type { border-top: 0; padding-top: 0; }
+  .field h3 { margin: 0 0 6px; font: 600 13px var(--sans); color: var(--ink2); }
+  .field h3 .by { margin-left: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 3px; font: 400 11px var(--sans); color: var(--observe); }
+  .field .empty { margin: 0; font-size: 13px; color: var(--observe); }
+  .field ol, .field ul { margin: 0; padding-left: 1.3em; font-size: 13.5px; }
+  .field li { margin: 2px 0; }
+  .ev { font: 12.5px/1.55 var(--mono); color: var(--ink); word-break: break-all; }
+  .ev .src { display: inline-block; min-width: 5.2em; margin-right: 6px; padding: 0 5px; border-radius: 3px; background: #e9eef3; color: var(--navy); font: 600 11px var(--sans); text-align: center; }
+  table.num { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .scroll-x { overflow-x: auto; }
+  .num th, .num td { padding: 5px 8px; border-top: 1px solid var(--line); text-align: right; font-family: var(--mono); }
+  .num th { border-top: 0; color: var(--ink2); font: 600 12px var(--sans); }
+  .num th:first-child, .num td:first-child { text-align: left; font-family: var(--sans); }
+  .draft { margin: 0; padding: 10px 12px; background: #f6f8fa; border: 1px solid var(--line); font: 13px/1.65 var(--sans); white-space: pre-wrap; word-break: break-word; }
+  .draft.rejected { border-color: var(--deny); background: #fdf6f5; }
+  .verdict { font-weight: 700; }
+  .verdict.pass { color: var(--allow); }
+  .verdict.fail { color: var(--deny); }
+  .issues { margin: 6px 0 0; padding-left: 1.3em; color: #6f1a15; font-size: 13px; }
+
+  .timeline { margin: 22px 0 0; padding: 0; list-style: none; }
+  .timeline li { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .timeline li:first-child { border-top: 0; }
+  .timeline .no { flex: none; width: 1.6em; height: 1.6em; line-height: 1.6em; border-radius: 50%; background: #e9eef3; color: var(--navy); font: 700 12px/1.6 var(--mono); text-align: center; }
+  .timeline .who { flex: none; width: 6em; font-weight: 600; color: var(--navy); }
+  .timeline li.reject .who, .timeline li.reject .what { color: var(--deny); }
+  .timeline li.wait { opacity: .35; }
+
+  @media (max-width: 900px) {
+    .board { grid-template-columns: minmax(0, 1fr); }
+    h1 { font-size: 27px; }
+    .nav { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">开源 Harness 横评 · 配套演示</p>
+    <h1>投研小组：把循环画成一张图</h1>
+    <p class="thesis">六个节点各管一段，共用一份状态；谁读完谁接着跑由边决定。审查不通过会退回重写，退回次数有上限，所以图不会无限循环。</p>
+    <div class="ask">
+      <label for="q">要问小组的问题（真模型模式下可以是任意问题；虚线框是应该拒答的示例）</label>
+      <textarea id="q" rows="2" spellcheck="false"></textarea>
+      <div class="chips" id="chips" role="group" aria-label="示例问题"></div>
+    </div>
+    <p class="question" id="question"></p>
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="模式">
+        <label><input type="radio" name="mode" value="offline" checked>离线脚本</label>
+        <label><input type="radio" name="mode" value="live">真模型</label>
+      </div>
+      <button class="btn" id="run" type="button">运行</button>
+      <button class="btn ghost" id="skip" type="button" hidden>立即显示全部</button>
+    </div>
+    <p class="notice" id="notice" role="alert" hidden></p>
+  </header>
+
+  <main class="board">
+    <section class="panel">
+      <h2>图<small>节点上的数字是实际执行顺序</small></h2>
+      <svg class="graph" id="graph" viewBox="0 0 980 290" role="img" aria-label="投研小组的节点与边"></svg>
+      <h2 style="margin-top:18px">执行顺序</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+    <section class="panel">
+      <h2>共享状态<small>每个节点只写自己负责的字段</small></h2>
+      <div id="ledger"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+// 页面把后端返回的 updates 按顺序回放：每一步点亮图上对应的节点，
+// 右边同步显示「这一步之后」的状态——让学生看到状态是一步步长出来的。
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const POS = { planner: [112, 150], retriever_rag: [312, 72], retriever_kg: [312, 228], analyst: [512, 150], writer: [670, 150], reviewer: [828, 150] };
+const NW = 140, NH = 46, START = [26, 150], END = [956, 150];
+const SRC = { rag: "年报", graph: "图谱", lookup: "取数" };
+const fmt = (value, unit) => unit === "%" ? `${value}%` : (unit ? `${value} ${unit}` : value);
+let timer = null;
+
+function border(cx, cy, tx, ty) {            // 从矩形中心朝目标方向，求矩形边界上的点
+  const dx = tx - cx, dy = ty - cy;
+  const k = Math.min(NW / 2 / Math.abs(dx || 1e-9), NH / 2 / Math.abs(dy || 1e-9));
+  return [cx + dx * k, cy + dy * k];
+}
+
+function drawGraph(spec, updates, upto) {
+  const done = {}, order = {};
+  updates.slice(0, upto).forEach((u, i) => { done[u.node] = true; order[u.node] = i + 1; });
+  const now = upto > 0 && upto <= updates.length ? updates[upto - 1].node : null;
+  const rejected = updates.slice(0, upto).some((u) => u.node === "reviewer" && u.delta.review && !u.delta.review.passed);
+  let svg = `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>`;
+  for (const e of spec.edges) {
+    // 退回边画成一条从审查绕回撰稿的弧线；只有真的发生过退回才标红。
+    if (e.from === "reviewer" && e.to === "writer") {
+      const [x1, y1] = POS.reviewer, [x2, y2] = POS.writer;
+      svg += `<path class="edge loop ${rejected ? "used" : ""}" d="M${x1} ${y1 + NH / 2} C ${x1} ${y1 + 96}, ${x2} ${y2 + 96}, ${x2} ${y2 + NH / 2 + 2}" marker-end="url(#arr)"/>` +
+             `<text class="elabel" x="${(x1 + x2) / 2}" y="${y1 + 100}" text-anchor="middle">退回（最多 2 次）</text>`;
+      continue;
+    }
+    const a = POS[e.from] || START, b = POS[e.to] || END;
+    const p1 = POS[e.from] ? border(a[0], a[1], b[0], b[1]) : a;
+    const p2 = POS[e.to] ? border(b[0], b[1], a[0], a[1]) : b;
+    const used = (e.from === "START" && upto > 0) || (done[e.from] && (done[e.to] || e.to === "END"));
+    svg += `<line class="edge ${used ? "used" : ""}" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" marker-end="url(#arr)"/>`;
+  }
+  svg += `<circle cx="${START[0]}" cy="${START[1]}" r="4" fill="#52606d"/><text class="term" x="${START[0]}" y="${START[1] - 12}" text-anchor="middle">开始</text>`;
+  svg += `<circle cx="${END[0]}" cy="${END[1]}" r="5" fill="none" stroke="#52606d" stroke-width="2"/><text class="term" x="${END[0]}" y="${END[1] - 12}" text-anchor="middle">结束</text>`;
+  for (const n of spec.nodes) {
+    const [x, y] = POS[n.id];
+    const cls = now === n.id ? "now" : (done[n.id] ? "done" : "");
+    svg += `<g class="node ${cls}"><title>${esc(n.desc)}</title><rect x="${x - NW / 2}" y="${y - NH / 2}" width="${NW}" height="${NH}" rx="7"/>` +
+           `<text x="${x}" y="${y + 6}" text-anchor="middle">${esc(n.label)}</text></g>`;
+    if (order[n.id]) svg += `<g class="badge"><circle cx="${x - NW / 2 + 2}" cy="${y - NH / 2 + 2}" r="10"/><text x="${x - NW / 2 + 2}" y="${y - NH / 2 + 6}" text-anchor="middle">${order[n.id]}</text></g>`;
+  }
+  $("#graph").innerHTML = svg;
+}
+
+function ledgerHtml(state) {
+  const field = (title, by, body) => `<div class="field"><h3>${title}<span class="by">${by} 写入</span></h3>${body || '<p class="empty">（还没人写）</p>'}</div>`;
+  const sc = state.scope || {};
+  const scope = sc.companies
+    ? `<p class="ev">公司：${esc(sc.companies.join("、"))}；年份：${esc(sc.years.join("、"))}` +
+      (sc.unsupported.length ? `；<b class="bad">材料覆盖不到：${esc(sc.unsupported.join("、"))}</b>` : "") + `</p>` : "";
+  const plan = state.plan.length ? `<ol>${state.plan.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>` : "";
+  const groups = ["rag", "graph", "lookup"].map((k) => {
+    const items = state.evidence.filter((e) => e.source === k);
+    if (!items.length) return "";
+    const show = items.slice(0, 3).map((e) => `<li class="ev"><span class="src">${SRC[k]}</span>${esc(e.company)} ${esc(e.year)} ${e.page ? '第' + esc(e.page) + '页' : '页码未定位'} · ${esc(e.text)}</li>`).join("");
+    return `<p class="empty" style="margin:6px 0 2px">${SRC[k]}：${items.length} 条</p><ul>${show}${items.length > 3 ? `<li class="empty">… 另有 ${items.length - 3} 条</li>` : ""}</ul>`;
+  }).join("");
+  const itemRows = (state.numbers.items || []).map((it) =>
+    `<tr><td>${esc(it.company)}</td><td>${esc(it.year)}</td><td>${esc(it.name)}</td><td>${esc(fmt(it.value, it.unit))}</td><td>${esc(it.page)}</td></tr>`).join("");
+  const calcRows = (state.numbers.calcs || []).map((c) =>
+    `<tr><td colspan="3">${esc(c.desc)}</td><td>${esc(fmt(c.value, c.unit))}</td><td></td></tr>`).join("");
+  const missing = (state.analysis && state.analysis.missing) || [];
+  const numbers = itemRows
+    ? `<div class="scroll-x"><table class="num"><thead><tr><th>公司</th><th>年份</th><th>行项目 / 派生值</th><th>数值</th><th>页码</th></tr></thead><tbody>${itemRows}${calcRows}</tbody></table></div>` +
+      (missing.length ? `<p class="empty" style="margin-top:6px">语料里没取到：${esc(missing.join("、"))}</p>` : "")
+    : "";
+  const passed = state.review.passed;
+  const review = state.review && ("passed" in state.review)
+    ? `<p class="verdict ${passed ? "pass" : "fail"}">${passed ? "通过" : "退回"}</p>` +
+      (state.review.issues.length ? `<ul class="issues">${state.review.issues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "")
+    : "";
+  return field("范围", "规划", scope) + field("计划", "规划", plan) + field("证据", "检索两路 + 分析", groups) +
+    field("数字", "分析", numbers) +
+    field("稿子", "撰稿", state.draft ? `<pre class="draft ${passed === false ? "rejected" : ""}">${esc(state.draft)}</pre>` : "") +
+    field("审查", "审查", review);
+}
+
+function timelineHtml(updates, upto) {
+  return updates.map((u, i) => {
+    const label = { planner: "规划", retriever_rag: "年报检索", retriever_kg: "图谱检索", analyst: "分析", writer: "撰稿", reviewer: "审查" }[u.node] || u.node;
+    const reject = u.node === "reviewer" && u.delta.review && !u.delta.review.passed;
+    const what = (u.delta.log || []).join("；");
+    return `<li class="${i < upto ? (reject ? "reject" : "") : "wait"}"><span class="no">${i + 1}</span><span class="who">${label}</span><span class="what">${esc(what)}</span></li>`;
+  }).join("");
+}
+
+function show(data, upto) {
+  drawGraph(data.graph, data.updates, upto);
+  $("#ledger").innerHTML = ledgerHtml(upto > 0 ? data.updates[upto - 1].state : { scope: {}, analysis: {}, plan: [], evidence: [], numbers: { items: [], calcs: [] }, draft: "", review: {} });
+  $("#timeline").innerHTML = timelineHtml(data.updates, upto);
+}
+
+function play(data) {
+  clearInterval(timer);
+  // 尊重系统的「减少动态效果」设置：直接显示最终状态，不逐帧回放。
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let k = 0;
+  const total = data.updates.length;
+  $("#skip").hidden = reduce;
+  if (reduce) { show(data, total); return; }
+  show(data, 0);
+  timer = setInterval(() => {
+    k += 1; show(data, k);
+    if (k >= total) { clearInterval(timer); $("#skip").hidden = true; }
+  }, 650);
+}
+
+async function run() {
+  const live = document.querySelector('input[name="mode"]:checked').value === "live";
+  const question = $("#q").value.trim();
+  const btn = $("#run"), notice = $("#notice");
+  if (!question) { notice.hidden = false; notice.textContent = "先写一个问题，或点下面任意一个示例。"; return; }
+  btn.disabled = true; btn.textContent = "运行中…"; notice.hidden = true;
+  try {
+    const res = await fetch("/api/team/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ live, question }) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "运行失败");
+    $("#question").textContent = "问题：" + data.question;
+    window.__last = data;
+    play(data);
+  } catch (e) {
+    // 真模型失败时给一句能照做的话；离线模式失败则原样报出原因。
+    notice.hidden = false;
+    notice.textContent = live
+      ? `真模型没跑通：${e.message}。把模式切回「离线脚本」再运行。`
+      : `运行失败：${e.message}`;
+  } finally {
+    btn.disabled = false; btn.textContent = "运行";
+  }
+}
+
+$("#run").addEventListener("click", run);
+$("#skip").addEventListener("click", () => { clearInterval(timer); $("#skip").hidden = true; if (window.__last) show(window.__last, window.__last.updates.length); });
+
+// 示例问题由后端给：页面不自己写一份，免得两边各改各的、越改越不一样。
+async function loadSamples() {
+  try {
+    const data = await (await fetch("/api/samples")).json();
+    window.__samples = data.samples;
+    $("#chips").innerHTML = data.samples.map((s, i) =>
+      `<button class="chip ${s.expect === "refuse" ? "refuse" : ""}" type="button" data-i="${i}">${esc(s.label)}</button>`).join("");
+    $("#q").value = data.samples[0].question;
+  } catch (e) {
+    // 示例加载失败不影响手写问题
+  }
+}
+$("#chips").addEventListener("click", (ev) => {
+  const chip = ev.target.closest(".chip");
+  if (!chip || !window.__samples) return;
+  $("#q").value = window.__samples[+chip.dataset.i].question;
+  run();
+});
+loadSamples().then(run);
+</script>
+</body>
+</html>
